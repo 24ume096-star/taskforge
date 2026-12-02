@@ -1,0 +1,469 @@
+{
+  "task_id": "click-prompt-attempts",
+  "verdict": "accepted",
+  "backend": "docker",
+  "validated_at": "2026-12-02T11:50:04+0530",
+  "duration_sec": 62.25,
+  "gates": [
+    {
+      "name": "structure",
+      "status": "pass",
+      "detail": "blueprint complete",
+      "data": {}
+    },
+    {
+      "name": "patch",
+      "status": "pass",
+      "detail": "touches 6 files (4 source), no tests",
+      "data": {
+        "files": [
+          "CHANGES.md",
+          "docs/prompts.md",
+          "src/click/__init__.py",
+          "src/click/core.py",
+          "src/click/exceptions.py",
+          "src/click/termui.py"
+        ],
+        "source_files": [
+          "src/click/__init__.py",
+          "src/click/core.py",
+          "src/click/exceptions.py",
+          "src/click/termui.py"
+        ]
+      }
+    },
+    {
+      "name": "novelty",
+      "status": "pass",
+      "detail": "novel: identifiers max_attempts, TooManyAttempts, prompt_max_attempts checked against origin/main @ 08b803cf32ce",
+      "data": {
+        "upstream_ref": "origin/main",
+        "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "identifiers": [
+          {
+            "identifier": "max_attempts",
+            "status": "novel",
+            "base_hits": 0,
+            "upstream_hits": 0,
+            "upstream_examples": []
+          },
+          {
+            "identifier": "TooManyAttempts",
+            "status": "novel",
+            "base_hits": 0,
+            "upstream_hits": 0,
+            "upstream_examples": []
+          },
+          {
+            "identifier": "prompt_max_attempts",
+            "status": "novel",
+            "base_hits": 0,
+            "upstream_hits": 0,
+            "upstream_examples": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "traceability",
+      "status": "pass",
+      "detail": "20 tests trace to 7 requirements; every requirement is tested",
+      "data": {
+        "tests": 20,
+        "requirements": 7,
+        "coverage": {
+          "R1": [
+            "test_none_is_unlimited"
+          ],
+          "R2": [
+            "test_gives_up_after_max_attempts",
+            "test_blank_input_does_not_count",
+            "test_default_counts_as_an_answer",
+            "test_confirmation_mismatch_counts",
+            "test_conversion_and_confirmation_failures_add_up",
+            "test_hidden_input_limit",
+            "test_custom_value_proc_errors_count"
+          ],
+          "R3": [
+            "test_gives_up_after_max_attempts",
+            "test_exception_raised_from_prompt",
+            "test_single_attempt",
+            "test_confirmation_mismatch_counts",
+            "test_hidden_input_limit"
+          ],
+          "R4": [
+            "test_too_many_attempts_exception_api",
+            "test_too_many_attempts_singular_message",
+            "test_gives_up_after_max_attempts",
+            "test_exception_raised_from_prompt",
+            "test_single_attempt"
+          ],
+          "R5": [
+            "test_valid_answer_within_limit",
+            "test_confirmed_value_within_limit",
+            "test_option_prompt_success"
+          ],
+          "R6": [
+            "test_invalid_max_attempts"
+          ],
+          "R7": [
+            "test_option_attribute",
+            "test_option_prompt_limit",
+            "test_option_prompt_success",
+            "test_option_not_prompting_when_value_given",
+            "test_password_option_limit"
+          ]
+        },
+        "untagged_tests": [],
+        "unknown_tags": {},
+        "uncovered_requirements": []
+      }
+    },
+    {
+      "name": "instruction",
+      "status": "pass",
+      "detail": "669 words, all 7 requirements described, no leakage",
+      "data": {
+        "chars": 4439,
+        "words": 669,
+        "requirements_described": 7,
+        "solution_lines_in_instruction": [
+          "@click.option(\"--port\", type=int, prompt=True, prompt_max_attempts=3)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "hidden-reqs",
+      "status": "pass",
+      "detail": "all 14 asserted text fragments are specified or pre-existing",
+      "data": {
+        "fragments_checked": 14,
+        "unexplained": []
+      }
+    },
+    {
+      "name": "oracle-staging",
+      "status": "pass",
+      "detail": "24 feature tests pass, 2434/2434 regression tests pass with the reference solution",
+      "data": {
+        "feature_tests": [
+          "tests/test_taskforge_prompt_attempts.py::test_blank_input_does_not_count",
+          "tests/test_taskforge_prompt_attempts.py::test_confirmation_mismatch_counts",
+          "tests/test_taskforge_prompt_attempts.py::test_confirmed_value_within_limit",
+          "tests/test_taskforge_prompt_attempts.py::test_conversion_and_confirmation_failures_add_up",
+          "tests/test_taskforge_prompt_attempts.py::test_custom_value_proc_errors_count",
+          "tests/test_taskforge_prompt_attempts.py::test_default_counts_as_an_answer",
+          "tests/test_taskforge_prompt_attempts.py::test_exception_raised_from_prompt",
+          "tests/test_taskforge_prompt_attempts.py::test_gives_up_after_max_attempts",
+          "tests/test_taskforge_prompt_attempts.py::test_hidden_input_limit",
+          "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[-1]",
+          "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[0]",
+          "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[1.5]",
+          "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[3]",
+          "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[True]",
+          "tests/test_taskforge_prompt_attempts.py::test_none_is_unlimited",
+          "tests/test_taskforge_prompt_attempts.py::test_option_attribute",
+          "tests/test_taskforge_prompt_attempts.py::test_option_not_prompting_when_value_given",
+          "tests/test_taskforge_prompt_attempts.py::test_option_prompt_limit",
+          "tests/test_taskforge_prompt_attempts.py::test_option_prompt_success",
+          "tests/test_taskforge_prompt_attempts.py::test_password_option_limit",
+          "tests/test_taskforge_prompt_attempts.py::test_single_attempt",
+          "tests/test_taskforge_prompt_attempts.py::test_too_many_attempts_exception_api",
+          "tests/test_taskforge_prompt_attempts.py::test_too_many_attempts_singular_message",
+          "tests/test_taskforge_prompt_attempts.py::test_valid_answer_within_limit"
+        ]
+      }
+    },
+    {
+      "name": "nop-staging",
+      "status": "pass",
+      "detail": "24 feature tests fail without the solution; regressions 2434/2434 pass",
+      "data": {
+        "demoted": [],
+        "collect_errors": 0
+      }
+    },
+    {
+      "name": "package",
+      "status": "pass",
+      "detail": "wrote /home/claude/taskforge/tasks/click/click-prompt-attempts (sha256 e40ac3183b47, difficulty easy)",
+      "data": {
+        "task_dir": "/home/claude/taskforge/tasks/click/click-prompt-attempts",
+        "content_sha256": "e40ac3183b47e46024a4e3f98906c2d85da94bcd7eb53c26af005c26a7514de5",
+        "difficulty": "easy",
+        "difficulty_heuristic": "medium",
+        "difficulty_score": 3.95,
+        "patch": {
+          "files": [
+            "CHANGES.md",
+            "docs/prompts.md",
+            "src/click/__init__.py",
+            "src/click/core.py",
+            "src/click/exceptions.py",
+            "src/click/termui.py"
+          ],
+          "source_files": [
+            "src/click/__init__.py",
+            "src/click/core.py",
+            "src/click/exceptions.py",
+            "src/click/termui.py"
+          ],
+          "lines_added": 88,
+          "lines_removed": 0,
+          "source_lines_added": 56
+        },
+        "fail_to_pass": 24,
+        "pass_to_pass": 2434
+      }
+    },
+    {
+      "name": "nop",
+      "status": "pass",
+      "detail": "reward 0.0 (expected 0.0)",
+      "data": {}
+    },
+    {
+      "name": "oracle",
+      "status": "pass",
+      "detail": "reward 1.0 (expected 1.0)",
+      "data": {}
+    },
+    {
+      "name": "flake",
+      "status": "pass",
+      "detail": "3 oracle and 2 nop runs: identical outcomes for 2458 tests",
+      "data": {
+        "rewards": {
+          "nop": [
+            0.0,
+            0.0
+          ],
+          "oracle": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "determinism",
+      "status": "pass",
+      "detail": "re-packaging is byte-identical",
+      "data": {}
+    },
+    {
+      "name": "mutation",
+      "status": "pass",
+      "detail": "score 100%: 19 killed (19 by the feature tests alone), 0 survived of 19 mutants (threshold 70%)",
+      "data": {}
+    }
+  ],
+  "package": {
+    "task_dir": "/home/claude/taskforge/tasks/click/click-prompt-attempts",
+    "content_sha256": "e40ac3183b47e46024a4e3f98906c2d85da94bcd7eb53c26af005c26a7514de5",
+    "difficulty": "easy",
+    "difficulty_heuristic": "medium",
+    "difficulty_score": 3.95,
+    "patch": {
+      "files": [
+        "CHANGES.md",
+        "docs/prompts.md",
+        "src/click/__init__.py",
+        "src/click/core.py",
+        "src/click/exceptions.py",
+        "src/click/termui.py"
+      ],
+      "source_files": [
+        "src/click/__init__.py",
+        "src/click/core.py",
+        "src/click/exceptions.py",
+        "src/click/termui.py"
+      ],
+      "lines_added": 88,
+      "lines_removed": 0,
+      "source_lines_added": 56
+    },
+    "fail_to_pass": 24,
+    "pass_to_pass": 2434
+  },
+  "runs": {
+    "oracle-staging": {
+      "mode": "oracle-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 7.29,
+      "error": null
+    },
+    "nop-staging": {
+      "mode": "nop-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 7.2,
+      "error": null
+    },
+    "nop": {
+      "mode": "nop",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 24,
+        "failed": [
+          "tests/test_taskforge_prompt_attempts.py::test_blank_input_does_not_count",
+          "tests/test_taskforge_prompt_attempts.py::test_confirmation_mismatch_counts",
+          "tests/test_taskforge_prompt_attempts.py::test_confirmed_value_within_limit",
+          "tests/test_taskforge_prompt_attempts.py::test_conversion_and_confirmation_failures_add_up",
+          "tests/test_taskforge_prompt_attempts.py::test_custom_value_proc_errors_count",
+          "tests/test_taskforge_prompt_attempts.py::test_default_counts_as_an_answer",
+          "tests/test_taskforge_prompt_attempts.py::test_exception_raised_from_prompt",
+          "tests/test_taskforge_prompt_attempts.py::test_gives_up_after_max_attempts",
+          "tests/test_taskforge_prompt_attempts.py::test_hidden_input_limit",
+          "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[-1]",
+          "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[0]",
+          "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[1.5]",
+          "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[3]",
+          "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[True]",
+          "tests/test_taskforge_prompt_attempts.py::test_none_is_unlimited",
+          "tests/test_taskforge_prompt_attempts.py::test_option_attribute",
+          "tests/test_taskforge_prompt_attempts.py::test_option_not_prompting_when_value_given",
+          "tests/test_taskforge_prompt_attempts.py::test_option_prompt_limit",
+          "tests/test_taskforge_prompt_attempts.py::test_option_prompt_success",
+          "tests/test_taskforge_prompt_attempts.py::test_password_option_limit",
+          "tests/test_taskforge_prompt_attempts.py::test_single_attempt",
+          "tests/test_taskforge_prompt_attempts.py::test_too_many_attempts_exception_api",
+          "tests/test_taskforge_prompt_attempts.py::test_too_many_attempts_singular_message",
+          "tests/test_taskforge_prompt_attempts.py::test_valid_answer_within_limit"
+        ]
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 7.43,
+      "error": null
+    },
+    "oracle": {
+      "mode": "oracle",
+      "reward": 1.0,
+      "fail_to_pass": {
+        "passed": 24,
+        "total": 24,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 7.39,
+      "error": null
+    }
+  },
+  "fail_to_pass": [
+    "tests/test_taskforge_prompt_attempts.py::test_blank_input_does_not_count",
+    "tests/test_taskforge_prompt_attempts.py::test_confirmation_mismatch_counts",
+    "tests/test_taskforge_prompt_attempts.py::test_confirmed_value_within_limit",
+    "tests/test_taskforge_prompt_attempts.py::test_conversion_and_confirmation_failures_add_up",
+    "tests/test_taskforge_prompt_attempts.py::test_custom_value_proc_errors_count",
+    "tests/test_taskforge_prompt_attempts.py::test_default_counts_as_an_answer",
+    "tests/test_taskforge_prompt_attempts.py::test_exception_raised_from_prompt",
+    "tests/test_taskforge_prompt_attempts.py::test_gives_up_after_max_attempts",
+    "tests/test_taskforge_prompt_attempts.py::test_hidden_input_limit",
+    "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[-1]",
+    "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[0]",
+    "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[1.5]",
+    "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[3]",
+    "tests/test_taskforge_prompt_attempts.py::test_invalid_max_attempts[True]",
+    "tests/test_taskforge_prompt_attempts.py::test_none_is_unlimited",
+    "tests/test_taskforge_prompt_attempts.py::test_option_attribute",
+    "tests/test_taskforge_prompt_attempts.py::test_option_not_prompting_when_value_given",
+    "tests/test_taskforge_prompt_attempts.py::test_option_prompt_limit",
+    "tests/test_taskforge_prompt_attempts.py::test_option_prompt_success",
+    "tests/test_taskforge_prompt_attempts.py::test_password_option_limit",
+    "tests/test_taskforge_prompt_attempts.py::test_single_attempt",
+    "tests/test_taskforge_prompt_attempts.py::test_too_many_attempts_exception_api",
+    "tests/test_taskforge_prompt_attempts.py::test_too_many_attempts_singular_message",
+    "tests/test_taskforge_prompt_attempts.py::test_valid_answer_within_limit"
+  ],
+  "extra_pass_to_pass": [],
+  "mutation": {
+    "status": "ok",
+    "generated": 19,
+    "executed": 19,
+    "killed": 19,
+    "survived": 0,
+    "errors": 0,
+    "score": 1.0,
+    "feature_test_score": 1.0,
+    "killed_by_feature_tests": 19,
+    "by_operator": {
+      "call-removal": {
+        "killed": 3,
+        "survived": 0,
+        "error": 0
+      },
+      "boolop-swap": {
+        "killed": 3,
+        "survived": 0,
+        "error": 0
+      },
+      "compare-flip": {
+        "killed": 4,
+        "survived": 0,
+        "error": 0
+      },
+      "condition-negate": {
+        "killed": 2,
+        "survived": 0,
+        "error": 0
+      },
+      "not-removal": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      },
+      "int-change": {
+        "killed": 3,
+        "survived": 0,
+        "error": 0
+      },
+      "raise-removal": {
+        "killed": 2,
+        "survived": 0,
+        "error": 0
+      },
+      "augassign-swap": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      }
+    },
+    "survivors": [],
+    "duration_sec": 8.81
+  }
+}

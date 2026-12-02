@@ -1,0 +1,74 @@
+{
+  "task_id": "click-option-constraints",
+  "title": "Conflicting and required options (conflicts_with / requires)",
+  "summary": "Options declare conflicts_with and requires by parameter name. After all parameters are processed, Click enforces them based on ParameterSource (anything but DEFAULT counts as set), in a defined order, with exact usage-error messages, TypeError for invalid declarations, and no checks during resilient parsing.",
+  "category": "feature",
+  "difficulty_hint": "medium",
+  "taxonomy": {
+    "subsystem": "parameter-validation",
+    "change_kind": "extend-existing-api",
+    "interaction": "parameter-sources",
+    "rule_type": "cross-parameter-validation"
+  },
+  "public_api": [
+    "click.Option(conflicts_with=..., requires=...)",
+    "Option.conflicts_with",
+    "Option.requires"
+  ],
+  "new_identifiers": [
+    "conflicts_with"
+  ],
+  "feature_test_file": "tests/test_taskforge_option_constraints.py",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "Option(conflicts_with=..., requires=...) stored as tuples of parameter names",
+      "text": ""
+    },
+    {
+      "id": "R2",
+      "title": "'Set' means parameter source other than DEFAULT (command line, env, default_map, prompt)",
+      "text": ""
+    },
+    {
+      "id": "R3",
+      "title": "conflicts_with violation is a UsageError naming the declaring option first",
+      "text": ""
+    },
+    {
+      "id": "R4",
+      "title": "requires violation is a UsageError",
+      "text": ""
+    },
+    {
+      "id": "R5",
+      "title": "Options named with Click's error hint ('-j' / '--json')",
+      "text": ""
+    },
+    {
+      "id": "R6",
+      "title": "Checked after processing, in declaration order, conflicts before requires, first violation only",
+      "text": ""
+    },
+    {
+      "id": "R7",
+      "title": "Eager --help/--version still work",
+      "text": ""
+    },
+    {
+      "id": "R8",
+      "title": "Unknown names (incl. flags, arguments) raise TypeError with exact message",
+      "text": ""
+    },
+    {
+      "id": "R9",
+      "title": "No checks during resilient parsing",
+      "text": ""
+    },
+    {
+      "id": "R10",
+      "title": "Group options are checked before subcommands run",
+      "text": ""
+    }
+  ]
+}

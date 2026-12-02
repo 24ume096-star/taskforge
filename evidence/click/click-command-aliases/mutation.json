@@ -1,0 +1,869 @@
+{
+  "status": "ok",
+  "generated": 43,
+  "executed": 43,
+  "killed": 42,
+  "survived": 1,
+  "errors": 0,
+  "score": 0.9767,
+  "feature_test_score": 0.9767,
+  "killed_by_feature_tests": 42,
+  "by_operator": {
+    "compare-flip": {
+      "killed": 13,
+      "survived": 0,
+      "error": 0
+    },
+    "condition-negate": {
+      "killed": 11,
+      "survived": 0,
+      "error": 0
+    },
+    "call-removal": {
+      "killed": 8,
+      "survived": 0,
+      "error": 0
+    },
+    "boolop-swap": {
+      "killed": 2,
+      "survived": 1,
+      "error": 0
+    },
+    "raise-removal": {
+      "killed": 3,
+      "survived": 0,
+      "error": 0
+    },
+    "continue-to-break": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    },
+    "return-none": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    },
+    "arith-swap": {
+      "killed": 2,
+      "survived": 0,
+      "error": 0
+    },
+    "int-change": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    }
+  },
+  "survivors": [
+    {
+      "id": "core:2201:11:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 2201,
+      "operator": "boolop-swap",
+      "original": "cmd is not None and cmd_name not in self.commands",
+      "replacement": "(cmd is not None or cmd_name not in self.commands)",
+      "status": "survived"
+    }
+  ],
+  "mutants": [
+    {
+      "id": "core:1087:11:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1087,
+      "operator": "compare-flip",
+      "original": "aliases is None",
+      "replacement": "(aliases is not None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1087:11:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1087,
+      "operator": "condition-negate",
+      "original": "aliases is None",
+      "replacement": "(not (aliases is None))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1089:13:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1089,
+      "operator": "condition-negate",
+      "original": "isinstance(aliases, str)",
+      "replacement": "(not (isinstance(aliases, str)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1774:12:call-removal",
+      "file": "src/click/core.py",
+      "line": 1774,
+      "operator": "call-removal",
+      "original": "self._register_aliases(cmd_name, cmd)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_group_constructor_detects_conflicts",
+        "test_group_constructor_registers_aliases[False]",
+        "test_group_constructor_registers_aliases[True]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1844:11:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 1844,
+      "operator": "boolop-swap",
+      "original": "owner is not None and owner != name",
+      "replacement": "(owner is not None or owner != name)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1844:11:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1844,
+      "operator": "compare-flip",
+      "original": "owner is not None",
+      "replacement": "(owner is None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1844:11:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1844,
+      "operator": "condition-negate",
+      "original": "owner is not None and owner != name",
+      "replacement": "(not (owner is not None and owner != name))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1844:33:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1844,
+      "operator": "compare-flip",
+      "original": "owner != name",
+      "replacement": "(owner == name)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_command_name_conflicting_with_alias"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1845:12:raise-removal",
+      "file": "src/click/core.py",
+      "line": 1845,
+      "operator": "raise-removal",
+      "original": "raise ValueError(\n                f\"Command name {name!r} is already used as an alias of\"\n                f\" command {owner!r}.\"\n            )",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_command_name_conflicting_with_alias"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1850:8:call-removal",
+      "file": "src/click/core.py",
+      "line": 1850,
+      "operator": "call-removal",
+      "original": "self._check_aliases(name, cmd)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_failed_registration_leaves_group_unchanged"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1851:8:call-removal",
+      "file": "src/click/core.py",
+      "line": 1851,
+      "operator": "call-removal",
+      "original": "self._release_aliases(name)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_released_alias_can_be_used_by_another_command",
+        "test_replacing_command_releases_old_aliases"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1853:8:call-removal",
+      "file": "src/click/core.py",
+      "line": 1853,
+      "operator": "call-removal",
+      "original": "self._register_aliases(name, cmd)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup",
+        "test_command_name_conflicting_with_alias"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1857:15:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1857,
+      "operator": "compare-flip",
+      "original": "alias == name",
+      "replacement": "(alias != name)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_decorator_conflict_raises",
+        "test_failed_registration_leaves_group_unchanged"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1857:15:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1857,
+      "operator": "condition-negate",
+      "original": "alias == name",
+      "replacement": "(not (alias == name))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_decorator_conflict_raises",
+        "test_failed_registration_leaves_group_unchanged"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1858:16:continue-to-break",
+      "file": "src/click/core.py",
+      "line": 1858,
+      "operator": "continue-to-break",
+      "original": "continue",
+      "replacement": "break",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_equal_to_own_name_is_ignored"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1859:15:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1859,
+      "operator": "compare-flip",
+      "original": "alias in self.commands",
+      "replacement": "(alias not in self.commands)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1859:15:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1859,
+      "operator": "condition-negate",
+      "original": "alias in self.commands",
+      "replacement": "(not (alias in self.commands))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1863:15:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1863,
+      "operator": "compare-flip",
+      "original": "other != name",
+      "replacement": "(other == name)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1863:15:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1863,
+      "operator": "condition-negate",
+      "original": "other != name",
+      "replacement": "(not (other != name))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1864:16:raise-removal",
+      "file": "src/click/core.py",
+      "line": 1864,
+      "operator": "raise-removal",
+      "original": "raise ValueError(\n                    f\"Alias {alias!r} of command {name!r} is already used by\"\n                    f\" command {other!r}.\"\n                )",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_command_name",
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_decorator_conflict_raises",
+        "test_failed_registration_leaves_group_unchanged"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1871:15:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1871,
+      "operator": "compare-flip",
+      "original": "target == name",
+      "replacement": "(target != name)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_in_chain_mode",
+        "test_get_command_resolves_alias",
+        "test_invoke_by_name_or_alias[del]",
+        "test_invoke_by_name_or_alias[rm]",
+        "test_released_alias_can_be_used_by_another_command"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1871:15:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1871,
+      "operator": "condition-negate",
+      "original": "target == name",
+      "replacement": "(not (target == name))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_in_chain_mode",
+        "test_get_command_resolves_alias",
+        "test_invoke_by_name_or_alias[del]",
+        "test_invoke_by_name_or_alias[rm]",
+        "test_released_alias_can_be_used_by_another_command"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1875:8:call-removal",
+      "file": "src/click/core.py",
+      "line": 1875,
+      "operator": "call-removal",
+      "original": "self._check_aliases(name, cmd)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_group_constructor_detects_conflicts"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1877:15:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1877,
+      "operator": "compare-flip",
+      "original": "alias != name",
+      "replacement": "(alias == name)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup",
+        "test_command_name_conflicting_with_alias"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1877:15:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1877,
+      "operator": "condition-negate",
+      "original": "alias != name",
+      "replacement": "(not (alias != name))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_conflicting_with_other_alias",
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup",
+        "test_command_name_conflicting_with_alias"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2036:11:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 2036,
+      "operator": "boolop-swap",
+      "original": "cmd is None and cmd_name in self.command_aliases",
+      "replacement": "(cmd is None or cmd_name in self.command_aliases)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_failed_registration_leaves_group_unchanged",
+        "test_get_command_resolves_alias",
+        "test_replacing_command_releases_old_aliases",
+        "test_token_normalize_func_applies_to_aliases",
+        "test_unknown_command_suggestions_still_include_names"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2036:11:compare-flip",
+      "file": "src/click/core.py",
+      "line": 2036,
+      "operator": "compare-flip",
+      "original": "cmd is None",
+      "replacement": "(cmd is not None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup",
+        "test_get_command_resolves_alias",
+        "test_group_constructor_registers_aliases[False]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2036:11:condition-negate",
+      "file": "src/click/core.py",
+      "line": 2036,
+      "operator": "condition-negate",
+      "original": "cmd is None and cmd_name in self.command_aliases",
+      "replacement": "(not (cmd is None and cmd_name in self.command_aliases))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup",
+        "test_failed_registration_leaves_group_unchanged",
+        "test_get_command_resolves_alias"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2036:27:compare-flip",
+      "file": "src/click/core.py",
+      "line": 2036,
+      "operator": "compare-flip",
+      "original": "cmd_name in self.command_aliases",
+      "replacement": "(cmd_name not in self.command_aliases)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup",
+        "test_failed_registration_leaves_group_unchanged",
+        "test_get_command_resolves_alias"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2039:8:return-none",
+      "file": "src/click/core.py",
+      "line": 2039,
+      "operator": "return-none",
+      "original": "return cmd",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_alias_in_chain_mode",
+        "test_alias_of_subgroup",
+        "test_get_command_resolves_alias",
+        "test_group_constructor_registers_aliases[False]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2073:61:compare-flip",
+      "file": "src/click/core.py",
+      "line": 2073,
+      "operator": "compare-flip",
+      "original": "alias != subcommand",
+      "replacement": "(alias == subcommand)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_help_lists_aliases_next_to_name",
+        "test_short_help_is_truncated_next_to_longest_label"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2074:19:condition-negate",
+      "file": "src/click/core.py",
+      "line": 2074,
+      "operator": "condition-negate",
+      "original": "aliases",
+      "replacement": "(not (aliases))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_help_lists_aliases_next_to_name",
+        "test_short_help_is_truncated_next_to_longest_label"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2075:20:call-removal",
+      "file": "src/click/core.py",
+      "line": 2075,
+      "operator": "call-removal",
+      "original": "labels.append(f\"{subcommand} ({', '.join(aliases)})\")",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_help_lists_aliases_next_to_name",
+        "test_short_help_is_truncated_next_to_longest_label"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2077:20:call-removal",
+      "file": "src/click/core.py",
+      "line": 2077,
+      "operator": "call-removal",
+      "original": "labels.append(subcommand)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_help_lists_aliases_next_to_name",
+        "test_short_help_is_truncated_next_to_longest_label"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2078:20:arith-swap",
+      "file": "src/click/core.py",
+      "line": 2078,
+      "operator": "arith-swap",
+      "original": "formatter.width - 6 - max(len(label) for label in labels)",
+      "replacement": "(formatter.width - 6 + max((len(label) for label in labels)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_short_help_is_truncated_next_to_longest_label"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2078:20:arith-swap",
+      "file": "src/click/core.py",
+      "line": 2078,
+      "operator": "arith-swap",
+      "original": "formatter.width - 6",
+      "replacement": "(formatter.width + 6)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_short_help_is_truncated_next_to_longest_label"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2078:38:int-change",
+      "file": "src/click/core.py",
+      "line": 2078,
+      "operator": "int-change",
+      "original": "6",
+      "replacement": "7",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_short_help_is_truncated_next_to_longest_label"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2083:16:call-removal",
+      "file": "src/click/core.py",
+      "line": 2083,
+      "operator": "call-removal",
+      "original": "rows.append((label, help))",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_alias_equal_to_own_name_is_ignored",
+        "test_help_column_alignment_accounts_for_aliases",
+        "test_help_does_not_list_aliases_separately_or_hidden",
+        "test_help_lists_aliases_next_to_name",
+        "test_short_help_is_truncated_next_to_longest_label"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2194:12:raise-removal",
+      "file": "src/click/core.py",
+      "line": 2194,
+      "operator": "raise-removal",
+      "original": "raise NoSuchCommand(\n                cmd_name,\n                possibilities=[*self.commands, *self.command_aliases],\n                ctx=ctx,\n            )",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_unknown_command_suggestions_still_include_names",
+        "test_unknown_command_suggests_alias"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2201:11:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 2201,
+      "operator": "boolop-swap",
+      "original": "cmd is not None and cmd_name not in self.commands",
+      "replacement": "(cmd is not None or cmd_name not in self.commands)",
+      "status": "survived"
+    },
+    {
+      "id": "core:2201:11:compare-flip",
+      "file": "src/click/core.py",
+      "line": 2201,
+      "operator": "compare-flip",
+      "original": "cmd is not None",
+      "replacement": "(cmd is None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_invoke_by_name_or_alias[del]",
+        "test_invoke_by_name_or_alias[rm]",
+        "test_token_normalize_func_applies_to_aliases",
+        "test_usage_uses_registered_name"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2201:11:condition-negate",
+      "file": "src/click/core.py",
+      "line": 2201,
+      "operator": "condition-negate",
+      "original": "cmd is not None and cmd_name not in self.commands",
+      "replacement": "(not (cmd is not None and cmd_name not in self.commands))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_invoke_by_name_or_alias[del]",
+        "test_invoke_by_name_or_alias[rm]",
+        "test_token_normalize_func_applies_to_aliases",
+        "test_usage_uses_registered_name"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:2201:31:compare-flip",
+      "file": "src/click/core.py",
+      "line": 2201,
+      "operator": "compare-flip",
+      "original": "cmd_name not in self.commands",
+      "replacement": "(cmd_name in self.commands)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_invoke_by_name_or_alias[del]",
+        "test_invoke_by_name_or_alias[rm]",
+        "test_token_normalize_func_applies_to_aliases",
+        "test_usage_uses_registered_name"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    }
+  ],
+  "duration_sec": 42.87
+}

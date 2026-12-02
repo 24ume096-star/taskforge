@@ -1,0 +1,74 @@
+{
+  "task_id": "click-duration-type",
+  "title": "A Duration parameter type for Click",
+  "summary": "New click.Duration ParamType converting strings such as '1h30m', '2d 4h' or '500ms' into datetime.timedelta, with a strict grammar (ordered, unique, case-insensitive units), plain seconds, Python value handling, inclusive bounds, overflow handling, CLI integration and type inference from timedelta.",
+  "category": "feature",
+  "difficulty_hint": "medium",
+  "taxonomy": {
+    "subsystem": "parameter-types",
+    "change_kind": "new-public-api",
+    "interaction": "value-conversion",
+    "rule_type": "parsing-grammar"
+  },
+  "public_api": [
+    "click.Duration",
+    "click.types.Duration",
+    "click.types.convert_type"
+  ],
+  "new_identifiers": [
+    "Duration"
+  ],
+  "feature_test_file": "tests/test_taskforge_duration_type.py",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "click.Duration / click.types.Duration ParamType named 'duration' with min/max",
+      "text": ""
+    },
+    {
+      "id": "R2",
+      "title": "Component grammar: number+unit (w, d, h, m, s, ms), case-insensitive, summed, whitespace-separated",
+      "text": ""
+    },
+    {
+      "id": "R3",
+      "title": "A plain number is seconds",
+      "text": ""
+    },
+    {
+      "id": "R4",
+      "title": "Invalid strings, repeated or out-of-order units fail with the exact message",
+      "text": ""
+    },
+    {
+      "id": "R5",
+      "title": "timedelta passthrough; numbers are seconds; negatives, bools, other types invalid",
+      "text": ""
+    },
+    {
+      "id": "R6",
+      "title": "Inclusive min/max bounds with exact messages for every input kind",
+      "text": ""
+    },
+    {
+      "id": "R7",
+      "title": "Unrepresentable values fail with 'is out of range.'",
+      "text": ""
+    },
+    {
+      "id": "R8",
+      "title": "CLI integration: command line, env vars, defaults, prompts, usage errors, DURATION metavar",
+      "text": ""
+    },
+    {
+      "id": "R9",
+      "title": "type=timedelta and timedelta defaults infer Duration",
+      "text": ""
+    },
+    {
+      "id": "R10",
+      "title": "to_info_dict reports min and max",
+      "text": ""
+    }
+  ]
+}

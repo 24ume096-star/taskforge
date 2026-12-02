@@ -1,0 +1,36 @@
+FROM ${base_image}
+
+LABEL org.taskforge.repo="${repo_url}" \
+      org.taskforge.base_ref="${base_ref}" \
+      org.taskforge.base_commit="${base_commit}"
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ${apt_packages} \
+ && rm -rf /var/lib/apt/lists/* \
+ && git config --system --add safe.directory '*'
+
+# The repository at the pinned base commit. Only that commit is fetched, so
+# later upstream history (which could contain solutions) is not in the image.
+ARG REPO_URL=${repo_url}
+ARG BASE_COMMIT=${base_commit}
+RUN git init -q ${workdir} \
+ && git -C ${workdir} remote add origin "$$REPO_URL" \
+ && git -C ${workdir} fetch -q --depth 1 origin "$$BASE_COMMIT" \
+ && git -C ${workdir} checkout -q --detach FETCH_HEAD \
+ && git -C ${workdir} remote remove origin \
+ && test "$$(git -C ${workdir} rev-parse HEAD)" = "$$BASE_COMMIT"
+
+RUN python3 -m venv ${venv}
+ENV PATH=${venv}/bin:$$PATH \
+    VIRTUAL_ENV=${venv}
+
+# Test tooling pinned to the versions in the project's own lock file.
+RUN pip install ${pip_requirements} \
+ && ${install_command}
+
+WORKDIR ${workdir}

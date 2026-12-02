@@ -1,0 +1,201 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..4b3315d 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,13 @@
++## Version 8.6.0
++
++Unreleased
++
++- {class}`Option` accepts `conflicts_with` and `requires`, names of other
++  options of the same command that cannot be combined with it or must be given
++  with it. Violations are reported as usage errors once all parameters are
++  processed. An option counts as set when its value does not come from its own
++  default.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/options.md b/docs/options.md
+index df78abb..24f789e 100644
+--- a/docs/options.md
++++ b/docs/options.md
+@@ -643,6 +643,36 @@ these rules, in order:
+    from the same source and tier (all auto-derived defaults, or all explicit
+    defaults), the option declared last in the source code keeps the slot.
+ 
++## Conflicting and Required Options
++
++Some options only make sense together, and some cannot be combined. Declare
++these rules with `conflicts_with` and `requires`, listing other options of the
++same command by their parameter name. Click checks them after every parameter
++has been processed and reports a usage error.
++
++```{eval-rst}
++.. click:example::
++
++    @click.command()
++    @click.option("--json", "as_json", is_flag=True, conflicts_with="yaml")
++    @click.option("--yaml", is_flag=True)
++    @click.option("--password", requires="user")
++    @click.option("--user")
++    def export(as_json, yaml, password, user):
++        click.echo("exporting")
++
++.. click:run::
++
++    invoke(export, args=["--json", "--yaml"])
++    invoke(export, args=["--password", "secret"])
++```
++
++An option counts as *set* when its value comes from the command line, an
++environment variable, a prompt, or the context's `default_map`, that is, when
++{meth}`Context.get_parameter_source` returns anything other than
++{attr}`ParameterSource.DEFAULT`. An option's own default never satisfies or
++violates a constraint.
++
+ ## Values from Environment Variables
+ 
+ To pass in a value from a specific environment variable use `envvar`.
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7ba1035 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -121,6 +121,14 @@ def _format_deprecated_suffix(deprecated: bool | str) -> str:
+     return ""
+ 
+ 
++def _as_name_tuple(value: cabc.Sequence[str] | str | None) -> tuple[str, ...]:
++    if value is None:
++        return ()
++    if isinstance(value, str):
++        return (value,)
++    return tuple(value)
++
++
+ def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:
+     return list(zip(*repeat(iter(iterable), batch_size), strict=False))
+ 
+@@ -1384,6 +1392,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            self._check_option_constraints(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1397,6 +1408,66 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_option_constraints(self, ctx: Context) -> None:
++        """Enforce :attr:`Option.conflicts_with` and :attr:`Option.requires`
++        once every parameter has been processed.
++
++        An option counts as set when its value did not come from its own
++        default, i.e. it came from the command line, an environment variable,
++        a prompt, or the context's ``default_map``.
++        """
++        params = self.get_params(ctx)
++        options: dict[str, Option] = {}
++
++        for param in params:
++            if isinstance(param, Option) and param.name:
++                options.setdefault(param.name, param)
++
++        constrained = [
++            param
++            for param in params
++            if isinstance(param, Option) and (param.conflicts_with or param.requires)
++        ]
++
++        for param in constrained:
++            for name in (*param.conflicts_with, *param.requires):
++                if name not in options:
++                    raise TypeError(
++                        f"Option {param.get_error_hint(ctx)} declares a constraint"
++                        f" on unknown option {name!r}."
++                    )
++
++        def is_set(name: str) -> bool:
++            source = ctx.get_parameter_source(name)
++            return source is not None and source is not ParameterSource.DEFAULT
++
++        for param in constrained:
++            if not is_set(param.name):
++                continue
++
++            for name in param.conflicts_with:
++                if is_set(name):
++                    raise UsageError(
++                        _(
++                            "Option {option} cannot be used together with option"
++                            " {other}."
++                        ).format(
++                            option=param.get_error_hint(ctx),
++                            other=options[name].get_error_hint(ctx),
++                        ),
++                        ctx=ctx,
++                    )
++
++            for name in param.requires:
++                if not is_set(name):
++                    raise UsageError(
++                        _("Option {option} requires option {other}.").format(
++                            option=param.get_error_hint(ctx),
++                            other=options[name].get_error_hint(ctx),
++                        ),
++                        ctx=ctx,
++                    )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2932,8 +3003,15 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: Names of other options of the same command that
++        cannot be set together with this option. A single string is one name.
++    :param requires: Names of other options of the same command that must be
++        set whenever this option is set. A single string is one name.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6
++        Added the ``conflicts_with`` and ``requires`` parameters.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +3057,8 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    conflicts_with: tuple[str, ...]
++    requires: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3079,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | str | None = None,
++        requires: cabc.Sequence[str] | str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3092,11 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        #: Names of options that cannot be set together with this one.
++        self.conflicts_with = _as_name_tuple(conflicts_with)
++        #: Names of options that must be set whenever this one is set.
++        self.requires = _as_name_tuple(requires)
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

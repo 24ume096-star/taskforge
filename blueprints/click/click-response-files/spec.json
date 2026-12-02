@@ -1,0 +1,74 @@
+{
+  "task_id": "click-response-files",
+  "title": "Response files (@file arguments)",
+  "summary": "Opt-in response_file_prefix context setting: the top-level context replaces prefixed arguments with the lines of the named UTF-8 file (trimmed, comments and blanks skipped, never split), recursively with cycle detection, doubled-prefix escapes, '--' ending expansion, clear usage errors, and no expansion during resilient parsing.",
+  "category": "feature",
+  "difficulty_hint": "medium",
+  "taxonomy": {
+    "subsystem": "argument-preprocessing",
+    "change_kind": "new-public-api",
+    "interaction": "filesystem",
+    "rule_type": "input-expansion"
+  },
+  "public_api": [
+    "click.Context(response_file_prefix=...)",
+    "Context.response_file_prefix",
+    "Command.make_context"
+  ],
+  "new_identifiers": [
+    "response_file_prefix"
+  ],
+  "feature_test_file": "tests/test_taskforge_response_files.py",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "Context(response_file_prefix=None) setting, opt-in, any prefix string",
+      "text": ""
+    },
+    {
+      "id": "R2",
+      "title": "Expanded once on the top-level context in make_context; subcommand settings ignored",
+      "text": ""
+    },
+    {
+      "id": "R3",
+      "title": "Prefixed arguments are replaced in place by the file's arguments",
+      "text": ""
+    },
+    {
+      "id": "R4",
+      "title": "UTF-8, one trimmed argument per line, blank and # lines skipped, no splitting",
+      "text": ""
+    },
+    {
+      "id": "R5",
+      "title": "Nested files; relative paths resolve against the working directory",
+      "text": ""
+    },
+    {
+      "id": "R6",
+      "title": "Recursive inclusion is a usage error naming the path as written",
+      "text": ""
+    },
+    {
+      "id": "R7",
+      "title": "Doubled prefix escapes; the bare prefix is kept",
+      "text": ""
+    },
+    {
+      "id": "R8",
+      "title": "A '--' from the command line or a file ends expansion",
+      "text": ""
+    },
+    {
+      "id": "R9",
+      "title": "Unreadable files are usage errors with 'Could not read response file' message",
+      "text": ""
+    },
+    {
+      "id": "R10",
+      "title": "No expansion during resilient parsing",
+      "text": ""
+    }
+  ]
+}

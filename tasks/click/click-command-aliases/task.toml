@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+[task]
+name = "taskforge/click-command-aliases"
+description = "Command aliases for Click groups"
+keywords = ["click", "python", "feature", "command-dispatch"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+category = "feature"
+difficulty = "hard"
+difficulty_heuristic_score = 3.95
+subsystem = "command-dispatch"
+change_kind = "extend-existing-api"
+interaction = "command-resolution"
+rule_type = "name-resolution"
+requirements = 10
+fail_to_pass = 31
+pass_to_pass = 2434
+solution_lines_added = 137
+solution_files = ["CHANGES.md", "docs/commands-and-groups.md", "src/click/core.py"]
+generator = "taskforge 1.0.0"
+generator_model = "claude-opus-5-5"
+
+[metadata.harbor.lint]
+# SWE-style grading needs the agent's working tree, so the verifier runs in
+# the agent's container (Harbor's default for single-step tasks).
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1200.0

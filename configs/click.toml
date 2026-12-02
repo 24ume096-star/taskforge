@@ -1,0 +1,74 @@
+# TaskForge repository profile for pallets/click.
+#
+# A profile is the only repository-specific input to the factory: where the
+# repository lives, which commit tasks start from, how the Docker environment
+# is built, and how the existing test suite runs.
+
+[repo]
+id = "click"
+name = "pallets/click"
+url = "https://github.com/pallets/click.git"
+web_url = "https://github.com/pallets/click"
+base_ref = "8.5.1"                                          # latest stable release tag
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"     # full 40-char hash of 8.5.1
+upstream_branch = "main"                                    # used by the novelty guard
+license = "BSD-3-Clause"
+language = "python"
+package = "click"
+description = "Click, a Python toolkit for building command line interfaces"
+
+[environment]
+base_image = "ubuntu:24.04"
+apt_packages = ["ca-certificates", "git", "less", "python3", "python3-venv"]
+venv = "/opt/venv"
+workdir = "/app"
+# Exact pins taken from click's own uv.lock at the base commit (pytest group).
+pip_requirements = [
+  "flit_core==3.12.0",
+  "iniconfig==2.3.0",
+  "packaging==26.0",
+  "pluggy==1.6.0",
+  "pygments==2.20.0",
+  "pytest==9.0.2",
+]
+install_command = "pip install --no-deps --no-build-isolation -e /app"
+
+[tests]
+framework = "pytest"
+test_dir = "tests"
+pytest_targets = ["tests"]
+per_test_timeout_sec = 60
+pytest_timeout_sec = 1500
+baseline_runs = 3
+# The verifier pins pytest configuration so agents cannot weaken it by editing
+# pyproject.toml. Mirrors click's [tool.pytest.ini_options].
+pytest_ini = """
+[pytest]
+filterwarnings =
+    error
+markers =
+    stress: high-iteration stress tests for race conditions
+addopts = -m "not stress"
+"""
+
+[analysis]
+source_root = "src/click"
+source_files = [
+  "core.py", "types.py", "decorators.py", "termui.py", "testing.py",
+  "formatting.py", "exceptions.py", "parser.py", "shell_completion.py",
+  "utils.py", "globals.py",
+]
+changelog = "CHANGES.md"
+docs_dir = "docs"
+
+[local]
+# Fast inner loop without Docker: a local venv with the same pins, and the
+# worktree's source directory on PYTHONPATH instead of an editable install.
+python = "python3.12"
+pythonpath = ["src"]
+
+[task_defaults]
+org = "taskforge"
+agent_timeout_sec = 3600
+verifier_timeout_sec = 1800
+build_timeout_sec = 1200

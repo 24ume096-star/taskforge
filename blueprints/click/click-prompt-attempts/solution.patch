@@ -1,0 +1,225 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..20c7d0f 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,12 @@
++## Version 8.6.0
++
++Unreleased
++
++- {func}`prompt` accepts `max_attempts`, the number of invalid answers (failed
++  conversions or mismatched confirmations) to accept before raising the new
++  {exc}`TooManyAttempts` error. {class}`Option` forwards `prompt_max_attempts`
++  to it.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/prompts.md b/docs/prompts.md
+index f11b416..0fb62a5 100644
+--- a/docs/prompts.md
++++ b/docs/prompts.md
+@@ -166,3 +166,26 @@ To describe what the default value will be, set it in ``show_default``.
+ 
+    invoke(hello, args=["--help"])
+ ```
++
++## Limiting Invalid Attempts
++
++By default a prompt asks again until the input is valid. Pass `max_attempts`
++to give up after that many invalid answers. Both failed conversions and
++mismatched confirmations count; blank input that is simply asked again does
++not. When the limit is reached, {func}`prompt` raises
++{exc}`TooManyAttempts`, which Click reports as an error with exit code 1.
++
++```{eval-rst}
++.. click:example::
++
++    @click.command()
++    def configure():
++        port = click.prompt("Port", type=int, max_attempts=3)
++        click.echo(f"Using port {port}")
++```
++
++Options that prompt accept the same limit as `prompt_max_attempts`:
++
++```python
++@click.option("--port", type=int, prompt=True, prompt_max_attempts=3)
++```
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..26d68bd 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -36,6 +36,7 @@ from .exceptions import FileError as FileError
+ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
++from .exceptions import TooManyAttempts as TooManyAttempts
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..5e8f26b 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2916,6 +2916,8 @@ class Option(Parameter):
+         without a value.
+     :param hide_input: If this is ``True`` then the input on the prompt
+         will be hidden from the user. This is useful for password input.
++    :param prompt_max_attempts: Passed to :func:`prompt` as ``max_attempts``
++        when the option prompts for a value.
+     :param is_flag: forces this option to act as a flag.  The default is
+                     auto detection.
+     :param flag_value: which value should be used for this flag if it's
+@@ -2967,6 +2969,7 @@ class Option(Parameter):
+     prompt_required: bool
+     hide_input: bool
+     hidden: bool
++    prompt_max_attempts: int | None
+ 
+     _flag_needs_value: bool
+     is_flag: bool
+@@ -2999,6 +3002,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        prompt_max_attempts: int | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3027,6 +3031,7 @@ class Option(Parameter):
+         self.prompt_required = prompt_required
+         self.hide_input = hide_input
+         self.hidden = hidden
++        self.prompt_max_attempts = prompt_max_attempts
+ 
+         # Phase 2: flag-kind inference.
+         self.is_flag, self._flag_needs_value = self._infer_flag_kind(
+@@ -3549,6 +3554,7 @@ class Option(Parameter):
+             show_choices=self.show_choices,
+             confirmation_prompt=self.confirmation_prompt,
+             value_proc=lambda x: self.process_value(ctx, x),
++            max_attempts=self.prompt_max_attempts,
+             **prompt_kwargs,
+         )
+ 
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..6b74c6d 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -359,6 +359,27 @@ class FileError(ClickException):
+         )
+ 
+ 
++class TooManyAttempts(ClickException):
++    """Raised by :func:`prompt` when the user gave as many invalid answers as
++    its ``max_attempts`` allows.
++
++    :param attempts: The number of invalid attempts that were made.
++
++    .. versionadded:: 8.6
++    """
++
++    attempts: t.Final[int]
++
++    def __init__(self, attempts: int) -> None:
++        message = ngettext(
++            "Aborting after {attempts} invalid attempt.",
++            "Aborting after {attempts} invalid attempts.",
++            attempts,
++        ).format(attempts=attempts)
++        super().__init__(message)
++        self.attempts = attempts
++
++
+ class Abort(RuntimeError):
+     """An internal signalling exception that signals Click to abort."""
+ 
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..9d5e3cf 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -16,6 +16,7 @@ from . import _compat
+ from ._compat import isatty
+ from ._compat import strip_ansi
+ from .exceptions import Abort
++from .exceptions import TooManyAttempts
+ from .exceptions import UsageError
+ from .globals import resolve_color_default
+ from .types import Choice
+@@ -147,6 +148,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +164,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +179,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -205,6 +209,12 @@ def prompt(
+                          For example if type is a Choice of either day or week,
+                          show_choices is true and text is "Group by" then the
+                          prompt will be "Group by (day, week): ".
++    :param max_attempts: The number of invalid answers (failed conversions
++        or mismatched confirmations) to accept before giving up by raising
++        :exc:`TooManyAttempts`. ``None`` asks until a valid value is given.
++
++    .. versionchanged:: 8.6
++        Added the ``max_attempts`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         Generically typed: the return type is narrowed by ``type``,
+@@ -244,6 +254,22 @@ def prompt(
+                 echo(None, err=err)
+             raise Abort() from None
+ 
++    if max_attempts is not None and (
++        isinstance(max_attempts, bool)
++        or not isinstance(max_attempts, int)
++        or max_attempts < 1
++    ):
++        raise ValueError("max_attempts must be a positive integer.")
++
++    failures = 0
++
++    def count_failure() -> None:
++        nonlocal failures
++        failures += 1
++
++        if max_attempts is not None and failures >= max_attempts:
++            raise TooManyAttempts(max_attempts)
++
+     if value_proc is None:
+         value_proc = convert_type(type, default)
+ 
+@@ -273,6 +299,7 @@ def prompt(
+         except UsageError as e:
+             message = _mask_hidden_input(e.message, value) if hide_input else e.message
+             echo(_("Error: {message}").format(message=message), err=err)
++            count_failure()
+             continue
+         if not confirmation_prompt:
+             return result
+@@ -284,6 +311,7 @@ def prompt(
+         if value == value2:
+             return result
+         echo(_("Error: The two entered values do not match."), err=err)
++        count_failure()
+ 
+ 
+ def confirm(

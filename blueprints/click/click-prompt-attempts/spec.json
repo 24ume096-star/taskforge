@@ -1,0 +1,61 @@
+{
+  "task_id": "click-prompt-attempts",
+  "title": "Limit invalid answers to prompts (max_attempts)",
+  "summary": "click.prompt(max_attempts=...) counts failed conversions and mismatched confirmations (not blank re-asks) and raises the new click.TooManyAttempts ClickException (exit code 1, pluralised message) when the limit is reached; argument validation; Option(prompt_max_attempts=...) forwards the limit.",
+  "category": "feature",
+  "difficulty_hint": "easy",
+  "taxonomy": {
+    "subsystem": "interactive-prompts",
+    "change_kind": "extend-existing-api",
+    "interaction": "stdin",
+    "rule_type": "retry-limit"
+  },
+  "public_api": [
+    "click.prompt(max_attempts=...)",
+    "click.TooManyAttempts",
+    "click.Option(prompt_max_attempts=...)"
+  ],
+  "new_identifiers": [
+    "max_attempts",
+    "TooManyAttempts",
+    "prompt_max_attempts"
+  ],
+  "feature_test_file": "tests/test_taskforge_prompt_attempts.py",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "prompt(max_attempts=None) keeps unlimited behaviour",
+      "text": ""
+    },
+    {
+      "id": "R2",
+      "title": "Invalid attempts: conversion UsageErrors and confirmation mismatches; blank re-asks excluded",
+      "text": ""
+    },
+    {
+      "id": "R3",
+      "title": "Error line printed, then TooManyAttempts raised at the limit without re-asking",
+      "text": ""
+    },
+    {
+      "id": "R4",
+      "title": "click.TooManyAttempts ClickException: attempts attribute, exit code 1, pluralised message",
+      "text": ""
+    },
+    {
+      "id": "R5",
+      "title": "A valid answer within the limit is returned",
+      "text": ""
+    },
+    {
+      "id": "R6",
+      "title": "max_attempts must be a positive int (not bool): ValueError before prompting",
+      "text": ""
+    },
+    {
+      "id": "R7",
+      "title": "Option(prompt_max_attempts=...) forwards the limit to its prompt",
+      "text": ""
+    }
+  ]
+}

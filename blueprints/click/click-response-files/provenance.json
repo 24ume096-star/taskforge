@@ -1,0 +1,10 @@
+{
+  "generator": {
+    "kind": "interactive-agent-session",
+    "model": "claude-opus-5-5",
+    "description": "Claude Opus 5.5 acting as the TaskForge generator in an agent session: picked the feature from the taxonomy, implemented it in an isolated worktree at the base commit, wrote the hidden tests and the instruction; captured with taskforge.capture."
+  },
+  "pipeline_version": "1.0.0",
+  "captured_at": "2026-12-02T11:24:47+0530",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+}

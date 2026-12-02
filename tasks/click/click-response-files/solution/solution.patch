@@ -1,0 +1,195 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..219fee6 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,12 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add response files. With the `response_file_prefix` context setting on the
++  top-level command, an argument such as `@args.txt` is replaced by the
++  arguments listed in that file, one per line. Files can be nested, `#` lines
++  are comments, a doubled prefix escapes it, and `--` ends expansion.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/advanced.md b/docs/advanced.md
+index d8fba68..12ebcc1 100644
+--- a/docs/advanced.md
++++ b/docs/advanced.md
+@@ -209,6 +209,45 @@ token to lowercase:
+     invoke(cli, prog_name='cli', args=['--NAME=Pete'])
+ ```
+ 
++(response-files)=
++
++## Response Files
++
++Long command lines can be kept in *response files*. Set
++`response_file_prefix` in the top-level command's `context_settings`; every
++argument that starts with that prefix is then replaced by the arguments listed
++in the named file, one per line.
++
++```{eval-rst}
++.. click:example::
++
++    @click.command(context_settings={"response_file_prefix": "@"})
++    @click.option("--name")
++    @click.argument("files", nargs=-1)
++    def deploy(name, files):
++        click.echo(f"{name}: {', '.join(files)}")
++```
++
++With a file `release.txt` containing:
++
++```text
++# settings for the release build
++--name
++nightly
++dist/app.tar.gz
++```
++
++running `deploy @release.txt extra.txt` is the same as running
++`deploy --name nightly dist/app.tar.gz extra.txt`.
++
++- Leading and trailing whitespace is removed from each line, and blank lines and
++  lines starting with `#` are skipped. A line is never split, so a line can hold
++  an argument that contains spaces.
++- Response files can reference other response files. Relative paths are
++  resolved from the current working directory.
++- Double the prefix to pass a literal argument: `@@name` becomes `@name`.
++- Arguments after a standalone `--` are passed through unchanged.
++
+ ## Invoking Other Commands
+ 
+ Sometimes, it might be interesting to invoke one command from another
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..ce48cf1 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -121,6 +121,76 @@ def _format_deprecated_suffix(deprecated: bool | str) -> str:
+     return ""
+ 
+ 
++def _expand_response_files(ctx: Context, args: cabc.Sequence[str]) -> list[str]:
++    """Replace response file references in ``args`` by the arguments they
++    contain. Expansion stops after a standalone ``--`` argument.
++    """
++    prefix = t.cast(str, ctx.response_file_prefix)
++    escaped = prefix * 2
++    result: list[str] = []
++    literal = False
++
++    def visit(items: cabc.Iterable[str], chain: tuple[str, ...]) -> None:
++        nonlocal literal
++
++        for arg in items:
++            if (
++                literal
++                or not isinstance(arg, str)
++                or arg == prefix
++                or not arg.startswith(prefix)
++            ):
++                if arg == "--":
++                    literal = True
++
++                result.append(arg)
++                continue
++
++            if arg.startswith(escaped):
++                result.append(arg[len(prefix) :])
++                continue
++
++            path = arg[len(prefix) :]
++            key = os.path.abspath(path)
++
++            if key in chain:
++                raise UsageError(
++                    _("Response file {path!r} is included recursively.").format(
++                        path=path
++                    ),
++                    ctx=ctx,
++                )
++
++            try:
++                with open(path, encoding="utf-8") as f:
++                    text = f.read()
++            except (OSError, UnicodeDecodeError) as e:
++                if isinstance(e, OSError) and e.strerror:
++                    reason = e.strerror
++                else:
++                    reason = str(e)
++
++                raise UsageError(
++                    _("Could not read response file {path!r}: {reason}").format(
++                        path=path, reason=reason
++                    ),
++                    ctx=ctx,
++                ) from None
++
++            lines = []
++
++            for line in text.splitlines():
++                line = line.strip()
++
++                if line and not line.startswith("#"):
++                    lines.append(line)
++
++            visit(lines, (*chain, key))
++
++    visit(args, ())
++    return result
++
++
+ def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:
+     return list(zip(*repeat(iter(iterable), batch_size), strict=False))
+ 
+@@ -280,6 +350,13 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param response_file_prefix: If set on the top-level context, command
++        line arguments starting with this prefix name a response file whose
++        lines are inserted as arguments in their place. See
++        :ref:`response-files`.
++
++    .. versionchanged:: 8.6
++        Added the ``response_file_prefix`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -360,6 +437,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        response_file_prefix: str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +585,10 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        #: Prefix that marks a response file argument on the top-level
++        #: context, or ``None`` when response files are disabled.
++        self.response_file_prefix = response_file_prefix
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -1361,6 +1443,13 @@ class Command:
+         ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+ 
+         with ctx.scope(cleanup=False):
++            if (
++                parent is None
++                and ctx.response_file_prefix
++                and not ctx.resilient_parsing
++            ):
++                args = _expand_response_files(ctx, args)
++
+             self.parse_args(ctx, args)
+         return ctx
+ 

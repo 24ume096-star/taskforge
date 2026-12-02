@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+[task]
+name = "taskforge/click-duration-type"
+description = "A Duration parameter type for Click"
+keywords = ["click", "python", "feature", "parameter-types"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+category = "feature"
+difficulty = "medium"
+difficulty_heuristic_score = 5.8
+subsystem = "parameter-types"
+change_kind = "new-public-api"
+interaction = "value-conversion"
+rule_type = "parsing-grammar"
+requirements = 10
+fail_to_pass = 68
+pass_to_pass = 2434
+solution_lines_added = 196
+solution_files = ["CHANGES.md", "docs/api.md", "docs/parameter-types.md", "src/click/__init__.py", "src/click/types.py"]
+generator = "taskforge 1.0.0"
+generator_model = "claude-opus-5-5"
+
+[metadata.harbor.lint]
+# SWE-style grading needs the agent's working tree, so the verifier runs in
+# the agent's container (Harbor's default for single-step tasks).
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1200.0

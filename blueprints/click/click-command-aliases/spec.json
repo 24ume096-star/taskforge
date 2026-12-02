@@ -1,0 +1,76 @@
+{
+  "task_id": "click-command-aliases",
+  "title": "Command aliases for Click groups",
+  "summary": "Commands declare alternative names (aliases). Groups resolve aliases to the command, keep reporting the registered name, list aliases in help, reject conflicting registrations atomically, release aliases when a command is replaced, and include aliases in typo suggestions.",
+  "category": "feature",
+  "difficulty_hint": "hard",
+  "taxonomy": {
+    "subsystem": "command-dispatch",
+    "change_kind": "extend-existing-api",
+    "interaction": "command-resolution",
+    "rule_type": "name-resolution"
+  },
+  "public_api": [
+    "click.Command(aliases=...)",
+    "Command.aliases",
+    "Group.add_command",
+    "Group.get_command",
+    "Group.format_commands"
+  ],
+  "new_identifiers": [
+    "aliases"
+  ],
+  "feature_test_file": "tests/test_taskforge_command_aliases.py",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "Command(aliases=...) stores a tuple; single string is one alias; decorators pass it through",
+      "text": ""
+    },
+    {
+      "id": "R2",
+      "title": "A group runs the aliased command (nested groups, chain mode, hidden commands)",
+      "text": ""
+    },
+    {
+      "id": "R3",
+      "title": "info_name and invoked_subcommand use the registered name",
+      "text": ""
+    },
+    {
+      "id": "R4",
+      "title": "get_command resolves aliases; list_commands returns names only",
+      "text": ""
+    },
+    {
+      "id": "R5",
+      "title": "Help lists 'name (alias, alias)' rows, aligned, no separate alias rows",
+      "text": ""
+    },
+    {
+      "id": "R6",
+      "title": "Conflicting names/aliases raise ValueError with exact messages; registration is atomic",
+      "text": ""
+    },
+    {
+      "id": "R7",
+      "title": "Replacing a command releases its aliases",
+      "text": ""
+    },
+    {
+      "id": "R8",
+      "title": "Group(commands=...) registers aliases (list or mapping)",
+      "text": ""
+    },
+    {
+      "id": "R9",
+      "title": "'Did you mean' suggestions consider aliases",
+      "text": ""
+    },
+    {
+      "id": "R10",
+      "title": "token_normalize_func applies to aliases",
+      "text": ""
+    }
+  ]
+}
