@@ -1,0 +1,1055 @@
+{
+  "status": "ok",
+  "generated": 53,
+  "executed": 53,
+  "killed": 52,
+  "survived": 1,
+  "errors": 0,
+  "score": 0.9811,
+  "feature_test_score": 0.9811,
+  "killed_by_feature_tests": 52,
+  "by_operator": {
+    "return-none": {
+      "killed": 6,
+      "survived": 0,
+      "error": 0
+    },
+    "call-removal": {
+      "killed": 11,
+      "survived": 0,
+      "error": 0
+    },
+    "condition-negate": {
+      "killed": 14,
+      "survived": 0,
+      "error": 0
+    },
+    "not-removal": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    },
+    "int-change": {
+      "killed": 5,
+      "survived": 1,
+      "error": 0
+    },
+    "compare-flip": {
+      "killed": 11,
+      "survived": 0,
+      "error": 0
+    },
+    "augassign-swap": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    },
+    "boolop-swap": {
+      "killed": 3,
+      "survived": 0,
+      "error": 0
+    }
+  },
+  "survivors": [
+    {
+      "id": "types:671:21:int-change",
+      "file": "src/click/types.py",
+      "line": 671,
+      "operator": "int-change",
+      "original": "1",
+      "replacement": "2",
+      "status": "survived"
+    }
+  ],
+  "mutants": [
+    {
+      "id": "types:645:8:return-none",
+      "file": "src/click/types.py",
+      "line": 645,
+      "operator": "return-none",
+      "original": "return {\"min\": self.min, \"max\": self.max, **super().to_info_dict()}",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_to_info_dict"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:650:8:call-removal",
+      "file": "src/click/types.py",
+      "line": 650,
+      "operator": "call-removal",
+      "original": "self.fail(\n            _(\n                \"{value!r} is not a valid duration. Use a number followed by\"\n                \" a unit (w, d, h, m, s, ms), for example '1h30m'.\"\n            ).format(value=v...",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_invalid_syntax[   ]",
+        "test_invalid_syntax[+5m]",
+        "test_invalid_syntax[-5m]",
+        "test_invalid_syntax[.5h]",
+        "test_invalid_syntax[1 h]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:664:11:condition-negate",
+      "file": "src/click/types.py",
+      "line": 664,
+      "operator": "condition-negate",
+      "original": "not text",
+      "replacement": "(not (not text))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[   ]",
+        "test_invalid_syntax[]",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:664:11:not-removal",
+      "file": "src/click/types.py",
+      "line": 664,
+      "operator": "not-removal",
+      "original": "not text",
+      "replacement": "(text)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[   ]",
+        "test_invalid_syntax[]",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:665:12:call-removal",
+      "file": "src/click/types.py",
+      "line": 665,
+      "operator": "call-removal",
+      "original": "self._invalid(value, param, ctx)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_invalid_syntax[   ]",
+        "test_invalid_syntax[]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:667:11:condition-negate",
+      "file": "src/click/types.py",
+      "line": 667,
+      "operator": "condition-negate",
+      "original": "_DURATION_NUMBER_RE.fullmatch(text)",
+      "replacement": "(not (_DURATION_NUMBER_RE.fullmatch(text)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[+5m]",
+        "test_invalid_syntax[-5m]",
+        "test_invalid_syntax[.5h]",
+        "test_invalid_syntax[1 h]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:668:12:return-none",
+      "file": "src/click/types.py",
+      "line": 668,
+      "operator": "return-none",
+      "original": "return timedelta(seconds=float(text))",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_plain_number_is_seconds[ 30 -expected3]",
+        "test_plain_number_is_seconds[0-expected1]",
+        "test_plain_number_is_seconds[1.5-expected2]",
+        "test_plain_number_is_seconds[90-expected0]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:671:21:int-change",
+      "file": "src/click/types.py",
+      "line": 671,
+      "operator": "int-change",
+      "original": "1",
+      "replacement": "2",
+      "status": "survived"
+    },
+    {
+      "id": "types:672:14:int-change",
+      "file": "src/click/types.py",
+      "line": 672,
+      "operator": "int-change",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[+5m]",
+        "test_invalid_syntax[-5m]",
+        "test_invalid_syntax[.5h]",
+        "test_invalid_syntax[h]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:674:14:compare-flip",
+      "file": "src/click/types.py",
+      "line": 674,
+      "operator": "compare-flip",
+      "original": "pos < len(text)",
+      "replacement": "(pos >= len(text))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[+5m]",
+        "test_invalid_syntax[-5m]",
+        "test_invalid_syntax[.5h]",
+        "test_invalid_syntax[1 h]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:674:14:condition-negate",
+      "file": "src/click/types.py",
+      "line": 674,
+      "operator": "condition-negate",
+      "original": "pos < len(text)",
+      "replacement": "(not (pos < len(text)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[+5m]",
+        "test_invalid_syntax[-5m]",
+        "test_invalid_syntax[.5h]",
+        "test_invalid_syntax[1 h]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:677:15:compare-flip",
+      "file": "src/click/types.py",
+      "line": 677,
+      "operator": "compare-flip",
+      "original": "match is None",
+      "replacement": "(match is not None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[+5m]",
+        "test_invalid_syntax[-5m]",
+        "test_invalid_syntax[.5h]",
+        "test_invalid_syntax[1 h]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:677:15:condition-negate",
+      "file": "src/click/types.py",
+      "line": 677,
+      "operator": "condition-negate",
+      "original": "match is None",
+      "replacement": "(not (match is None))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[+5m]",
+        "test_invalid_syntax[-5m]",
+        "test_invalid_syntax[.5h]",
+        "test_invalid_syntax[1 h]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:678:16:call-removal",
+      "file": "src/click/types.py",
+      "line": 678,
+      "operator": "call-removal",
+      "original": "self._invalid(value, param, ctx)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_invalid_syntax[+5m]",
+        "test_invalid_syntax[-5m]",
+        "test_invalid_syntax[.5h]",
+        "test_invalid_syntax[1 h]",
+        "test_invalid_syntax[1.h]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:680:39:int-change",
+      "file": "src/click/types.py",
+      "line": 680,
+      "operator": "int-change",
+      "original": "1",
+      "replacement": "2",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[1h30]",
+        "test_invalid_syntax[1hx]",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:680:55:int-change",
+      "file": "src/click/types.py",
+      "line": 680,
+      "operator": "int-change",
+      "original": "2",
+      "replacement": "3",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[1h30]",
+        "test_invalid_syntax[1hx]",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:683:15:compare-flip",
+      "file": "src/click/types.py",
+      "line": 683,
+      "operator": "compare-flip",
+      "original": "rank <= last_rank",
+      "replacement": "(rank > last_rank)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds",
+        "test_option_bounds_error"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:683:15:condition-negate",
+      "file": "src/click/types.py",
+      "line": 683,
+      "operator": "condition-negate",
+      "original": "rank <= last_rank",
+      "replacement": "(not (rank <= last_rank))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds",
+        "test_option_bounds_error"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:684:16:call-removal",
+      "file": "src/click/types.py",
+      "line": 684,
+      "operator": "call-removal",
+      "original": "self._invalid(value, param, ctx)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_units_must_descend_and_not_repeat[1h1h]",
+        "test_units_must_descend_and_not_repeat[1m 2m]",
+        "test_units_must_descend_and_not_repeat[1s1m]",
+        "test_units_must_descend_and_not_repeat[30m1h]",
+        "test_units_must_descend_and_not_repeat[5ms1s]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:687:12:augassign-swap",
+      "file": "src/click/types.py",
+      "line": 687,
+      "operator": "augassign-swap",
+      "original": "total += timedelta(**{_DURATION_UNITS[unit]: float(number)})",
+      "replacement": "total -= timedelta(**{_DURATION_UNITS[unit]: float(number)})",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds",
+        "test_option_bounds_error"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:690:8:return-none",
+      "file": "src/click/types.py",
+      "line": 690,
+      "operator": "return-none",
+      "original": "return total",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds",
+        "test_option_bounds_error"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:696:15:condition-negate",
+      "file": "src/click/types.py",
+      "line": 696,
+      "operator": "condition-negate",
+      "original": "isinstance(value, timedelta)",
+      "replacement": "(not (isinstance(value, timedelta)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[   ]",
+        "test_invalid_syntax[+5m]",
+        "test_invalid_syntax[-5m]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:698:17:condition-negate",
+      "file": "src/click/types.py",
+      "line": 698,
+      "operator": "condition-negate",
+      "original": "isinstance(value, bool)",
+      "replacement": "(not (isinstance(value, bool)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds",
+        "test_negative_and_non_duration_python_values[False]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:699:16:call-removal",
+      "file": "src/click/types.py",
+      "line": 699,
+      "operator": "call-removal",
+      "original": "self._invalid(value, param, ctx)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_negative_and_non_duration_python_values[False]",
+        "test_negative_and_non_duration_python_values[True]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:700:17:condition-negate",
+      "file": "src/click/types.py",
+      "line": 700,
+      "operator": "condition-negate",
+      "original": "isinstance(value, (int, float))",
+      "replacement": "(not (isinstance(value, (int, float))))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_invalid_syntax[   ]",
+        "test_invalid_syntax[+5m]",
+        "test_invalid_syntax[-5m]",
+        "test_invalid_syntax[.5h]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:702:19:boolop-swap",
+      "file": "src/click/types.py",
+      "line": 702,
+      "operator": "boolop-swap",
+      "original": "value != value or value < 0",
+      "replacement": "(value != value and value < 0)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_negative_and_non_duration_python_values[nan]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:702:19:compare-flip",
+      "file": "src/click/types.py",
+      "line": 702,
+      "operator": "compare-flip",
+      "original": "value != value",
+      "replacement": "(value == value)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_negative_and_non_duration_python_values[nan]",
+        "test_numbers_are_seconds[0-expected2]",
+        "test_numbers_are_seconds[1.5-expected1]",
+        "test_numbers_are_seconds[90-expected0]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:702:19:condition-negate",
+      "file": "src/click/types.py",
+      "line": 702,
+      "operator": "condition-negate",
+      "original": "value != value or value < 0",
+      "replacement": "(not (value != value or value < 0))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_negative_and_non_duration_python_values[nan]",
+        "test_numbers_are_seconds[0-expected2]",
+        "test_numbers_are_seconds[1.5-expected1]",
+        "test_numbers_are_seconds[90-expected0]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:702:37:compare-flip",
+      "file": "src/click/types.py",
+      "line": 702,
+      "operator": "compare-flip",
+      "original": "value < 0",
+      "replacement": "(value >= 0)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_numbers_are_seconds[0-expected2]",
+        "test_numbers_are_seconds[1.5-expected1]",
+        "test_numbers_are_seconds[90-expected0]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:702:45:int-change",
+      "file": "src/click/types.py",
+      "line": 702,
+      "operator": "int-change",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_numbers_are_seconds[0-expected2]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:703:20:call-removal",
+      "file": "src/click/types.py",
+      "line": 703,
+      "operator": "call-removal",
+      "original": "self._invalid(value, param, ctx)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_negative_and_non_duration_python_values[nan]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:705:17:condition-negate",
+      "file": "src/click/types.py",
+      "line": 705,
+      "operator": "condition-negate",
+      "original": "isinstance(value, str)",
+      "replacement": "(not (isinstance(value, str)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds",
+        "test_negative_and_non_duration_python_values[NoneType]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:708:16:call-removal",
+      "file": "src/click/types.py",
+      "line": 708,
+      "operator": "call-removal",
+      "original": "self._invalid(value, param, ctx)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_negative_and_non_duration_python_values[NoneType]",
+        "test_negative_and_non_duration_python_values[value6]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:710:12:call-removal",
+      "file": "src/click/types.py",
+      "line": 710,
+      "operator": "call-removal",
+      "original": "self.fail(\n                _(\"{value!r} is out of range.\").format(value=value), param, ctx\n            )",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_too_large_value_is_out_of_range"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:714:11:compare-flip",
+      "file": "src/click/types.py",
+      "line": 714,
+      "operator": "compare-flip",
+      "original": "result < timedelta(0)",
+      "replacement": "(result >= timedelta(0))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:714:11:condition-negate",
+      "file": "src/click/types.py",
+      "line": 714,
+      "operator": "condition-negate",
+      "original": "result < timedelta(0)",
+      "replacement": "(not (result < timedelta(0)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:714:30:int-change",
+      "file": "src/click/types.py",
+      "line": 714,
+      "operator": "int-change",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds",
+        "test_numbers_are_seconds[0-expected2]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:715:12:call-removal",
+      "file": "src/click/types.py",
+      "line": 715,
+      "operator": "call-removal",
+      "original": "self._invalid(value, param, ctx)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_negative_and_non_duration_python_values[value3]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:717:11:boolop-swap",
+      "file": "src/click/types.py",
+      "line": 717,
+      "operator": "boolop-swap",
+      "original": "self.min is not None and result < self.min",
+      "replacement": "(self.min is not None or result < self.min)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:717:11:compare-flip",
+      "file": "src/click/types.py",
+      "line": 717,
+      "operator": "compare-flip",
+      "original": "self.min is not None",
+      "replacement": "(self.min is None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:717:11:condition-negate",
+      "file": "src/click/types.py",
+      "line": 717,
+      "operator": "condition-negate",
+      "original": "self.min is not None and result < self.min",
+      "replacement": "(not (self.min is not None and result < self.min))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:717:36:compare-flip",
+      "file": "src/click/types.py",
+      "line": 717,
+      "operator": "compare-flip",
+      "original": "result < self.min",
+      "replacement": "(result >= self.min)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_minimum_is_inclusive"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:718:12:call-removal",
+      "file": "src/click/types.py",
+      "line": 718,
+      "operator": "call-removal",
+      "original": "self.fail(\n                _(\"{value!r} is shorter than the minimum duration {min}.\").format(\n                    value=value, min=self.min\n                ),\n                param,\n                ct...",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_minimum_is_inclusive"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:726:11:boolop-swap",
+      "file": "src/click/types.py",
+      "line": 726,
+      "operator": "boolop-swap",
+      "original": "self.max is not None and result > self.max",
+      "replacement": "(self.max is not None or result > self.max)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds",
+        "test_numbers_are_seconds[0-expected2]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:726:11:compare-flip",
+      "file": "src/click/types.py",
+      "line": 726,
+      "operator": "compare-flip",
+      "original": "self.max is not None",
+      "replacement": "(self.max is None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:726:11:condition-negate",
+      "file": "src/click/types.py",
+      "line": 726,
+      "operator": "condition-negate",
+      "original": "self.max is not None and result > self.max",
+      "replacement": "(not (self.max is not None and result > self.max))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:726:36:compare-flip",
+      "file": "src/click/types.py",
+      "line": 726,
+      "operator": "compare-flip",
+      "original": "result > self.max",
+      "replacement": "(result <= self.max)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_maximum_is_inclusive",
+        "test_option_bounds_error"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:727:12:call-removal",
+      "file": "src/click/types.py",
+      "line": 727,
+      "operator": "call-removal",
+      "original": "self.fail(\n                _(\"{value!r} is longer than the maximum duration {max}.\").format(\n                    value=value, max=self.max\n                ),\n                param,\n                ctx...",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_bounds_apply_to_python_values",
+        "test_maximum_is_inclusive",
+        "test_option_bounds_error"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:735:8:return-none",
+      "file": "src/click/types.py",
+      "line": 735,
+      "operator": "return-none",
+      "original": "return result",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_maximum_is_inclusive",
+        "test_minimum_is_inclusive",
+        "test_ms_means_milliseconds",
+        "test_numbers_are_seconds[0-expected2]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:738:8:return-none",
+      "file": "src/click/types.py",
+      "line": 738,
+      "operator": "return-none",
+      "original": "return \"Duration\"",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_duration_is_exported"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:1532:7:compare-flip",
+      "file": "src/click/types.py",
+      "line": 1532,
+      "operator": "compare-flip",
+      "original": "guessed is timedelta",
+      "replacement": "(guessed is not timedelta)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_type_inferred_from_timedelta"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:1532:7:condition-negate",
+      "file": "src/click/types.py",
+      "line": 1532,
+      "operator": "condition-negate",
+      "original": "guessed is timedelta",
+      "replacement": "(not (guessed is timedelta))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_type_inferred_from_timedelta"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:1533:8:return-none",
+      "file": "src/click/types.py",
+      "line": 1533,
+      "operator": "return-none",
+      "original": "return Duration()",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_inferred_type_on_command_line",
+        "test_type_inferred_from_timedelta"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    }
+  ],
+  "duration_sec": 93.52
+}

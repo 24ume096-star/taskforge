@@ -1,0 +1,5 @@
+[taskforge] task click-response-files | base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 | mode grade
+[taskforge] running: /opt/venv/bin/python -m pytest -c /tests/taskforge/pytest.ini --rootdir /app --confcutdir /app -p taskforge_results -p no:cacheprovider -p no:randomly --continue-on-collection-errors -q -rfE --color=no tests
+[taskforge] fail_to_pass: 28/28 passed
+[taskforge] pass_to_pass: 2434/2434 passed
+[taskforge] reward = 1.0

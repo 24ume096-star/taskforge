@@ -1,0 +1,74 @@
+{
+  "task_id": "click-truecolor-style-support",
+  "harbor": "0.25.0",
+  "package_sha256": "16222f5e29927e6ead58945fce52070e02e244f13aba55410752c57850ce3f4f",
+  "checked_at": "2026-12-02T22:27:23+0530",
+  "runs": {
+    "nop": {
+      "agent": "nop",
+      "command": "/home/claude/venvs/tf/bin/harbor run -p /home/claude/taskforge-gh/tasks/click/click-truecolor-style-support -a nop -k 1 -o /home/claude/taskforge/.taskforge/click/harbor-jobs/click-truecolor-style-support/nop --no-delete -y",
+      "returncode": 0,
+      "job_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-truecolor-style-support/nop/2026-12-02__22-27-25",
+      "trials": [
+        {
+          "trial": "click-truecolor-style-support__4mw3iB7",
+          "reward": 0.0,
+          "exception": null,
+          "verifier_stdout_tail": [
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color7]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color8]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color9]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ff 000]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ff0000\\n]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#fff]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ffffffff]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#gg0000]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[RED]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[]",
+            "[taskforge] pass_to_pass: 2434/2434 passed",
+            "[taskforge] reward = 0.0"
+          ]
+        }
+      ],
+      "rewards": [
+        0.0
+      ],
+      "duration_sec": 30.06,
+      "expected": 0.0,
+      "matches": true
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "/home/claude/venvs/tf/bin/harbor run -p /home/claude/taskforge-gh/tasks/click/click-truecolor-style-support -a oracle -k 1 -o /home/claude/taskforge/.taskforge/click/harbor-jobs/click-truecolor-style-support/oracle --no-delete -y",
+      "returncode": 0,
+      "job_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-truecolor-style-support/oracle/2026-12-02__22-27-55",
+      "trials": [
+        {
+          "trial": "click-truecolor-style-support__KukzLsp",
+          "reward": 1.0,
+          "exception": null,
+          "verifier_stdout_tail": [
+            "[taskforge] task click-truecolor-style-support | base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 | mode grade",
+            "[taskforge] running: /opt/venv/bin/python -m pytest -c /tests/taskforge/pytest.ini --rootdir /app --confcutdir /app -p taskforge_results -p no:cacheprovider -p no:randomly --continue-on-collection-errors -q -rfE --color=no tests",
+            "[taskforge] fail_to_pass: 40/40 passed",
+            "[taskforge] pass_to_pass: 2434/2434 passed",
+            "[taskforge] reward = 1.0"
+          ]
+        }
+      ],
+      "rewards": [
+        1.0
+      ],
+      "duration_sec": 30.52,
+      "expected": 1.0,
+      "matches": true
+    }
+  },
+  "lint": {
+    "command": "harbor lint /home/claude/taskforge-gh/tasks/click/click-truecolor-style-support",
+    "returncode": 0,
+    "clean": true,
+    "output": ""
+  },
+  "verdict": "pass"
+}

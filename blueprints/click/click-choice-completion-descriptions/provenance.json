@@ -1,0 +1,22 @@
+{
+  "generator": {
+    "kind": "text-model",
+    "backend": "nebius",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast"
+  },
+  "pipeline_version": "1.0.0",
+  "captured_at": "2026-12-02T13:12:07+0000",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "usage": {
+    "input_tokens": 78226,
+    "output_tokens": 198931,
+    "total_tokens": 277157,
+    "reasoning_chars": 698964
+  },
+  "proposal": "choice-completion-descriptions",
+  "rounds": {
+    "tests": 2,
+    "review": 0,
+    "harden": 0
+  }
+}

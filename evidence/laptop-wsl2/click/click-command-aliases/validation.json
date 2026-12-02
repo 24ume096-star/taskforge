@@ -1,0 +1,484 @@
+{
+  "task_id": "click-command-aliases",
+  "verdict": "accepted",
+  "backend": "docker",
+  "validated_at": "2026-12-02T13:55:45+0000",
+  "duration_sec": 176.33,
+  "gates": [
+    {
+      "name": "structure",
+      "status": "pass",
+      "detail": "blueprint complete",
+      "data": {}
+    },
+    {
+      "name": "patch",
+      "status": "pass",
+      "detail": "touches 3 files (1 source), no tests",
+      "data": {
+        "files": [
+          "CHANGES.md",
+          "docs/commands-and-groups.md",
+          "src/click/core.py"
+        ],
+        "source_files": [
+          "src/click/core.py"
+        ]
+      }
+    },
+    {
+      "name": "novelty",
+      "status": "pass",
+      "detail": "novel: identifiers aliases checked against origin/main @ 08b803cf32ce",
+      "data": {
+        "upstream_ref": "origin/main",
+        "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "identifiers": [
+          {
+            "identifier": "aliases",
+            "status": "novel",
+            "base_hits": 0,
+            "upstream_hits": 0,
+            "upstream_examples": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "traceability",
+      "status": "pass",
+      "detail": "28 tests trace to 10 requirements; every requirement is tested",
+      "data": {
+        "tests": 28,
+        "requirements": 10,
+        "coverage": {
+          "R1": [
+            "test_aliases_attribute_defaults_to_empty_tuple",
+            "test_aliases_attribute_keeps_declaration_order",
+            "test_single_string_is_one_alias",
+            "test_decorators_accept_aliases"
+          ],
+          "R2": [
+            "test_invoke_by_name_or_alias",
+            "test_alias_of_subgroup",
+            "test_alias_in_chain_mode",
+            "test_hidden_command_alias_still_resolves"
+          ],
+          "R3": [
+            "test_invoke_by_name_or_alias",
+            "test_usage_uses_registered_name"
+          ],
+          "R4": [
+            "test_get_command_resolves_alias"
+          ],
+          "R5": [
+            "test_help_lists_aliases_next_to_name",
+            "test_help_does_not_list_aliases_separately_or_hidden",
+            "test_hidden_command_alias_still_resolves",
+            "test_help_column_alignment_accounts_for_aliases",
+            "test_short_help_is_truncated_next_to_longest_label",
+            "test_alias_equal_to_own_name_is_ignored"
+          ],
+          "R6": [
+            "test_alias_equal_to_own_name_is_ignored",
+            "test_alias_conflicting_with_command_name",
+            "test_alias_conflicting_with_other_alias",
+            "test_command_name_conflicting_with_alias",
+            "test_failed_registration_leaves_group_unchanged",
+            "test_decorator_conflict_raises",
+            "test_group_constructor_detects_conflicts"
+          ],
+          "R7": [
+            "test_replacing_command_releases_old_aliases",
+            "test_replacing_command_can_reuse_its_own_aliases",
+            "test_released_alias_can_be_used_by_another_command"
+          ],
+          "R8": [
+            "test_group_constructor_registers_aliases",
+            "test_group_constructor_detects_conflicts"
+          ],
+          "R9": [
+            "test_unknown_command_suggests_alias",
+            "test_unknown_command_suggestions_still_include_names"
+          ],
+          "R10": [
+            "test_token_normalize_func_applies_to_aliases"
+          ]
+        },
+        "untagged_tests": [],
+        "unknown_tags": {},
+        "uncovered_requirements": []
+      }
+    },
+    {
+      "name": "instruction",
+      "status": "pass",
+      "detail": "914 words, all 10 requirements described, no leakage",
+      "data": {
+        "chars": 6065,
+        "words": 914,
+        "requirements_described": 10,
+        "solution_lines_in_instruction": [
+          "@cli.command(aliases=[\"rm\", \"del\"])"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "hidden-reqs",
+      "status": "pass",
+      "detail": "all 10 asserted text fragments are specified or pre-existing",
+      "data": {
+        "fragments_checked": 10,
+        "unexplained": []
+      }
+    },
+    {
+      "name": "oracle-staging",
+      "status": "pass",
+      "detail": "31 feature tests pass, 2434/2434 regression tests pass with the reference solution",
+      "data": {
+        "feature_tests": [
+          "tests/test_taskforge_command_aliases.py::test_alias_conflicting_with_command_name",
+          "tests/test_taskforge_command_aliases.py::test_alias_conflicting_with_other_alias",
+          "tests/test_taskforge_command_aliases.py::test_alias_equal_to_own_name_is_ignored",
+          "tests/test_taskforge_command_aliases.py::test_alias_in_chain_mode",
+          "tests/test_taskforge_command_aliases.py::test_alias_of_subgroup",
+          "tests/test_taskforge_command_aliases.py::test_aliases_attribute_defaults_to_empty_tuple",
+          "tests/test_taskforge_command_aliases.py::test_aliases_attribute_keeps_declaration_order",
+          "tests/test_taskforge_command_aliases.py::test_command_name_conflicting_with_alias",
+          "tests/test_taskforge_command_aliases.py::test_decorator_conflict_raises",
+          "tests/test_taskforge_command_aliases.py::test_decorators_accept_aliases",
+          "tests/test_taskforge_command_aliases.py::test_failed_registration_leaves_group_unchanged",
+          "tests/test_taskforge_command_aliases.py::test_get_command_resolves_alias",
+          "tests/test_taskforge_command_aliases.py::test_group_constructor_detects_conflicts",
+          "tests/test_taskforge_command_aliases.py::test_group_constructor_registers_aliases[False]",
+          "tests/test_taskforge_command_aliases.py::test_group_constructor_registers_aliases[True]",
+          "tests/test_taskforge_command_aliases.py::test_help_column_alignment_accounts_for_aliases",
+          "tests/test_taskforge_command_aliases.py::test_help_does_not_list_aliases_separately_or_hidden",
+          "tests/test_taskforge_command_aliases.py::test_help_lists_aliases_next_to_name",
+          "tests/test_taskforge_command_aliases.py::test_hidden_command_alias_still_resolves",
+          "tests/test_taskforge_command_aliases.py::test_invoke_by_name_or_alias[del]",
+          "tests/test_taskforge_command_aliases.py::test_invoke_by_name_or_alias[remove]",
+          "tests/test_taskforge_command_aliases.py::test_invoke_by_name_or_alias[rm]",
+          "tests/test_taskforge_command_aliases.py::test_released_alias_can_be_used_by_another_command",
+          "tests/test_taskforge_command_aliases.py::test_replacing_command_can_reuse_its_own_aliases",
+          "tests/test_taskforge_command_aliases.py::test_replacing_command_releases_old_aliases",
+          "tests/test_taskforge_command_aliases.py::test_short_help_is_truncated_next_to_longest_label",
+          "tests/test_taskforge_command_aliases.py::test_single_string_is_one_alias",
+          "tests/test_taskforge_command_aliases.py::test_token_normalize_func_applies_to_aliases",
+          "tests/test_taskforge_command_aliases.py::test_unknown_command_suggestions_still_include_names",
+          "tests/test_taskforge_command_aliases.py::test_unknown_command_suggests_alias",
+          "tests/test_taskforge_command_aliases.py::test_usage_uses_registered_name"
+        ]
+      }
+    },
+    {
+      "name": "nop-staging",
+      "status": "pass",
+      "detail": "31 feature tests fail without the solution; regressions 2434/2434 pass",
+      "data": {
+        "demoted": [],
+        "collect_errors": 0
+      }
+    },
+    {
+      "name": "package",
+      "status": "pass",
+      "detail": "wrote /home/ayu/taskforge/tasks/click/click-command-aliases (sha256 7f757b652c4a, difficulty hard)",
+      "data": {
+        "task_dir": "/home/ayu/taskforge/tasks/click/click-command-aliases",
+        "content_sha256": "7f757b652c4ae38278dc6c65318166d636f4cd22e8e83f85c7be70679226487d",
+        "difficulty": "hard",
+        "difficulty_heuristic": "medium",
+        "difficulty_score": 3.95,
+        "patch": {
+          "files": [
+            "CHANGES.md",
+            "docs/commands-and-groups.md",
+            "src/click/core.py"
+          ],
+          "source_files": [
+            "src/click/core.py"
+          ],
+          "lines_added": 137,
+          "lines_removed": 6,
+          "source_lines_added": 98
+        },
+        "fail_to_pass": 31,
+        "pass_to_pass": 2434
+      }
+    },
+    {
+      "name": "nop",
+      "status": "pass",
+      "detail": "reward 0.0 (expected 0.0)",
+      "data": {}
+    },
+    {
+      "name": "oracle",
+      "status": "pass",
+      "detail": "reward 1.0 (expected 1.0)",
+      "data": {}
+    },
+    {
+      "name": "flake",
+      "status": "pass",
+      "detail": "3 oracle and 2 nop runs: identical outcomes for 2465 tests",
+      "data": {
+        "rewards": {
+          "nop": [
+            0.0,
+            0.0
+          ],
+          "oracle": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "determinism",
+      "status": "pass",
+      "detail": "re-packaging is byte-identical",
+      "data": {}
+    },
+    {
+      "name": "mutation",
+      "status": "pass",
+      "detail": "score 98%: 42 killed (42 by the feature tests alone), 1 survived of 43 mutants (threshold 70%)",
+      "data": {}
+    }
+  ],
+  "package": {
+    "task_dir": "/home/ayu/taskforge/tasks/click/click-command-aliases",
+    "content_sha256": "7f757b652c4ae38278dc6c65318166d636f4cd22e8e83f85c7be70679226487d",
+    "difficulty": "hard",
+    "difficulty_heuristic": "medium",
+    "difficulty_score": 3.95,
+    "patch": {
+      "files": [
+        "CHANGES.md",
+        "docs/commands-and-groups.md",
+        "src/click/core.py"
+      ],
+      "source_files": [
+        "src/click/core.py"
+      ],
+      "lines_added": 137,
+      "lines_removed": 6,
+      "source_lines_added": 98
+    },
+    "fail_to_pass": 31,
+    "pass_to_pass": 2434
+  },
+  "runs": {
+    "oracle-staging": {
+      "mode": "oracle-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 12.68,
+      "error": null
+    },
+    "nop-staging": {
+      "mode": "nop-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 14.86,
+      "error": null
+    },
+    "nop": {
+      "mode": "nop",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 31,
+        "failed": [
+          "tests/test_taskforge_command_aliases.py::test_alias_conflicting_with_command_name",
+          "tests/test_taskforge_command_aliases.py::test_alias_conflicting_with_other_alias",
+          "tests/test_taskforge_command_aliases.py::test_alias_equal_to_own_name_is_ignored",
+          "tests/test_taskforge_command_aliases.py::test_alias_in_chain_mode",
+          "tests/test_taskforge_command_aliases.py::test_alias_of_subgroup",
+          "tests/test_taskforge_command_aliases.py::test_aliases_attribute_defaults_to_empty_tuple",
+          "tests/test_taskforge_command_aliases.py::test_aliases_attribute_keeps_declaration_order",
+          "tests/test_taskforge_command_aliases.py::test_command_name_conflicting_with_alias",
+          "tests/test_taskforge_command_aliases.py::test_decorator_conflict_raises",
+          "tests/test_taskforge_command_aliases.py::test_decorators_accept_aliases",
+          "tests/test_taskforge_command_aliases.py::test_failed_registration_leaves_group_unchanged",
+          "tests/test_taskforge_command_aliases.py::test_get_command_resolves_alias",
+          "tests/test_taskforge_command_aliases.py::test_group_constructor_detects_conflicts",
+          "tests/test_taskforge_command_aliases.py::test_group_constructor_registers_aliases[False]",
+          "tests/test_taskforge_command_aliases.py::test_group_constructor_registers_aliases[True]",
+          "tests/test_taskforge_command_aliases.py::test_help_column_alignment_accounts_for_aliases",
+          "tests/test_taskforge_command_aliases.py::test_help_does_not_list_aliases_separately_or_hidden",
+          "tests/test_taskforge_command_aliases.py::test_help_lists_aliases_next_to_name",
+          "tests/test_taskforge_command_aliases.py::test_hidden_command_alias_still_resolves",
+          "tests/test_taskforge_command_aliases.py::test_invoke_by_name_or_alias[del]",
+          "tests/test_taskforge_command_aliases.py::test_invoke_by_name_or_alias[remove]",
+          "tests/test_taskforge_command_aliases.py::test_invoke_by_name_or_alias[rm]",
+          "tests/test_taskforge_command_aliases.py::test_released_alias_can_be_used_by_another_command",
+          "tests/test_taskforge_command_aliases.py::test_replacing_command_can_reuse_its_own_aliases",
+          "tests/test_taskforge_command_aliases.py::test_replacing_command_releases_old_aliases",
+          "tests/test_taskforge_command_aliases.py::test_short_help_is_truncated_next_to_longest_label",
+          "tests/test_taskforge_command_aliases.py::test_single_string_is_one_alias",
+          "tests/test_taskforge_command_aliases.py::test_token_normalize_func_applies_to_aliases",
+          "tests/test_taskforge_command_aliases.py::test_unknown_command_suggestions_still_include_names",
+          "tests/test_taskforge_command_aliases.py::test_unknown_command_suggests_alias",
+          "tests/test_taskforge_command_aliases.py::test_usage_uses_registered_name"
+        ]
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 13.84,
+      "error": null
+    },
+    "oracle": {
+      "mode": "oracle",
+      "reward": 1.0,
+      "fail_to_pass": {
+        "passed": 31,
+        "total": 31,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 13.17,
+      "error": null
+    }
+  },
+  "fail_to_pass": [
+    "tests/test_taskforge_command_aliases.py::test_alias_conflicting_with_command_name",
+    "tests/test_taskforge_command_aliases.py::test_alias_conflicting_with_other_alias",
+    "tests/test_taskforge_command_aliases.py::test_alias_equal_to_own_name_is_ignored",
+    "tests/test_taskforge_command_aliases.py::test_alias_in_chain_mode",
+    "tests/test_taskforge_command_aliases.py::test_alias_of_subgroup",
+    "tests/test_taskforge_command_aliases.py::test_aliases_attribute_defaults_to_empty_tuple",
+    "tests/test_taskforge_command_aliases.py::test_aliases_attribute_keeps_declaration_order",
+    "tests/test_taskforge_command_aliases.py::test_command_name_conflicting_with_alias",
+    "tests/test_taskforge_command_aliases.py::test_decorator_conflict_raises",
+    "tests/test_taskforge_command_aliases.py::test_decorators_accept_aliases",
+    "tests/test_taskforge_command_aliases.py::test_failed_registration_leaves_group_unchanged",
+    "tests/test_taskforge_command_aliases.py::test_get_command_resolves_alias",
+    "tests/test_taskforge_command_aliases.py::test_group_constructor_detects_conflicts",
+    "tests/test_taskforge_command_aliases.py::test_group_constructor_registers_aliases[False]",
+    "tests/test_taskforge_command_aliases.py::test_group_constructor_registers_aliases[True]",
+    "tests/test_taskforge_command_aliases.py::test_help_column_alignment_accounts_for_aliases",
+    "tests/test_taskforge_command_aliases.py::test_help_does_not_list_aliases_separately_or_hidden",
+    "tests/test_taskforge_command_aliases.py::test_help_lists_aliases_next_to_name",
+    "tests/test_taskforge_command_aliases.py::test_hidden_command_alias_still_resolves",
+    "tests/test_taskforge_command_aliases.py::test_invoke_by_name_or_alias[del]",
+    "tests/test_taskforge_command_aliases.py::test_invoke_by_name_or_alias[remove]",
+    "tests/test_taskforge_command_aliases.py::test_invoke_by_name_or_alias[rm]",
+    "tests/test_taskforge_command_aliases.py::test_released_alias_can_be_used_by_another_command",
+    "tests/test_taskforge_command_aliases.py::test_replacing_command_can_reuse_its_own_aliases",
+    "tests/test_taskforge_command_aliases.py::test_replacing_command_releases_old_aliases",
+    "tests/test_taskforge_command_aliases.py::test_short_help_is_truncated_next_to_longest_label",
+    "tests/test_taskforge_command_aliases.py::test_single_string_is_one_alias",
+    "tests/test_taskforge_command_aliases.py::test_token_normalize_func_applies_to_aliases",
+    "tests/test_taskforge_command_aliases.py::test_unknown_command_suggestions_still_include_names",
+    "tests/test_taskforge_command_aliases.py::test_unknown_command_suggests_alias",
+    "tests/test_taskforge_command_aliases.py::test_usage_uses_registered_name"
+  ],
+  "extra_pass_to_pass": [],
+  "mutation": {
+    "status": "ok",
+    "generated": 43,
+    "executed": 43,
+    "killed": 42,
+    "survived": 1,
+    "errors": 0,
+    "score": 0.9767,
+    "feature_test_score": 0.9767,
+    "killed_by_feature_tests": 42,
+    "by_operator": {
+      "compare-flip": {
+        "killed": 13,
+        "survived": 0,
+        "error": 0
+      },
+      "condition-negate": {
+        "killed": 11,
+        "survived": 0,
+        "error": 0
+      },
+      "call-removal": {
+        "killed": 8,
+        "survived": 0,
+        "error": 0
+      },
+      "boolop-swap": {
+        "killed": 2,
+        "survived": 1,
+        "error": 0
+      },
+      "raise-removal": {
+        "killed": 3,
+        "survived": 0,
+        "error": 0
+      },
+      "continue-to-break": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      },
+      "return-none": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      },
+      "arith-swap": {
+        "killed": 2,
+        "survived": 0,
+        "error": 0
+      },
+      "int-change": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      }
+    },
+    "survivors": [
+      {
+        "id": "core:2201:11:boolop-swap",
+        "file": "src/click/core.py",
+        "line": 2201,
+        "operator": "boolop-swap",
+        "original": "cmd is not None and cmd_name not in self.commands",
+        "replacement": "(cmd is not None or cmd_name not in self.commands)",
+        "status": "survived"
+      }
+    ],
+    "duration_sec": 78.43
+  }
+}

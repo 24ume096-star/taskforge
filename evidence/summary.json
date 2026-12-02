@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T17:05:21+0530",
+  "generated_at": "2026-12-02T22:28:25+0530",
   "taskforge_version": "1.0.0",
   "repo": "pallets/click",
   "base_ref": "8.5.1",
@@ -47,6 +47,86 @@
     "skipped_or_xfail": 25
   },
   "tasks": [
+    {
+      "task_id": "click-choice-completion-descriptions",
+      "title": "Choice completion descriptions",
+      "taxonomy": {
+        "subsystem": "shell-completion",
+        "change_kind": "extend-existing-api",
+        "interaction": "shell-integration",
+        "rule_type": "formatting"
+      },
+      "requirements": 6,
+      "difficulty": "medium",
+      "difficulty_score": 2.25,
+      "fail_to_pass": 45,
+      "pass_to_pass": 2434,
+      "lines_added": 54,
+      "source_files": [
+        "src/click/types.py"
+      ],
+      "verdict": "accepted",
+      "backend": "docker",
+      "gates": {
+        "structure": "pass",
+        "patch": "pass",
+        "novelty": "pass",
+        "traceability": "pass",
+        "instruction": "pass",
+        "hidden-reqs": "pass",
+        "oracle-staging": "pass",
+        "nop-staging": "pass",
+        "package": "pass",
+        "nop": "pass",
+        "oracle": "pass",
+        "flake": "pass",
+        "determinism": "pass",
+        "mutation": "pass"
+      },
+      "gauntlet_nop": 0.0,
+      "gauntlet_oracle": 1.0,
+      "flake": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "harbor_nop": [
+        0.0
+      ],
+      "harbor_oracle": [
+        1.0
+      ],
+      "harbor_lint_clean": true,
+      "harbor_version": "0.25.0",
+      "mutation_score": 1.0,
+      "mutants": 22,
+      "killed": 22,
+      "survivors": [],
+      "traceability": {
+        "tests": 36,
+        "uncovered": []
+      },
+      "hidden_requirements": "all 11 asserted text fragments are specified or pre-existing",
+      "content_sha256": "93a749438f15f36dd9a3d6afa5ce773aabcf027202f81550a6643ec2c2e75b51",
+      "generator": {
+        "kind": "text-model",
+        "backend": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast"
+      },
+      "human_edits": [],
+      "upstream_probe": {
+        "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "passed_upstream": 0,
+        "fail_to_pass": 45
+      }
+    },
     {
       "task_id": "click-command-aliases",
       "title": "Command aliases for Click groups",
@@ -125,6 +205,13 @@
         "kind": "interactive-agent-session",
         "model": "claude-opus-5-5",
         "description": "Claude Opus 5.5 acting as the TaskForge generator in an agent session: picked the feature from the taxonomy, implemented it in an isolated worktree at the base commit, wrote the hidden tests and the instruction; captured with taskforge.capture."
+      },
+      "human_edits": [],
+      "upstream_probe": {
+        "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "passed_upstream": 0,
+        "fail_to_pass": 31
       }
     },
     {
@@ -206,6 +293,13 @@
         "kind": "interactive-agent-session",
         "model": "claude-opus-5-5",
         "description": "Claude Opus 5.5 acting as the TaskForge generator in an agent session: picked the feature from the taxonomy, implemented it in an isolated worktree at the base commit, wrote the hidden tests and the instruction; captured with taskforge.capture."
+      },
+      "human_edits": [],
+      "upstream_probe": {
+        "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "passed_upstream": 0,
+        "fail_to_pass": 68
       }
     },
     {
@@ -279,6 +373,13 @@
         "kind": "interactive-agent-session",
         "model": "claude-opus-5-5",
         "description": "Claude Opus 5.5 acting as the TaskForge generator in an agent session: picked the feature from the taxonomy, implemented it in an isolated worktree at the base commit, wrote the hidden tests and the instruction; captured with taskforge.capture."
+      },
+      "human_edits": [],
+      "upstream_probe": {
+        "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "passed_upstream": 0,
+        "fail_to_pass": 28
       }
     },
     {
@@ -355,6 +456,13 @@
         "kind": "interactive-agent-session",
         "model": "claude-opus-5-5",
         "description": "Claude Opus 5.5 acting as the TaskForge generator in an agent session: picked the feature from the taxonomy, implemented it in an isolated worktree at the base commit, wrote the hidden tests and the instruction; captured with taskforge.capture."
+      },
+      "human_edits": [],
+      "upstream_probe": {
+        "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "passed_upstream": 0,
+        "fail_to_pass": 24
       }
     },
     {
@@ -428,24 +536,177 @@
         "kind": "interactive-agent-session",
         "model": "claude-opus-5-5",
         "description": "Claude Opus 5.5 acting as the TaskForge generator in an agent session: picked the feature from the taxonomy, implemented it in an isolated worktree at the base commit, wrote the hidden tests and the instruction; captured with taskforge.capture."
+      },
+      "human_edits": [],
+      "upstream_probe": {
+        "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "passed_upstream": 0,
+        "fail_to_pass": 28
+      }
+    },
+    {
+      "task_id": "click-truecolor-style-support",
+      "title": "24-bit color support in style and secho",
+      "taxonomy": {
+        "subsystem": "terminal-output",
+        "change_kind": "extend-existing-api",
+        "interaction": "stdout-stderr",
+        "rule_type": "formatting"
+      },
+      "requirements": 6,
+      "difficulty": "medium",
+      "difficulty_score": 1.7,
+      "fail_to_pass": 40,
+      "pass_to_pass": 2434,
+      "lines_added": 32,
+      "source_files": [
+        "src/click/termui.py"
+      ],
+      "verdict": "accepted",
+      "backend": "docker",
+      "gates": {
+        "structure": "pass",
+        "patch": "pass",
+        "novelty": "pass",
+        "traceability": "pass",
+        "instruction": "pass",
+        "hidden-reqs": "pass",
+        "oracle-staging": "pass",
+        "nop-staging": "pass",
+        "package": "pass",
+        "nop": "pass",
+        "oracle": "pass",
+        "flake": "pass",
+        "determinism": "pass",
+        "mutation": "pass"
+      },
+      "gauntlet_nop": 0.0,
+      "gauntlet_oracle": 1.0,
+      "flake": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "harbor_nop": [
+        0.0
+      ],
+      "harbor_oracle": [
+        1.0
+      ],
+      "harbor_lint_clean": true,
+      "harbor_version": "0.25.0",
+      "mutation_score": 0.9474,
+      "mutants": 19,
+      "killed": 18,
+      "survivors": [
+        {
+          "id": "termui:635:28:int-change",
+          "operator": "int-change",
+          "original": "7",
+          "replacement": "8"
+        }
+      ],
+      "traceability": {
+        "tests": 16,
+        "uncovered": []
+      },
+      "hidden_requirements": "all 20 asserted text fragments are specified or pre-existing",
+      "content_sha256": "16222f5e29927e6ead58945fce52070e02e244f13aba55410752c57850ce3f4f",
+      "generator": {
+        "kind": "text-model",
+        "backend": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast"
+      },
+      "human_edits": [
+        {
+          "file": "instruction.md",
+          "date": "2026-12-02",
+          "trigger": "gauntlet WARNs (novelty inconclusive, hidden-reqs 1/20) sent the task to human review",
+          "change": "corrected two sentences: the Goal now says Click 8.5.1 already accepts (R, G, B) tuples/lists, and the Constraints no longer claim a bare bool is 'newly rejected' (Click 8.5.1 already rejects it)",
+          "root_cause": "the review stage asserted 'current Click treats True as palette index 1', which is false at the base commit; the revise stage turned that into the claim",
+          "tests_or_solution_changed": false
+        }
+      ],
+      "upstream_probe": {
+        "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "passed_upstream": 0,
+        "fail_to_pass": 40
       }
     }
   ],
   "variation": {
     "tasks": [
+      "click-choice-completion-descriptions",
       "click-command-aliases",
       "click-duration-type",
       "click-option-constraints",
       "click-prompt-attempts",
-      "click-response-files"
+      "click-response-files",
+      "click-truecolor-style-support"
     ],
     "distinct_values_per_axis": {
-      "subsystem": 5,
+      "subsystem": 7,
       "change_kind": 2,
-      "interaction": 5,
-      "rule_type": 5
+      "interaction": 7,
+      "rule_type": 6
     },
     "pairwise": [
+      {
+        "a": "click-choice-completion-descriptions",
+        "b": "click-command-aliases",
+        "axis": 0.9,
+        "text": 0.944,
+        "files": 1.0,
+        "total": 0.933
+      },
+      {
+        "a": "click-choice-completion-descriptions",
+        "b": "click-duration-type",
+        "axis": 1.0,
+        "text": 0.951,
+        "files": 0.5,
+        "total": 0.885
+      },
+      {
+        "a": "click-choice-completion-descriptions",
+        "b": "click-option-constraints",
+        "axis": 0.9,
+        "text": 0.901,
+        "files": 1.0,
+        "total": 0.92
+      },
+      {
+        "a": "click-choice-completion-descriptions",
+        "b": "click-prompt-attempts",
+        "axis": 0.9,
+        "text": 0.935,
+        "files": 1.0,
+        "total": 0.931
+      },
+      {
+        "a": "click-choice-completion-descriptions",
+        "b": "click-response-files",
+        "axis": 1.0,
+        "text": 0.979,
+        "files": 1.0,
+        "total": 0.994
+      },
+      {
+        "a": "click-choice-completion-descriptions",
+        "b": "click-truecolor-style-support",
+        "axis": 0.65,
+        "text": 0.889,
+        "files": 1.0,
+        "total": 0.792
+      },
       {
         "a": "click-command-aliases",
         "b": "click-duration-type",
@@ -479,6 +740,14 @@
         "total": 0.791
       },
       {
+        "a": "click-command-aliases",
+        "b": "click-truecolor-style-support",
+        "axis": 0.9,
+        "text": 0.957,
+        "files": 1.0,
+        "total": 0.937
+      },
+      {
         "a": "click-duration-type",
         "b": "click-option-constraints",
         "axis": 1.0,
@@ -503,6 +772,14 @@
         "total": 0.939
       },
       {
+        "a": "click-duration-type",
+        "b": "click-truecolor-style-support",
+        "axis": 1.0,
+        "text": 0.931,
+        "files": 1.0,
+        "total": 0.979
+      },
+      {
         "a": "click-option-constraints",
         "b": "click-prompt-attempts",
         "axis": 0.9,
@@ -519,12 +796,36 @@
         "total": 0.777
       },
       {
+        "a": "click-option-constraints",
+        "b": "click-truecolor-style-support",
+        "axis": 0.9,
+        "text": 0.933,
+        "files": 1.0,
+        "total": 0.93
+      },
+      {
         "a": "click-prompt-attempts",
         "b": "click-response-files",
         "axis": 1.0,
         "text": 0.949,
         "files": 0.75,
         "total": 0.935
+      },
+      {
+        "a": "click-prompt-attempts",
+        "b": "click-truecolor-style-support",
+        "axis": 0.9,
+        "text": 0.942,
+        "files": 0.75,
+        "total": 0.883
+      },
+      {
+        "a": "click-response-files",
+        "b": "click-truecolor-style-support",
+        "axis": 1.0,
+        "text": 0.967,
+        "files": 1.0,
+        "total": 0.99
       }
     ],
     "min_distance": 0.726,
@@ -532,6 +833,6 @@
       "click-command-aliases",
       "click-option-constraints"
     ],
-    "max_text_similarity": 0.087
+    "max_text_similarity": 0.111
   }
 }

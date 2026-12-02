@@ -1,0 +1,94 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..13460fb 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -352,6 +352,12 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
++    :param completion_help: A mapping of original choice values to
++        descriptions shown next to the value in shell completions.
++        Defaults to ``None``.
++
++    .. versionchanged:: 8.6.0
++        Added the ``completion_help`` parameter.
+ 
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+@@ -371,13 +377,39 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    completion_help: dict[_ValueT_co, str]
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        completion_help: cabc.Mapping[_ValueT_co, str] | None = None,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
+ 
++        if completion_help is None:
++            self.completion_help = {}
++        elif not isinstance(completion_help, cabc.Mapping):
++            raise TypeError(
++                "completion_help must be a mapping, got"
++                f" {type(completion_help).__name__}."
++            )
++        else:
++            self.completion_help = dict(completion_help)
++
++        for key, description in self.completion_help.items():
++            if key not in self.choices:
++                raise ValueError(
++                    f"completion_help key {key!r} is not one of the choices."
++                )
++
++            if not isinstance(description, str):
++                raise ValueError(
++                    f"completion_help value for {key!r} must be a string, got"
++                    f" {type(description).__name__}."
++                )
++
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+             "choices": self.choices,
+@@ -505,14 +537,28 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         """
+         from click.shell_completion import CompletionItem
+ 
+-        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]
+-        if self.case_sensitive:
+-            matched = (c for c in str_choices if c.startswith(incomplete))
+-        else:
+-            incomplete = incomplete.lower()
+-            matched = (c for c in str_choices if c.lower().startswith(incomplete))
++        items = []
++
++        for choice in self.choices:
++            normalized = self.normalize_choice(choice, ctx)
++
++            if self.case_sensitive:
++                if not normalized.startswith(incomplete):
++                    continue
++            elif not normalized.lower().startswith(incomplete.lower()):
++                continue
++
++            help_text = next(
++                (
++                    description
++                    for key, description in self.completion_help.items()
++                    if key == choice
++                ),
++                None,
++            )
++            items.append(CompletionItem(normalized, help=help_text))
+ 
+-        return [CompletionItem(c) for c in matched]
++        return items
+ 
+ 
+ class DateTimeInfoDict(ParamTypeInfoDict):

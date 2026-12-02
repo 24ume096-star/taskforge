@@ -44,6 +44,7 @@ def collect(profile: Profile, blueprints_root: Path, tasks_root: Path, evidence_
         mutation = (validation or {}).get("mutation") or {}
         package = (validation or {}).get("package") or {}
         trace = _gate(validation, "traceability").get("data", {})
+        probe = _gate(validation, "novelty").get("data", {}).get("behaviour") or {}
         source_files = package.get("patch", {}).get("source_files", [])
         specs.append(spec.to_dict() | {"source_files": source_files})
         runs = (harbor or {}).get("runs", {})
@@ -79,6 +80,9 @@ def collect(profile: Profile, blueprints_root: Path, tasks_root: Path, evidence_
             "hidden_requirements": _gate(validation, "hidden-reqs").get("detail"),
             "content_sha256": package.get("content_sha256"),
             "generator": blueprint.provenance.get("generator", {}),
+            "human_edits": blueprint.provenance.get("human_edits", []),
+            "upstream_probe": {k: probe.get(k) for k in ("commit", "verdict", "passed_upstream", "fail_to_pass")}
+            if probe else None,
         })
     return {
         "generated_at": now_iso(),
@@ -115,24 +119,41 @@ def render_markdown(data: dict[str, Any]) -> str:
         "",
         "## Validation matrix",
         "",
-        "| Task | Difficulty | F2P | P2P | Gauntlet nop | Gauntlet oracle | Harbor nop | Harbor oracle | harbor lint | Flake | Mutation | Verdict |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Task | Difficulty | F2P | P2P | Gauntlet nop | Gauntlet oracle | Harbor nop | Harbor oracle | harbor lint | Flake | Mutation | F2P passing upstream | Verdict |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in data["tasks"]:
         h_nop = ", ".join(_fmt_reward(r) for r in row["harbor_nop"] or []) or "–"
         h_or = ", ".join(_fmt_reward(r) for r in row["harbor_oracle"] or []) or "–"
         flake = row["gates"].get("flake", "–")
         score = "–" if row["mutation_score"] is None else f"{row['mutation_score']:.0%} ({row['killed']}/{row['mutants']})"
+        probe = row.get("upstream_probe")
+        upstream = "–" if not probe else f"{probe['passed_upstream']}/{probe['fail_to_pass']}"
         lines.append(
             f"| `{row['task_id']}` | {row['difficulty']} | {row['fail_to_pass']} | {row['pass_to_pass']} | "
             f"{_fmt_reward(row['gauntlet_nop'])} | {_fmt_reward(row['gauntlet_oracle'])} | {h_nop} | {h_or} | "
-            f"{_ok(row['harbor_lint_clean'])} | {flake} | {score} | **{row['verdict']}** |"
+            f"{_ok(row['harbor_lint_clean'])} | {flake} | {score} | {upstream} | **{row['verdict']}** |"
         )
     lines += [
         "",
         "Expected: nop = 0.0 (feature tests fail, regressions pass), oracle = 1.0 (everything passes).",
         "Gauntlet runs use TaskForge's Docker backend (the task's own Dockerfile, `--network none`);",
         "Harbor runs are real `harbor run -a nop|oracle -k 1 --no-delete -y` jobs.",
+        "\"F2P passing upstream\" is the novelty gate's behaviour probe: the hidden fail_to_pass tests",
+        "run against the upstream branch's source; 0 means the feature does not exist upstream under any name.",
+        "",
+        "## Provenance",
+        "",
+        "| Task | Generator | Backend | Model | Human edits |",
+        "|---|---|---|---|---|",
+    ]
+    for row in data["tasks"]:
+        gen = row.get("generator") or {}
+        edits = row.get("human_edits") or []
+        edit_text = "; ".join(f"{e.get('file')}: {e.get('change')}" for e in edits) or "none"
+        lines.append(f"| `{row['task_id']}` | {gen.get('kind', '–')} | {gen.get('backend', '–')} | "
+                     f"{gen.get('model', '–')} | {edit_text} |")
+    lines += [
         "",
         "## Gates per task",
         "",
@@ -235,12 +256,14 @@ const ms = t.filter(x => x.mutation_score != null).map(x => x.mutation_score);
 const kpis = [['Tasks accepted', `${{accepted}}/${{t.length}}`], ['pass_to_pass per task', d.baseline.pass_to_pass_count],
   ['Feature tests', t.reduce((a,x)=>a+(x.fail_to_pass||0),0)], ['Mean mutation score', ms.length ? Math.round(100*ms.reduce((a,b)=>a+b,0)/ms.length)+'%' : '–'],
   ['Harbor nop/oracle', t.every(x => (x.harbor_nop||[]).every(v=>v===0) && (x.harbor_oracle||[]).every(v=>v===1) && (x.harbor_nop||[]).length) ? 'all 0.0 / 1.0' : 'see table'],
-  ['Min task distance', d.variation ? d.variation.min_distance : '–']];
+  ['Min task distance', d.variation ? d.variation.min_distance : '–'],
+  ['F2P passing upstream', t.some(x => x.upstream_probe) ? t.reduce((a,x)=>a+((x.upstream_probe||{{}}).passed_upstream||0),0) : '–']];
 document.getElementById('kpis').innerHTML = kpis.map(([k,v]) => `<div class="kpi"><span class="muted">${{k}}</span><b>${{esc(v)}}</b></div>`).join('');
-document.getElementById('matrix').innerHTML = '<tr><th>Task</th><th>Difficulty</th><th>F2P</th><th>P2P</th><th>Nop</th><th>Oracle</th><th>Harbor nop</th><th>Harbor oracle</th><th>Mutation</th><th>Verdict</th></tr>' +
+document.getElementById('matrix').innerHTML = '<tr><th>Task</th><th>Difficulty</th><th>F2P</th><th>P2P</th><th>Nop</th><th>Oracle</th><th>Harbor nop</th><th>Harbor oracle</th><th>Mutation</th><th>Upstream</th><th>Verdict</th></tr>' +
   t.map(x => `<tr><td><code>${{esc(x.task_id)}}</code><div class="muted">${{esc(x.title)}}</div></td><td>${{esc(x.difficulty)}}</td><td>${{esc(x.fail_to_pass)}}</td><td>${{esc(x.pass_to_pass)}}</td>
   <td>${{r(x.gauntlet_nop)}}</td><td>${{r(x.gauntlet_oracle)}}</td><td>${{(x.harbor_nop||[]).map(r).join(', ')||'–'}}</td><td>${{(x.harbor_oracle||[]).map(r).join(', ')||'–'}}</td>
   <td><div class="bar"><i style="width:${{Math.round(100*(x.mutation_score||0))}}%"></i></div><span class="muted">${{x.mutation_score==null?'–':Math.round(100*x.mutation_score)+'% ('+x.killed+'/'+x.mutants+')'}}</span></td>
+  <td>${{x.upstream_probe ? esc(x.upstream_probe.passed_upstream+'/'+x.upstream_probe.fail_to_pass+' F2P pass on main') : '–'}}</td>
   <td>${{pill(x.verdict,'accepted')}}</td></tr>`).join('');
 const names = [...new Set(t.flatMap(x => Object.keys(x.gates)))];
 document.getElementById('gates').innerHTML = '<tr><th>Task</th>' + names.map(n => `<th>${{esc(n)}}</th>`).join('') + '</tr>' +

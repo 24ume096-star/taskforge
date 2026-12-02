@@ -1,0 +1,472 @@
+{
+  "task_id": "click-response-files",
+  "verdict": "accepted",
+  "backend": "docker",
+  "validated_at": "2026-12-02T14:05:38+0000",
+  "duration_sec": 131.13,
+  "gates": [
+    {
+      "name": "structure",
+      "status": "pass",
+      "detail": "blueprint complete",
+      "data": {}
+    },
+    {
+      "name": "patch",
+      "status": "pass",
+      "detail": "touches 3 files (1 source), no tests",
+      "data": {
+        "files": [
+          "CHANGES.md",
+          "docs/advanced.md",
+          "src/click/core.py"
+        ],
+        "source_files": [
+          "src/click/core.py"
+        ]
+      }
+    },
+    {
+      "name": "novelty",
+      "status": "pass",
+      "detail": "novel: identifiers response_file_prefix checked against origin/main @ 08b803cf32ce",
+      "data": {
+        "upstream_ref": "origin/main",
+        "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "identifiers": [
+          {
+            "identifier": "response_file_prefix",
+            "status": "novel",
+            "base_hits": 0,
+            "upstream_hits": 0,
+            "upstream_examples": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "traceability",
+      "status": "pass",
+      "detail": "28 tests trace to 10 requirements; every requirement is tested",
+      "data": {
+        "tests": 28,
+        "requirements": 10,
+        "coverage": {
+          "R1": [
+            "test_context_setting_defaults_to_none",
+            "test_disabled_by_default",
+            "test_custom_prefix"
+          ],
+          "R2": [
+            "test_group_expands_for_subcommands",
+            "test_subcommand_setting_has_no_effect",
+            "test_make_context_expands"
+          ],
+          "R3": [
+            "test_basic_expansion",
+            "test_absolute_path",
+            "test_make_context_expands",
+            "test_custom_prefix"
+          ],
+          "R4": [
+            "test_basic_expansion",
+            "test_lines_are_trimmed_and_not_split",
+            "test_blank_lines_and_comments_are_skipped",
+            "test_hash_inside_line_is_kept",
+            "test_crlf_line_endings",
+            "test_empty_file_contributes_nothing",
+            "test_invalid_utf8_is_an_error",
+            "test_utf8_content"
+          ],
+          "R5": [
+            "test_nested_files",
+            "test_nested_relative_paths_use_cwd"
+          ],
+          "R6": [
+            "test_same_file_twice_is_allowed",
+            "test_direct_recursion",
+            "test_indirect_recursion"
+          ],
+          "R7": [
+            "test_escaped_prefix",
+            "test_prefix_alone_is_kept",
+            "test_escape_inside_file",
+            "test_custom_prefix"
+          ],
+          "R8": [
+            "test_double_dash_stops_expansion",
+            "test_double_dash_from_file_stops_expansion"
+          ],
+          "R9": [
+            "test_missing_file",
+            "test_directory_is_an_error",
+            "test_invalid_utf8_is_an_error"
+          ],
+          "R10": [
+            "test_resilient_parsing_does_not_expand"
+          ]
+        },
+        "untagged_tests": [],
+        "unknown_tags": {},
+        "uncovered_requirements": []
+      }
+    },
+    {
+      "name": "instruction",
+      "status": "pass",
+      "detail": "835 words, all 10 requirements described, no leakage",
+      "data": {
+        "chars": 5489,
+        "words": 835,
+        "requirements_described": 10,
+        "solution_lines_in_instruction": [
+          "@click.command(context_settings={\"response_file_prefix\": \"@\"})",
+          "@click.argument(\"files\", nargs=-1)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "hidden-reqs",
+      "status": "pass",
+      "detail": "all 21 asserted text fragments are specified or pre-existing",
+      "data": {
+        "fragments_checked": 21,
+        "unexplained": []
+      }
+    },
+    {
+      "name": "oracle-staging",
+      "status": "pass",
+      "detail": "28 feature tests pass, 2434/2434 regression tests pass with the reference solution",
+      "data": {
+        "feature_tests": [
+          "tests/test_taskforge_response_files.py::test_absolute_path",
+          "tests/test_taskforge_response_files.py::test_basic_expansion",
+          "tests/test_taskforge_response_files.py::test_blank_lines_and_comments_are_skipped",
+          "tests/test_taskforge_response_files.py::test_context_setting_defaults_to_none",
+          "tests/test_taskforge_response_files.py::test_crlf_line_endings",
+          "tests/test_taskforge_response_files.py::test_custom_prefix",
+          "tests/test_taskforge_response_files.py::test_direct_recursion",
+          "tests/test_taskforge_response_files.py::test_directory_is_an_error",
+          "tests/test_taskforge_response_files.py::test_disabled_by_default",
+          "tests/test_taskforge_response_files.py::test_double_dash_from_file_stops_expansion",
+          "tests/test_taskforge_response_files.py::test_double_dash_stops_expansion",
+          "tests/test_taskforge_response_files.py::test_empty_file_contributes_nothing",
+          "tests/test_taskforge_response_files.py::test_escape_inside_file",
+          "tests/test_taskforge_response_files.py::test_escaped_prefix",
+          "tests/test_taskforge_response_files.py::test_group_expands_for_subcommands",
+          "tests/test_taskforge_response_files.py::test_hash_inside_line_is_kept",
+          "tests/test_taskforge_response_files.py::test_indirect_recursion",
+          "tests/test_taskforge_response_files.py::test_invalid_utf8_is_an_error",
+          "tests/test_taskforge_response_files.py::test_lines_are_trimmed_and_not_split",
+          "tests/test_taskforge_response_files.py::test_make_context_expands",
+          "tests/test_taskforge_response_files.py::test_missing_file",
+          "tests/test_taskforge_response_files.py::test_nested_files",
+          "tests/test_taskforge_response_files.py::test_nested_relative_paths_use_cwd",
+          "tests/test_taskforge_response_files.py::test_prefix_alone_is_kept",
+          "tests/test_taskforge_response_files.py::test_resilient_parsing_does_not_expand",
+          "tests/test_taskforge_response_files.py::test_same_file_twice_is_allowed",
+          "tests/test_taskforge_response_files.py::test_subcommand_setting_has_no_effect",
+          "tests/test_taskforge_response_files.py::test_utf8_content"
+        ]
+      }
+    },
+    {
+      "name": "nop-staging",
+      "status": "pass",
+      "detail": "28 feature tests fail without the solution; regressions 2434/2434 pass",
+      "data": {
+        "demoted": [],
+        "collect_errors": 0
+      }
+    },
+    {
+      "name": "package",
+      "status": "pass",
+      "detail": "wrote /home/ayu/taskforge/tasks/click/click-response-files (sha256 133983296582, difficulty medium)",
+      "data": {
+        "task_dir": "/home/ayu/taskforge/tasks/click/click-response-files",
+        "content_sha256": "13398329658255e178d30f76a638c5ce7639d1b917a710ccde6be2b309478c8a",
+        "difficulty": "medium",
+        "difficulty_heuristic": "medium",
+        "difficulty_score": 3.73,
+        "patch": {
+          "files": [
+            "CHANGES.md",
+            "docs/advanced.md",
+            "src/click/core.py"
+          ],
+          "source_files": [
+            "src/click/core.py"
+          ],
+          "lines_added": 137,
+          "lines_removed": 0,
+          "source_lines_added": 89
+        },
+        "fail_to_pass": 28,
+        "pass_to_pass": 2434
+      }
+    },
+    {
+      "name": "nop",
+      "status": "pass",
+      "detail": "reward 0.0 (expected 0.0)",
+      "data": {}
+    },
+    {
+      "name": "oracle",
+      "status": "pass",
+      "detail": "reward 1.0 (expected 1.0)",
+      "data": {}
+    },
+    {
+      "name": "flake",
+      "status": "pass",
+      "detail": "3 oracle and 2 nop runs: identical outcomes for 2462 tests",
+      "data": {
+        "rewards": {
+          "nop": [
+            0.0,
+            0.0
+          ],
+          "oracle": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "determinism",
+      "status": "pass",
+      "detail": "re-packaging is byte-identical",
+      "data": {}
+    },
+    {
+      "name": "mutation",
+      "status": "pass",
+      "detail": "score 100%: 32 killed (32 by the feature tests alone), 0 survived of 32 mutants (threshold 70%)",
+      "data": {}
+    }
+  ],
+  "package": {
+    "task_dir": "/home/ayu/taskforge/tasks/click/click-response-files",
+    "content_sha256": "13398329658255e178d30f76a638c5ce7639d1b917a710ccde6be2b309478c8a",
+    "difficulty": "medium",
+    "difficulty_heuristic": "medium",
+    "difficulty_score": 3.73,
+    "patch": {
+      "files": [
+        "CHANGES.md",
+        "docs/advanced.md",
+        "src/click/core.py"
+      ],
+      "source_files": [
+        "src/click/core.py"
+      ],
+      "lines_added": 137,
+      "lines_removed": 0,
+      "source_lines_added": 89
+    },
+    "fail_to_pass": 28,
+    "pass_to_pass": 2434
+  },
+  "runs": {
+    "oracle-staging": {
+      "mode": "oracle-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 13.37,
+      "error": null
+    },
+    "nop-staging": {
+      "mode": "nop-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 13.6,
+      "error": null
+    },
+    "nop": {
+      "mode": "nop",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 28,
+        "failed": [
+          "tests/test_taskforge_response_files.py::test_absolute_path",
+          "tests/test_taskforge_response_files.py::test_basic_expansion",
+          "tests/test_taskforge_response_files.py::test_blank_lines_and_comments_are_skipped",
+          "tests/test_taskforge_response_files.py::test_context_setting_defaults_to_none",
+          "tests/test_taskforge_response_files.py::test_crlf_line_endings",
+          "tests/test_taskforge_response_files.py::test_custom_prefix",
+          "tests/test_taskforge_response_files.py::test_direct_recursion",
+          "tests/test_taskforge_response_files.py::test_directory_is_an_error",
+          "tests/test_taskforge_response_files.py::test_disabled_by_default",
+          "tests/test_taskforge_response_files.py::test_double_dash_from_file_stops_expansion",
+          "tests/test_taskforge_response_files.py::test_double_dash_stops_expansion",
+          "tests/test_taskforge_response_files.py::test_empty_file_contributes_nothing",
+          "tests/test_taskforge_response_files.py::test_escape_inside_file",
+          "tests/test_taskforge_response_files.py::test_escaped_prefix",
+          "tests/test_taskforge_response_files.py::test_group_expands_for_subcommands",
+          "tests/test_taskforge_response_files.py::test_hash_inside_line_is_kept",
+          "tests/test_taskforge_response_files.py::test_indirect_recursion",
+          "tests/test_taskforge_response_files.py::test_invalid_utf8_is_an_error",
+          "tests/test_taskforge_response_files.py::test_lines_are_trimmed_and_not_split",
+          "tests/test_taskforge_response_files.py::test_make_context_expands",
+          "tests/test_taskforge_response_files.py::test_missing_file",
+          "tests/test_taskforge_response_files.py::test_nested_files",
+          "tests/test_taskforge_response_files.py::test_nested_relative_paths_use_cwd",
+          "tests/test_taskforge_response_files.py::test_prefix_alone_is_kept",
+          "tests/test_taskforge_response_files.py::test_resilient_parsing_does_not_expand",
+          "tests/test_taskforge_response_files.py::test_same_file_twice_is_allowed",
+          "tests/test_taskforge_response_files.py::test_subcommand_setting_has_no_effect",
+          "tests/test_taskforge_response_files.py::test_utf8_content"
+        ]
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 13.56,
+      "error": null
+    },
+    "oracle": {
+      "mode": "oracle",
+      "reward": 1.0,
+      "fail_to_pass": {
+        "passed": 28,
+        "total": 28,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 13.77,
+      "error": null
+    }
+  },
+  "fail_to_pass": [
+    "tests/test_taskforge_response_files.py::test_absolute_path",
+    "tests/test_taskforge_response_files.py::test_basic_expansion",
+    "tests/test_taskforge_response_files.py::test_blank_lines_and_comments_are_skipped",
+    "tests/test_taskforge_response_files.py::test_context_setting_defaults_to_none",
+    "tests/test_taskforge_response_files.py::test_crlf_line_endings",
+    "tests/test_taskforge_response_files.py::test_custom_prefix",
+    "tests/test_taskforge_response_files.py::test_direct_recursion",
+    "tests/test_taskforge_response_files.py::test_directory_is_an_error",
+    "tests/test_taskforge_response_files.py::test_disabled_by_default",
+    "tests/test_taskforge_response_files.py::test_double_dash_from_file_stops_expansion",
+    "tests/test_taskforge_response_files.py::test_double_dash_stops_expansion",
+    "tests/test_taskforge_response_files.py::test_empty_file_contributes_nothing",
+    "tests/test_taskforge_response_files.py::test_escape_inside_file",
+    "tests/test_taskforge_response_files.py::test_escaped_prefix",
+    "tests/test_taskforge_response_files.py::test_group_expands_for_subcommands",
+    "tests/test_taskforge_response_files.py::test_hash_inside_line_is_kept",
+    "tests/test_taskforge_response_files.py::test_indirect_recursion",
+    "tests/test_taskforge_response_files.py::test_invalid_utf8_is_an_error",
+    "tests/test_taskforge_response_files.py::test_lines_are_trimmed_and_not_split",
+    "tests/test_taskforge_response_files.py::test_make_context_expands",
+    "tests/test_taskforge_response_files.py::test_missing_file",
+    "tests/test_taskforge_response_files.py::test_nested_files",
+    "tests/test_taskforge_response_files.py::test_nested_relative_paths_use_cwd",
+    "tests/test_taskforge_response_files.py::test_prefix_alone_is_kept",
+    "tests/test_taskforge_response_files.py::test_resilient_parsing_does_not_expand",
+    "tests/test_taskforge_response_files.py::test_same_file_twice_is_allowed",
+    "tests/test_taskforge_response_files.py::test_subcommand_setting_has_no_effect",
+    "tests/test_taskforge_response_files.py::test_utf8_content"
+  ],
+  "extra_pass_to_pass": [],
+  "mutation": {
+    "status": "ok",
+    "generated": 32,
+    "executed": 32,
+    "killed": 32,
+    "survived": 0,
+    "errors": 0,
+    "score": 1.0,
+    "feature_test_score": 1.0,
+    "killed_by_feature_tests": 32,
+    "by_operator": {
+      "int-change": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      },
+      "bool-flip": {
+        "killed": 2,
+        "survived": 0,
+        "error": 0
+      },
+      "boolop-swap": {
+        "killed": 4,
+        "survived": 0,
+        "error": 0
+      },
+      "condition-negate": {
+        "killed": 7,
+        "survived": 0,
+        "error": 0
+      },
+      "not-removal": {
+        "killed": 4,
+        "survived": 0,
+        "error": 0
+      },
+      "compare-flip": {
+        "killed": 4,
+        "survived": 0,
+        "error": 0
+      },
+      "call-removal": {
+        "killed": 5,
+        "survived": 0,
+        "error": 0
+      },
+      "continue-to-break": {
+        "killed": 2,
+        "survived": 0,
+        "error": 0
+      },
+      "raise-removal": {
+        "killed": 2,
+        "survived": 0,
+        "error": 0
+      },
+      "return-none": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      }
+    },
+    "survivors": [],
+    "duration_sec": 34.42
+  }
+}

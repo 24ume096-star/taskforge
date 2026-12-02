@@ -73,7 +73,7 @@ This split gives:
 | specify | spec JSON + `<instruction>` | schema validation (requirement ids, taxonomy); retries with the error |
 | implement | SEARCH/REPLACE edit blocks against the base commit | edits must apply (failures come back with the closest matching code); no test edits; **the whole existing suite must stay green** |
 | tests | one test file, docstrings tagged `R<n>:` | the gauntlet's static and dynamic gates (traceability, oracle passes, nop fails, at least 5 F2P tests); failures go back to the model |
-| review | LLM judge: "can these tests be passed from this instruction alone?" | issues are sent to a revise step that specifies the missing behaviour |
+| review | LLM judge: "can these tests be passed from this instruction alone?" Every claim about today's behaviour must come as a probe: a snippet plus the result it claims | probes run on a clean worktree of the base commit (`grounding.py`); issues whose claims are false are dropped, and the measured results reach the revise step as facts |
 | harden | new tests for surviving mutants, or a declaration that a mutant is equivalent | mutation testing reruns until the score passes the threshold |
 
 **Agent mode** (`--llm claude-code --agent`): Claude Code runs headless in a git
@@ -81,6 +81,19 @@ worktree. It can read the code and edit it, and it runs the tests through a
 narrow allow-list (`bash .taskforge/run-tests.sh`, `git diff`, `git status`). The
 gauntlet's verdict is fed back with `--resume <session>`. This gives the
 generator what an engineer has: the ability to run the code it writes.
+
+**Execution-grounded review** (`grounding.py`). A reviewer model can be wrong
+about the code it reviews. In the live DeepSeek run it claimed that click 8.5.1
+renders `fg=True` as palette colour 1; in fact it raises `ValueError`. The revise
+stage then wrote "bool is newly rejected" into an instruction (see §7). So a
+claim about current behaviour is now treated as a hypothesis to test: the
+reviewer attaches `base_claims` (`{"code": "import click; click.style('x', fg=True)",
+"expect": "'\\x1b[38;5;1mx\\x1b[0m'"}`), TaskForge evaluates each snippet in a
+subprocess on the base commit, and compares the result (a value repr, or
+exception type and message, with superclasses accepted). A contradicted claim
+drops its issue; a claim that cannot be judged (an unparsable expectation, a
+probe that does not run) never drops anything. The reviser is told every
+measured result and must describe existing behaviour as existing.
 
 **Record and replay.** `CallRecorder` stores every call (prompt, response,
 usage, model) as numbered JSON. `ReplayClient` serves those responses again in
@@ -96,10 +109,17 @@ in `evidence/click/<task>/validation.json`:
 
 1. **structure**: complete, well-formed blueprint.
 2. **patch**: touches source and never tests; `git apply --check` at base.
-3. **novelty**: new identifiers absent at base *and* upstream (`origin/main`
-   fetched at run time). If an identifier exists upstream but not at base, the
-   feature was added later, so a task built on it could be solved by copying
-   upstream code, and it is rejected.
+3. **novelty**, two independent checks. *Names*: new identifiers must be
+   absent at base *and* upstream (`origin/main`, fetched at run time). If an
+   identifier exists upstream but not at base, the feature was added later, so
+   a task built on it could be solved by copying upstream code, and it is
+   rejected. *Behaviour* (decided after nop-staging, once the fail_to_pass ids
+   are known): the hidden tests are copied into a worktree of `origin/main`
+   and run against its source. If at least half of the fail_to_pass tests pass
+   there, upstream already has the feature under some name, and the task is
+   rejected; if some pass, the gate warns. This also decides features that add
+   no new name, such as a new accepted value format. For all seven click tasks,
+   **0 fail_to_pass tests pass on upstream `main`**.
 4. **traceability**: test ↔ requirement coverage from docstring tags.
 5. **instruction**: title, a Requirements section, every requirement id
    present, no mention of hidden tests or grading files, no copied solution
@@ -188,8 +208,8 @@ Each mutant first runs only the hidden feature tests (fast). Survivors then get
 the full grading suite, so a mutant caught only by the regression tests still
 counts as killed: the task's grade would be 0.0 for it. The report gives both
 the overall score and the feature-tests-only score. Survivors go into the
-`harden` stage, or to a human, and are documented. The two remaining survivors
-across all five tasks are equivalent mutants, explained in
+`harden` stage, or to a human, and are documented. The three remaining
+survivors across all seven tasks are equivalent mutants, explained in
 [`evidence/click/HARDENING.md`](../evidence/click/HARDENING.md).
 
 ### 2.7 Determinism and repeatability
@@ -256,6 +276,10 @@ unpinned-dependency rule therefore passes.
   262,144) when a reply comes back empty with `finish_reason=length`. A budget
   the server rejects is lowered automatically. Ideation also keeps the complete
   proposals of a reply that was cut off, and asks for fewer proposals on retry.
+  In the live run it produced two accepted tasks from 11 calls (78k input and
+  199k output tokens, about 700k characters of reasoning) in about 14 minutes,
+  with one automatic test repair. Its one defect, a false claim from the
+  review stage, led to the grounded review above.
 - **Agent mode with Claude Code.** Implementing and testing is better done by
   an agent that can run the tests than by a single completion. This also
   matches the organiser-provided Claude Code subscriptions.
@@ -283,13 +307,23 @@ not in wording. TaskForge makes variation measurable:
 4. **A variation report** in the evidence: a pairwise distance matrix, the
    minimum distance, and distinct values per axis.
 
-For the five click tasks:
+This submission contains seven tasks, two more than required: the five from
+the agent session and the two that the fully automatic run added (§7). For
+all seven:
 
-- subsystem, interaction and rule type are **all distinct (5/5)**;
-- the highest requirement-text similarity between any two tasks is **0.087**;
+- subsystem and interaction are **all distinct (7/7)**; rule type has 6
+  distinct values (truecolor and choice completion are both formatting rules,
+  in different subsystems: terminal output and shell completion);
+- the highest requirement-text similarity between any two tasks is **0.111**;
 - the minimum pairwise distance is **0.73**. The closest pair is aliases vs.
   constraints: both edit `core.py`, but one is name resolution in groups and
   the other is cross-parameter validation.
+
+Selection is visible in the live run: DeepSeek proposed six features, all six
+passed screening, and farthest-first selection against the five committed
+tasks skipped a default subcommand for groups (command dispatch, like aliases),
+an `Enum` parameter type (parameter types, like duration) and per-option value
+count limits (parameter validation, like constraints).
 
 | Task | Behaviour | Rules that make it non-trivial | Interaction |
 |---|---|---|---|
@@ -298,22 +332,56 @@ For the five click tasks:
 | option-constraints | cross-parameter validation | "set" defined by `ParameterSource` (env, default_map and prompt count; defaults do not; `--no-flag` counts); check order; eager `--help`; TypeError for bad declarations; resilient parsing | parameter sources |
 | response-files | argument preprocessing | per-line format, comments, nesting relative to cwd, cycle detection, escapes, `--` ends expansion (even from a file), errors, top-level only | filesystem |
 | prompt-attempts | retry policy | what counts as an attempt (conversion errors and confirmation mismatches, not blank re-asks); exact abort timing; new exception with plural-aware message; validation; Option forwarding | stdin |
+| truecolor-style-support | new accepted value format | `#rrggbb` decoded to the same components as an `(R, G, B)` triple; named colours matched first; malformed strings (no `#`, 3 or 8 digits, whitespace, trailing newline) keep raising the exact `Unknown color` error; escape order with style flags; `secho`/`unstyle` | stdout |
+| choice-completion-descriptions | completion metadata | descriptions keyed by the *original* choice, not its normalized form; validation order (key before value, mapping order); shallow copy; empty description ≠ none; parsing, help, `to_info_dict` and `repr` unchanged | shell completion |
 
 ## 7. How the sample tasks were produced
 
-The five blueprints in this repository were produced in an agent session where
-**Claude Opus 5.5 played the generator role**. It picked five features
-across the taxonomy, implemented each in an isolated worktree at the base
-commit, wrote the hidden tests and the instruction, and captured them with
-`taskforge capture` (`provenance.json` records this). Everything downstream ran
-through the automated pipeline: the gauntlet (Docker backend), mutation
-testing, packaging, real Harbor runs and the report.
+**Five tasks from an agent session.** `click-command-aliases`,
+`click-duration-type`, `click-option-constraints`, `click-response-files` and
+`click-prompt-attempts` were produced in an agent session where **Claude Opus
+5.5 played the generator role**. It picked five features across the taxonomy,
+implemented each in an isolated worktree at the base commit, wrote the hidden
+tests and the instruction, and captured them with `taskforge capture`
+(`provenance.json` records this). Everything downstream ran through the
+automated pipeline: the gauntlet (Docker backend), mutation testing, packaging,
+real Harbor runs and the report.
 
-The fully automated generator (`taskforge run --llm anthropic|claude-code`)
-follows the same contract. It is covered end to end by TaskForge's test suite
-using a replayed transcript. A live run needs an API key or a Claude Code
-login, and every live call is recorded under `.taskforge/<repo>/runs/<id>/llm/`
-for replay.
+**Two tasks from a fully automatic run.** `click-truecolor-style-support` and
+`click-choice-completion-descriptions` were generated end to end by
+`taskforge run --llm nebius` with **DeepSeek V4.1 Flash** on the author's
+laptop. Every call is in
+[`evidence/click/live-run-nebius/`](../evidence/click/live-run-nebius):
+
+| Time (UTC) | Step | Outcome |
+|---|---|---|
+| 13:00 | ideate (1 call, 34 s) | 6 proposals, all pass screening; farthest-first picks truecolor and choice completion |
+| 13:03 | truecolor: specify, implement | 6 requirements; 5 edit blocks applied, existing suite green |
+| 13:05 | truecolor: tests, gauntlet | the first test file (40 F2P tests) passes the gauntlet; mutation testing runs after review |
+| 13:06 | truecolor: review, revise | 1 issue; the instruction is revised (the false claim, below) |
+| 13:07 | truecolor: gauntlet with mutation | accepted, 95% (18/19) |
+| 13:08 | choice: specify, implement | 6 requirements; 3 edit blocks, suite green |
+| 13:09 | choice: tests, gauntlet | `oracle-staging` fails: one test is wrong. Its failure goes back to the model |
+| 13:10 | choice: repaired tests | every gate passes |
+| 13:12 | choice: review | clear |
+| 13:13 | choice: gauntlet with mutation | accepted, 100% (22/22) |
+
+The laptop then ran `taskforge build` (Docker Desktop, the real
+`ubuntu:24.04` image) and `harbor-check` on all seven tasks: all accepted,
+Harbor nop 0.0 and oracle 1.0, lint clean
+([`evidence/laptop-wsl2/`](../evidence/laptop-wsl2)). The six packages that
+did not change afterwards have the same SHA-256 there as in the sandbox build.
+
+Human review of the truecolor task (it carried two warnings) found one false
+sentence in its instruction, which came from the reviewer model's false claim
+about click 8.5.1. The sentence was corrected by hand (recorded in
+`provenance.json` as `human_edits`), and three tool changes followed:
+execution-grounded review (§2.3), a behaviour probe in the novelty gate (§2.4),
+and an ANSI-aware hidden-requirement lint. Details are in
+[`HARDENING.md`](../evidence/click/HARDENING.md).
+
+The fully automated generator is also covered end to end by TaskForge's test
+suite using a replayed transcript.
 
 The first gauntlet run sent two tasks back for test hardening (mutation
 survivors) and two for a feature test that already passed at base. These
@@ -337,9 +405,19 @@ conftest behaviour) that shaped the grader.
   asks the model to argue equivalence, and a human checks the remaining ones.
 - **The hidden-requirement lint is a heuristic.** It is backed by the LLM
   review step, and it found real issues during hardening.
+- **Proposal narratives are not executed.** The truecolor proposal described
+  RGB tuples as new, although click 8.5.1 already accepts them. The gates check
+  the delivered task (tests, solution, and now the reviewer's claims), not the
+  proposal's story; grounding the proposal's "today X does Y" claims with the
+  same probes is the natural next step.
+- **Probes run model-written code**, on the machine running TaskForge, in a
+  subprocess with a timeout. This is the same trust level as the generated
+  patches and tests, which the generator already runs locally; run the
+  generator inside the `Dockerfile` image to isolate it.
 - **Local Docker evidence in the build sandbox.** That sandbox could not pull
   from container registries, so the local `ubuntu:24.04` image was built with
   `debootstrap` from the official Ubuntu archive. The task Dockerfiles use the
   standard `ubuntu:24.04` image, and `taskforge harbor-check` reruns everything
   against it on the judges' machines. `scripts/restricted-network/` documents
-  the sandbox setup.
+  the sandbox setup. The laptop reproduction in `evidence/laptop-wsl2/` used
+  the real image from Docker Hub.

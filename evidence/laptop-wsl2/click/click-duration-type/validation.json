@@ -1,0 +1,593 @@
+{
+  "task_id": "click-duration-type",
+  "verdict": "accepted",
+  "backend": "docker",
+  "validated_at": "2026-12-02T13:59:09+0000",
+  "duration_sec": 203.25,
+  "gates": [
+    {
+      "name": "structure",
+      "status": "pass",
+      "detail": "blueprint complete",
+      "data": {}
+    },
+    {
+      "name": "patch",
+      "status": "pass",
+      "detail": "touches 5 files (2 source), no tests",
+      "data": {
+        "files": [
+          "CHANGES.md",
+          "docs/api.md",
+          "docs/parameter-types.md",
+          "src/click/__init__.py",
+          "src/click/types.py"
+        ],
+        "source_files": [
+          "src/click/__init__.py",
+          "src/click/types.py"
+        ]
+      }
+    },
+    {
+      "name": "novelty",
+      "status": "pass",
+      "detail": "novel: identifiers Duration checked against origin/main @ 08b803cf32ce",
+      "data": {
+        "upstream_ref": "origin/main",
+        "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "identifiers": [
+          {
+            "identifier": "Duration",
+            "status": "novel",
+            "base_hits": 0,
+            "upstream_hits": 0,
+            "upstream_examples": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "traceability",
+      "status": "pass",
+      "detail": "24 tests trace to 10 requirements; every requirement is tested",
+      "data": {
+        "tests": 24,
+        "requirements": 10,
+        "coverage": {
+          "R1": [
+            "test_duration_is_exported"
+          ],
+          "R2": [
+            "test_valid_components",
+            "test_ms_means_milliseconds",
+            "test_units_are_case_insensitive",
+            "test_whitespace_between_components"
+          ],
+          "R3": [
+            "test_plain_number_is_seconds"
+          ],
+          "R4": [
+            "test_invalid_syntax",
+            "test_units_must_descend_and_not_repeat",
+            "test_option_error_message"
+          ],
+          "R5": [
+            "test_timedelta_is_returned_unchanged",
+            "test_numbers_are_seconds",
+            "test_negative_and_non_duration_python_values"
+          ],
+          "R6": [
+            "test_minimum_is_inclusive",
+            "test_maximum_is_inclusive",
+            "test_bounds_apply_to_python_values",
+            "test_option_bounds_error"
+          ],
+          "R7": [
+            "test_too_large_value_is_out_of_range"
+          ],
+          "R8": [
+            "test_option_from_command_line",
+            "test_option_error_message",
+            "test_option_bounds_error",
+            "test_option_default_and_envvar",
+            "test_help_metavar",
+            "test_prompt_uses_duration"
+          ],
+          "R9": [
+            "test_type_inferred_from_timedelta",
+            "test_inferred_type_on_command_line"
+          ],
+          "R10": [
+            "test_to_info_dict"
+          ]
+        },
+        "untagged_tests": [],
+        "unknown_tags": {},
+        "uncovered_requirements": []
+      }
+    },
+    {
+      "name": "instruction",
+      "status": "pass",
+      "detail": "925 words, all 10 requirements described, no leakage",
+      "data": {
+        "chars": 6025,
+        "words": 925,
+        "requirements_described": 10,
+        "solution_lines_in_instruction": [
+          "@click.option(\"--timeout\", type=click.Duration(max=datetime.timedelta(hours=1)), default=\"5m\")"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "hidden-reqs",
+      "status": "pass",
+      "detail": "all 16 asserted text fragments are specified or pre-existing",
+      "data": {
+        "fragments_checked": 16,
+        "unexplained": []
+      }
+    },
+    {
+      "name": "oracle-staging",
+      "status": "pass",
+      "detail": "68 feature tests pass, 2434/2434 regression tests pass with the reference solution",
+      "data": {
+        "feature_tests": [
+          "tests/test_taskforge_duration_type.py::test_bounds_apply_to_python_values",
+          "tests/test_taskforge_duration_type.py::test_duration_is_exported",
+          "tests/test_taskforge_duration_type.py::test_help_metavar",
+          "tests/test_taskforge_duration_type.py::test_inferred_type_on_command_line",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[   ]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[+5m]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[-5m]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[.5h]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[1 h]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[1.h]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[1e3s]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[1h30]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[1hx]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[5 m 3]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[5x]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[abc]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[h]",
+          "tests/test_taskforge_duration_type.py::test_maximum_is_inclusive",
+          "tests/test_taskforge_duration_type.py::test_minimum_is_inclusive",
+          "tests/test_taskforge_duration_type.py::test_ms_means_milliseconds",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[-0.5]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[-1]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[False]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[NoneType]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[True]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[nan]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[value3]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[value6]",
+          "tests/test_taskforge_duration_type.py::test_numbers_are_seconds[0-expected2]",
+          "tests/test_taskforge_duration_type.py::test_numbers_are_seconds[1.5-expected1]",
+          "tests/test_taskforge_duration_type.py::test_numbers_are_seconds[90-expected0]",
+          "tests/test_taskforge_duration_type.py::test_option_bounds_error",
+          "tests/test_taskforge_duration_type.py::test_option_default_and_envvar",
+          "tests/test_taskforge_duration_type.py::test_option_error_message",
+          "tests/test_taskforge_duration_type.py::test_option_from_command_line",
+          "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[ 30 -expected3]",
+          "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[0-expected1]",
+          "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[1.5-expected2]",
+          "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[90-expected0]",
+          "tests/test_taskforge_duration_type.py::test_prompt_uses_duration",
+          "tests/test_taskforge_duration_type.py::test_timedelta_is_returned_unchanged",
+          "tests/test_taskforge_duration_type.py::test_to_info_dict",
+          "tests/test_taskforge_duration_type.py::test_too_large_value_is_out_of_range",
+          "tests/test_taskforge_duration_type.py::test_type_inferred_from_timedelta",
+          "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[10S-expected2]",
+          "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[1H30M-expected0]",
+          "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[1W-expected4]",
+          "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[250MS-expected3]",
+          "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[2D-expected1]",
+          "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[1h1h]",
+          "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[1m 2m]",
+          "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[1s1m]",
+          "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[30m1h]",
+          "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[5ms1s]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[0.25s-expected7]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[05m-expected9]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[0s-expected8]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[1.5h-expected6]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[1h30m-expected1]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[1w-expected3]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[1w2d3h4m5s6ms-expected5]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[2d-expected2]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[500ms-expected4]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[90s-expected0]",
+          "tests/test_taskforge_duration_type.py::test_whitespace_between_components[  45m  -expected2]",
+          "tests/test_taskforge_duration_type.py::test_whitespace_between_components[1d  2h\\t3m-expected1]",
+          "tests/test_taskforge_duration_type.py::test_whitespace_between_components[1h 30m-expected0]"
+        ]
+      }
+    },
+    {
+      "name": "nop-staging",
+      "status": "pass",
+      "detail": "68 feature tests fail without the solution; regressions 2434/2434 pass",
+      "data": {
+        "demoted": [],
+        "collect_errors": 0
+      }
+    },
+    {
+      "name": "package",
+      "status": "pass",
+      "detail": "wrote /home/ayu/taskforge/tasks/click/click-duration-type (sha256 6f08d8ad3c70, difficulty medium)",
+      "data": {
+        "task_dir": "/home/ayu/taskforge/tasks/click/click-duration-type",
+        "content_sha256": "6f08d8ad3c702a6bb9d1692c5105852ed83b4ce539cebfc6dd53139389d490c1",
+        "difficulty": "medium",
+        "difficulty_heuristic": "hard",
+        "difficulty_score": 5.8,
+        "patch": {
+          "files": [
+            "CHANGES.md",
+            "docs/api.md",
+            "docs/parameter-types.md",
+            "src/click/__init__.py",
+            "src/click/types.py"
+          ],
+          "source_files": [
+            "src/click/__init__.py",
+            "src/click/types.py"
+          ],
+          "lines_added": 196,
+          "lines_removed": 0,
+          "source_lines_added": 152
+        },
+        "fail_to_pass": 68,
+        "pass_to_pass": 2434
+      }
+    },
+    {
+      "name": "nop",
+      "status": "pass",
+      "detail": "reward 0.0 (expected 0.0)",
+      "data": {}
+    },
+    {
+      "name": "oracle",
+      "status": "pass",
+      "detail": "reward 1.0 (expected 1.0)",
+      "data": {}
+    },
+    {
+      "name": "flake",
+      "status": "pass",
+      "detail": "3 oracle and 2 nop runs: identical outcomes for 2502 tests",
+      "data": {
+        "rewards": {
+          "nop": [
+            0.0,
+            0.0
+          ],
+          "oracle": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "determinism",
+      "status": "pass",
+      "detail": "re-packaging is byte-identical",
+      "data": {}
+    },
+    {
+      "name": "mutation",
+      "status": "pass",
+      "detail": "score 98%: 52 killed (52 by the feature tests alone), 1 survived of 53 mutants (threshold 70%)",
+      "data": {}
+    }
+  ],
+  "package": {
+    "task_dir": "/home/ayu/taskforge/tasks/click/click-duration-type",
+    "content_sha256": "6f08d8ad3c702a6bb9d1692c5105852ed83b4ce539cebfc6dd53139389d490c1",
+    "difficulty": "medium",
+    "difficulty_heuristic": "hard",
+    "difficulty_score": 5.8,
+    "patch": {
+      "files": [
+        "CHANGES.md",
+        "docs/api.md",
+        "docs/parameter-types.md",
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ],
+      "source_files": [
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ],
+      "lines_added": 196,
+      "lines_removed": 0,
+      "source_lines_added": 152
+    },
+    "fail_to_pass": 68,
+    "pass_to_pass": 2434
+  },
+  "runs": {
+    "oracle-staging": {
+      "mode": "oracle-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 15.36,
+      "error": null
+    },
+    "nop-staging": {
+      "mode": "nop-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 17.98,
+      "error": null
+    },
+    "nop": {
+      "mode": "nop",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 68,
+        "failed": [
+          "tests/test_taskforge_duration_type.py::test_bounds_apply_to_python_values",
+          "tests/test_taskforge_duration_type.py::test_duration_is_exported",
+          "tests/test_taskforge_duration_type.py::test_help_metavar",
+          "tests/test_taskforge_duration_type.py::test_inferred_type_on_command_line",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[   ]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[+5m]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[-5m]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[.5h]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[1 h]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[1.h]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[1e3s]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[1h30]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[1hx]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[5 m 3]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[5x]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[abc]",
+          "tests/test_taskforge_duration_type.py::test_invalid_syntax[h]",
+          "tests/test_taskforge_duration_type.py::test_maximum_is_inclusive",
+          "tests/test_taskforge_duration_type.py::test_minimum_is_inclusive",
+          "tests/test_taskforge_duration_type.py::test_ms_means_milliseconds",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[-0.5]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[-1]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[False]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[NoneType]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[True]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[nan]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[value3]",
+          "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[value6]",
+          "tests/test_taskforge_duration_type.py::test_numbers_are_seconds[0-expected2]",
+          "tests/test_taskforge_duration_type.py::test_numbers_are_seconds[1.5-expected1]",
+          "tests/test_taskforge_duration_type.py::test_numbers_are_seconds[90-expected0]",
+          "tests/test_taskforge_duration_type.py::test_option_bounds_error",
+          "tests/test_taskforge_duration_type.py::test_option_default_and_envvar",
+          "tests/test_taskforge_duration_type.py::test_option_error_message",
+          "tests/test_taskforge_duration_type.py::test_option_from_command_line",
+          "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[ 30 -expected3]",
+          "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[0-expected1]",
+          "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[1.5-expected2]",
+          "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[90-expected0]",
+          "tests/test_taskforge_duration_type.py::test_prompt_uses_duration",
+          "tests/test_taskforge_duration_type.py::test_timedelta_is_returned_unchanged",
+          "tests/test_taskforge_duration_type.py::test_to_info_dict",
+          "tests/test_taskforge_duration_type.py::test_too_large_value_is_out_of_range",
+          "tests/test_taskforge_duration_type.py::test_type_inferred_from_timedelta",
+          "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[10S-expected2]",
+          "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[1H30M-expected0]",
+          "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[1W-expected4]",
+          "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[250MS-expected3]",
+          "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[2D-expected1]",
+          "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[1h1h]",
+          "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[1m 2m]",
+          "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[1s1m]",
+          "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[30m1h]",
+          "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[5ms1s]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[0.25s-expected7]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[05m-expected9]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[0s-expected8]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[1.5h-expected6]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[1h30m-expected1]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[1w-expected3]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[1w2d3h4m5s6ms-expected5]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[2d-expected2]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[500ms-expected4]",
+          "tests/test_taskforge_duration_type.py::test_valid_components[90s-expected0]",
+          "tests/test_taskforge_duration_type.py::test_whitespace_between_components[  45m  -expected2]",
+          "tests/test_taskforge_duration_type.py::test_whitespace_between_components[1d  2h\\t3m-expected1]",
+          "tests/test_taskforge_duration_type.py::test_whitespace_between_components[1h 30m-expected0]"
+        ]
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 15.03,
+      "error": null
+    },
+    "oracle": {
+      "mode": "oracle",
+      "reward": 1.0,
+      "fail_to_pass": {
+        "passed": 68,
+        "total": 68,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 14.3,
+      "error": null
+    }
+  },
+  "fail_to_pass": [
+    "tests/test_taskforge_duration_type.py::test_bounds_apply_to_python_values",
+    "tests/test_taskforge_duration_type.py::test_duration_is_exported",
+    "tests/test_taskforge_duration_type.py::test_help_metavar",
+    "tests/test_taskforge_duration_type.py::test_inferred_type_on_command_line",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[   ]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[+5m]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[-5m]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[.5h]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[1 h]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[1.h]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[1e3s]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[1h30]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[1hx]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[5 m 3]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[5x]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[abc]",
+    "tests/test_taskforge_duration_type.py::test_invalid_syntax[h]",
+    "tests/test_taskforge_duration_type.py::test_maximum_is_inclusive",
+    "tests/test_taskforge_duration_type.py::test_minimum_is_inclusive",
+    "tests/test_taskforge_duration_type.py::test_ms_means_milliseconds",
+    "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[-0.5]",
+    "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[-1]",
+    "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[False]",
+    "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[NoneType]",
+    "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[True]",
+    "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[nan]",
+    "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[value3]",
+    "tests/test_taskforge_duration_type.py::test_negative_and_non_duration_python_values[value6]",
+    "tests/test_taskforge_duration_type.py::test_numbers_are_seconds[0-expected2]",
+    "tests/test_taskforge_duration_type.py::test_numbers_are_seconds[1.5-expected1]",
+    "tests/test_taskforge_duration_type.py::test_numbers_are_seconds[90-expected0]",
+    "tests/test_taskforge_duration_type.py::test_option_bounds_error",
+    "tests/test_taskforge_duration_type.py::test_option_default_and_envvar",
+    "tests/test_taskforge_duration_type.py::test_option_error_message",
+    "tests/test_taskforge_duration_type.py::test_option_from_command_line",
+    "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[ 30 -expected3]",
+    "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[0-expected1]",
+    "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[1.5-expected2]",
+    "tests/test_taskforge_duration_type.py::test_plain_number_is_seconds[90-expected0]",
+    "tests/test_taskforge_duration_type.py::test_prompt_uses_duration",
+    "tests/test_taskforge_duration_type.py::test_timedelta_is_returned_unchanged",
+    "tests/test_taskforge_duration_type.py::test_to_info_dict",
+    "tests/test_taskforge_duration_type.py::test_too_large_value_is_out_of_range",
+    "tests/test_taskforge_duration_type.py::test_type_inferred_from_timedelta",
+    "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[10S-expected2]",
+    "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[1H30M-expected0]",
+    "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[1W-expected4]",
+    "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[250MS-expected3]",
+    "tests/test_taskforge_duration_type.py::test_units_are_case_insensitive[2D-expected1]",
+    "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[1h1h]",
+    "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[1m 2m]",
+    "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[1s1m]",
+    "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[30m1h]",
+    "tests/test_taskforge_duration_type.py::test_units_must_descend_and_not_repeat[5ms1s]",
+    "tests/test_taskforge_duration_type.py::test_valid_components[0.25s-expected7]",
+    "tests/test_taskforge_duration_type.py::test_valid_components[05m-expected9]",
+    "tests/test_taskforge_duration_type.py::test_valid_components[0s-expected8]",
+    "tests/test_taskforge_duration_type.py::test_valid_components[1.5h-expected6]",
+    "tests/test_taskforge_duration_type.py::test_valid_components[1h30m-expected1]",
+    "tests/test_taskforge_duration_type.py::test_valid_components[1w-expected3]",
+    "tests/test_taskforge_duration_type.py::test_valid_components[1w2d3h4m5s6ms-expected5]",
+    "tests/test_taskforge_duration_type.py::test_valid_components[2d-expected2]",
+    "tests/test_taskforge_duration_type.py::test_valid_components[500ms-expected4]",
+    "tests/test_taskforge_duration_type.py::test_valid_components[90s-expected0]",
+    "tests/test_taskforge_duration_type.py::test_whitespace_between_components[  45m  -expected2]",
+    "tests/test_taskforge_duration_type.py::test_whitespace_between_components[1d  2h\\t3m-expected1]",
+    "tests/test_taskforge_duration_type.py::test_whitespace_between_components[1h 30m-expected0]"
+  ],
+  "extra_pass_to_pass": [],
+  "mutation": {
+    "status": "ok",
+    "generated": 53,
+    "executed": 53,
+    "killed": 52,
+    "survived": 1,
+    "errors": 0,
+    "score": 0.9811,
+    "feature_test_score": 0.9811,
+    "killed_by_feature_tests": 52,
+    "by_operator": {
+      "return-none": {
+        "killed": 6,
+        "survived": 0,
+        "error": 0
+      },
+      "call-removal": {
+        "killed": 11,
+        "survived": 0,
+        "error": 0
+      },
+      "condition-negate": {
+        "killed": 14,
+        "survived": 0,
+        "error": 0
+      },
+      "not-removal": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      },
+      "int-change": {
+        "killed": 5,
+        "survived": 1,
+        "error": 0
+      },
+      "compare-flip": {
+        "killed": 11,
+        "survived": 0,
+        "error": 0
+      },
+      "augassign-swap": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      },
+      "boolop-swap": {
+        "killed": 3,
+        "survived": 0,
+        "error": 0
+      }
+    },
+    "survivors": [
+      {
+        "id": "types:671:21:int-change",
+        "file": "src/click/types.py",
+        "line": 671,
+        "operator": "int-change",
+        "original": "1",
+        "replacement": "2",
+        "status": "survived"
+      }
+    ],
+    "duration_sec": 93.52
+  }
+}

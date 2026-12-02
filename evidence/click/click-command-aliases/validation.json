@@ -2,8 +2,8 @@
   "task_id": "click-command-aliases",
   "verdict": "accepted",
   "backend": "docker",
-  "validated_at": "2026-12-02T11:45:53+0530",
-  "duration_sec": 100.35,
+  "validated_at": "2026-12-02T22:10:20+0530",
+  "duration_sec": 146.18,
   "gates": [
     {
       "name": "structure",
@@ -29,7 +29,7 @@
     {
       "name": "novelty",
       "status": "pass",
-      "detail": "novel: identifiers aliases checked against origin/main @ 08b803cf32ce",
+      "detail": "novel: identifiers aliases checked against origin/main @ 08b803cf32ce; 0/31 fail_to_pass tests pass on upstream (behaviour probe: novel)",
       "data": {
         "upstream_ref": "origin/main",
         "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
@@ -42,7 +42,17 @@
             "upstream_hits": 0,
             "upstream_examples": []
           }
-        ]
+        ],
+        "behaviour": {
+          "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+          "verdict": "novel",
+          "fail_to_pass": 31,
+          "passed_upstream": 0,
+          "not_runnable_upstream": 0,
+          "collect_errors": 0,
+          "examples": [],
+          "pytest_exit": 1
+        }
       }
     },
     {
@@ -186,9 +196,9 @@
     {
       "name": "package",
       "status": "pass",
-      "detail": "wrote /home/claude/taskforge/tasks/click/click-command-aliases (sha256 7f757b652c4a, difficulty hard)",
+      "detail": "wrote /home/claude/taskforge-gh/tasks/click/click-command-aliases (sha256 7f757b652c4a, difficulty hard)",
       "data": {
-        "task_dir": "/home/claude/taskforge/tasks/click/click-command-aliases",
+        "task_dir": "/home/claude/taskforge-gh/tasks/click/click-command-aliases",
         "content_sha256": "7f757b652c4ae38278dc6c65318166d636f4cd22e8e83f85c7be70679226487d",
         "difficulty": "hard",
         "difficulty_heuristic": "medium",
@@ -254,7 +264,7 @@
     }
   ],
   "package": {
-    "task_dir": "/home/claude/taskforge/tasks/click/click-command-aliases",
+    "task_dir": "/home/claude/taskforge-gh/tasks/click/click-command-aliases",
     "content_sha256": "7f757b652c4ae38278dc6c65318166d636f4cd22e8e83f85c7be70679226487d",
     "difficulty": "hard",
     "difficulty_heuristic": "medium",
@@ -290,7 +300,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 7.37,
+      "duration_sec": 10.27,
       "error": null
     },
     "nop-staging": {
@@ -307,7 +317,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 8.27,
+      "duration_sec": 11.28,
       "error": null
     },
     "nop": {
@@ -356,7 +366,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 8.88,
+      "duration_sec": 11.47,
       "error": null
     },
     "oracle": {
@@ -373,7 +383,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 7.39,
+      "duration_sec": 9.88,
       "error": null
     }
   },
@@ -479,6 +489,6 @@
         "status": "survived"
       }
     ],
-    "duration_sec": 42.87
+    "duration_sec": 67.97
   }
 }

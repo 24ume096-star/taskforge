@@ -2,16 +2,16 @@
   "task_id": "click-response-files",
   "harbor": "0.25.0",
   "package_sha256": "13398329658255e178d30f76a638c5ce7639d1b917a710ccde6be2b309478c8a",
-  "checked_at": "2026-12-02T17:03:45+0530",
+  "checked_at": "2026-12-02T22:26:21+0530",
   "runs": {
     "nop": {
       "agent": "nop",
-      "command": "/home/claude/venvs/harbor/bin/harbor run -p /home/claude/taskforge/tasks/click/click-response-files -a nop -k 1 -o /home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/nop --no-delete -y",
+      "command": "/home/claude/venvs/tf/bin/harbor run -p /home/claude/taskforge-gh/tasks/click/click-response-files -a nop -k 1 -o /home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/nop --no-delete -y",
       "returncode": 0,
-      "job_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/nop/2026-12-02__17-03-47",
+      "job_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/nop/2026-12-02__22-26-23",
       "trials": [
         {
-          "trial": "click-response-files__cFH6GWT",
+          "trial": "click-response-files__GHYJS6a",
           "reward": 0.0,
           "exception": null,
           "verifier_stdout_tail": [
@@ -33,18 +33,18 @@
       "rewards": [
         0.0
       ],
-      "duration_sec": 27.58,
+      "duration_sec": 29.18,
       "expected": 0.0,
       "matches": true
     },
     "oracle": {
       "agent": "oracle",
-      "command": "/home/claude/venvs/harbor/bin/harbor run -p /home/claude/taskforge/tasks/click/click-response-files -a oracle -k 1 -o /home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/oracle --no-delete -y",
+      "command": "/home/claude/venvs/tf/bin/harbor run -p /home/claude/taskforge-gh/tasks/click/click-response-files -a oracle -k 1 -o /home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/oracle --no-delete -y",
       "returncode": 0,
-      "job_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/oracle/2026-12-02__17-04-14",
+      "job_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/oracle/2026-12-02__22-26-52",
       "trials": [
         {
-          "trial": "click-response-files__cBg7wDz",
+          "trial": "click-response-files__C9JmdEs",
           "reward": 1.0,
           "exception": null,
           "verifier_stdout_tail": [
@@ -59,13 +59,13 @@
       "rewards": [
         1.0
       ],
-      "duration_sec": 28.07,
+      "duration_sec": 30.76,
       "expected": 1.0,
       "matches": true
     }
   },
   "lint": {
-    "command": "harbor lint /home/claude/taskforge/tasks/click/click-response-files",
+    "command": "harbor lint /home/claude/taskforge-gh/tasks/click/click-response-files",
     "returncode": 0,
     "clean": true,
     "output": ""

@@ -1,0 +1,622 @@
+{
+  "status": "ok",
+  "generated": 29,
+  "executed": 29,
+  "killed": 29,
+  "survived": 0,
+  "errors": 0,
+  "score": 1.0,
+  "feature_test_score": 1.0,
+  "killed_by_feature_tests": 29,
+  "by_operator": {
+    "compare-flip": {
+      "killed": 4,
+      "survived": 0,
+      "error": 0
+    },
+    "condition-negate": {
+      "killed": 8,
+      "survived": 0,
+      "error": 0
+    },
+    "return-none": {
+      "killed": 4,
+      "survived": 0,
+      "error": 0
+    },
+    "not-removal": {
+      "killed": 3,
+      "survived": 0,
+      "error": 0
+    },
+    "call-removal": {
+      "killed": 2,
+      "survived": 0,
+      "error": 0
+    },
+    "boolop-swap": {
+      "killed": 4,
+      "survived": 0,
+      "error": 0
+    },
+    "raise-removal": {
+      "killed": 3,
+      "survived": 0,
+      "error": 0
+    },
+    "continue-to-break": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    }
+  },
+  "survivors": [],
+  "mutants": [
+    {
+      "id": "core:125:7:compare-flip",
+      "file": "src/click/core.py",
+      "line": 125,
+      "operator": "compare-flip",
+      "original": "value is None",
+      "replacement": "(value is not None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_attributes_default_to_empty_tuples",
+        "test_attributes_store_tuples_of_names",
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:125:7:condition-negate",
+      "file": "src/click/core.py",
+      "line": 125,
+      "operator": "condition-negate",
+      "original": "value is None",
+      "replacement": "(not (value is None))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_attributes_default_to_empty_tuples",
+        "test_attributes_store_tuples_of_names",
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:126:8:return-none",
+      "file": "src/click/core.py",
+      "line": 126,
+      "operator": "return-none",
+      "original": "return ()",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_attributes_default_to_empty_tuples",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:127:7:condition-negate",
+      "file": "src/click/core.py",
+      "line": 127,
+      "operator": "condition-negate",
+      "original": "isinstance(value, str)",
+      "replacement": "(not (isinstance(value, str)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_attributes_store_tuples_of_names",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:128:8:return-none",
+      "file": "src/click/core.py",
+      "line": 128,
+      "operator": "return-none",
+      "original": "return (value,)",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_attributes_store_tuples_of_names",
+        "test_callback_not_called_on_violation",
+        "test_decorator_passes_constraints",
+        "test_flag_spelling_is_not_a_name"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:129:4:return-none",
+      "file": "src/click/core.py",
+      "line": 129,
+      "operator": "return-none",
+      "original": "return tuple(value)",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_attributes_store_tuples_of_names",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1395:11:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1395,
+      "operator": "condition-negate",
+      "original": "not ctx.resilient_parsing",
+      "replacement": "(not (not ctx.resilient_parsing))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1395:11:not-removal",
+      "file": "src/click/core.py",
+      "line": 1395,
+      "operator": "not-removal",
+      "original": "not ctx.resilient_parsing",
+      "replacement": "(ctx.resilient_parsing)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1396:12:call-removal",
+      "file": "src/click/core.py",
+      "line": 1396,
+      "operator": "call-removal",
+      "original": "self._check_option_constraints(ctx)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1423:15:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 1423,
+      "operator": "boolop-swap",
+      "original": "isinstance(param, Option) and param.name",
+      "replacement": "(isinstance(param, Option) or param.name)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1423:15:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1423,
+      "operator": "condition-negate",
+      "original": "isinstance(param, Option) and param.name",
+      "replacement": "(not (isinstance(param, Option) and param.name))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1424:16:call-removal",
+      "file": "src/click/core.py",
+      "line": 1424,
+      "operator": "call-removal",
+      "original": "options.setdefault(param.name, param)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side",
+        "test_constraint_on_unset_option_is_ignored"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1429:15:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 1429,
+      "operator": "boolop-swap",
+      "original": "isinstance(param, Option) and (param.conflicts_with or param.requires)",
+      "replacement": "(isinstance(param, Option) or (param.conflicts_with or param.requires))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1429:46:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 1429,
+      "operator": "boolop-swap",
+      "original": "param.conflicts_with or param.requires",
+      "replacement": "(param.conflicts_with and param.requires)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1434:19:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1434,
+      "operator": "compare-flip",
+      "original": "name not in options",
+      "replacement": "(name in options)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1434:19:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1434,
+      "operator": "condition-negate",
+      "original": "name not in options",
+      "replacement": "(not (name not in options))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1435:20:raise-removal",
+      "file": "src/click/core.py",
+      "line": 1435,
+      "operator": "raise-removal",
+      "original": "raise TypeError(\n                        f\"Option {param.get_error_hint(ctx)} declares a constraint\"\n                        f\" on unknown option {name!r}.\"\n                    )",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_argument_name_is_not_an_option",
+        "test_flag_spelling_is_not_a_name",
+        "test_unknown_name_raises_type_error"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1442:12:return-none",
+      "file": "src/click/core.py",
+      "line": 1442,
+      "operator": "return-none",
+      "original": "return source is not None and source is not ParameterSource.DEFAULT",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1442:19:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 1442,
+      "operator": "boolop-swap",
+      "original": "source is not None and source is not ParameterSource.DEFAULT",
+      "replacement": "(source is not None or source is not ParameterSource.DEFAULT)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_constraint_on_unset_option_is_ignored",
+        "test_default_value_does_not_count",
+        "test_multiple_names_and_first_violation",
+        "test_no_constraint_triggered",
+        "test_requires_missing"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1442:19:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1442,
+      "operator": "compare-flip",
+      "original": "source is not None",
+      "replacement": "(source is None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1442:42:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1442,
+      "operator": "compare-flip",
+      "original": "source is not ParameterSource.DEFAULT",
+      "replacement": "(source is ParameterSource.DEFAULT)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1445:15:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1445,
+      "operator": "condition-negate",
+      "original": "not is_set(param.name)",
+      "replacement": "(not (not is_set(param.name)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1445:15:not-removal",
+      "file": "src/click/core.py",
+      "line": 1445,
+      "operator": "not-removal",
+      "original": "not is_set(param.name)",
+      "replacement": "(is_set(param.name))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1446:16:continue-to-break",
+      "file": "src/click/core.py",
+      "line": 1446,
+      "operator": "continue-to-break",
+      "original": "continue",
+      "replacement": "break",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_multiple_names_and_first_violation",
+        "test_requires_missing"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1449:19:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1449,
+      "operator": "condition-negate",
+      "original": "is_set(name)",
+      "replacement": "(not (is_set(name)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1450:20:raise-removal",
+      "file": "src/click/core.py",
+      "line": 1450,
+      "operator": "raise-removal",
+      "original": "raise UsageError(\n                        _(\n                            \"Option {option} cannot be used together with option\"\n                            \" {other}.\"\n                        ).format(...",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_callback_not_called_on_violation",
+        "test_conflict_from_default_map",
+        "test_conflict_from_environment_variable",
+        "test_conflict_on_command_line",
+        "test_conflict_reported_when_declared_on_one_side"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1462:19:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1462,
+      "operator": "condition-negate",
+      "original": "not is_set(name)",
+      "replacement": "(not (not is_set(name)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_multiple_names_and_first_violation",
+        "test_requires_missing",
+        "test_requires_not_satisfied_by_plain_default",
+        "test_requires_satisfied",
+        "test_requires_satisfied_by_environment"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1462:19:not-removal",
+      "file": "src/click/core.py",
+      "line": 1462,
+      "operator": "not-removal",
+      "original": "not is_set(name)",
+      "replacement": "(is_set(name))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_multiple_names_and_first_violation",
+        "test_requires_missing",
+        "test_requires_not_satisfied_by_plain_default",
+        "test_requires_satisfied",
+        "test_requires_satisfied_by_environment"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1463:20:raise-removal",
+      "file": "src/click/core.py",
+      "line": 1463,
+      "operator": "raise-removal",
+      "original": "raise UsageError(\n                        _(\"Option {option} requires option {other}.\").format(\n                            option=param.get_error_hint(ctx),\n                            other=options[...",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_multiple_names_and_first_violation",
+        "test_requires_missing",
+        "test_requires_not_satisfied_by_plain_default"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    }
+  ],
+  "duration_sec": 31.58
+}

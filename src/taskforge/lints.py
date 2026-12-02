@@ -13,6 +13,15 @@ from taskforge.config import Profile
 
 REQ_TAG_RE = re.compile(r"^\s*(R\d+(?:\s*,\s*R\d+)*)\s*:")
 WORD_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]{2,}")
+# Terminal control sequences, as a raw ESC character or as the escape an
+# instruction writes in prose (`\x1b[31m`, `\033[0m`). They are formatting, not
+# words: without this, the final "m" of "\x1b[0m" glues onto the next word and
+# "\x1b[31mlist" scores as the unknown word "mlist".
+ANSI_CSI_RE = re.compile(r"(?:\x1b|\\x1b|\\033|\\e)\[[0-9;?]*[A-Za-z]")
+
+
+def _words(text: str) -> list[str]:
+    return WORD_RE.findall(ANSI_CSI_RE.sub(" ", text))
 FORBIDDEN_IN_INSTRUCTION = ("fail_to_pass", "pass_to_pass", "taskforge", "hidden test")
 
 
@@ -204,7 +213,7 @@ def hidden_requirements(blueprint: Blueprint, corpus: str) -> LintResult:
     or in the test's own code.
     """
     instruction = _normalize(blueprint.instruction)
-    instruction_words = {w.lower() for w in WORD_RE.findall(blueprint.instruction)}
+    instruction_words = {w.lower() for w in _words(blueprint.instruction)}
     message_templates = instruction_templates(blueprint.instruction)
     corpus_norm = _normalize(corpus)
     unexplained: list[dict[str, Any]] = []
@@ -215,7 +224,7 @@ def hidden_requirements(blueprint: Blueprint, corpus: str) -> LintResult:
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 node.body = [s for s in node.body if not isinstance(s, ast.Assert)]
         own_code = _normalize(ast.unparse(tree))
-        own_words = {w.lower() for w in WORD_RE.findall(own_code)}
+        own_words = {w.lower() for w in _words(own_code)}
         templates = _own_templates(tree) + message_templates
         known_words = instruction_words | own_words
         for literal in expected_literals(source):
@@ -225,7 +234,7 @@ def hidden_requirements(blueprint: Blueprint, corpus: str) -> LintResult:
                     continue
                 if any(t.search(fragment) for t in templates):
                     continue
-                words = [w.lower() for w in WORD_RE.findall(fragment)]
+                words = [w.lower() for w in _words(fragment)]
                 # Words of the test's own command (names, inputs) are explained
                 # by the test itself; the rest must come from the instruction.
                 score = sum(w in known_words for w in words) / len(words) if words else 1.0

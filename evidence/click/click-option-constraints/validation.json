@@ -2,8 +2,8 @@
   "task_id": "click-option-constraints",
   "verdict": "accepted",
   "backend": "docker",
-  "validated_at": "2026-12-02T11:49:02+0530",
-  "duration_sec": 75.31,
+  "validated_at": "2026-12-02T22:14:51+0530",
+  "duration_sec": 112.22,
   "gates": [
     {
       "name": "structure",
@@ -29,7 +29,7 @@
     {
       "name": "novelty",
       "status": "pass",
-      "detail": "novel: identifiers conflicts_with checked against origin/main @ 08b803cf32ce",
+      "detail": "novel: identifiers conflicts_with checked against origin/main @ 08b803cf32ce; 0/28 fail_to_pass tests pass on upstream (behaviour probe: novel)",
       "data": {
         "upstream_ref": "origin/main",
         "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
@@ -42,7 +42,17 @@
             "upstream_hits": 0,
             "upstream_examples": []
           }
-        ]
+        ],
+        "behaviour": {
+          "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+          "verdict": "novel",
+          "fail_to_pass": 28,
+          "passed_upstream": 0,
+          "not_runnable_upstream": 0,
+          "collect_errors": 0,
+          "examples": [],
+          "pytest_exit": 1
+        }
       }
     },
     {
@@ -189,9 +199,9 @@
     {
       "name": "package",
       "status": "pass",
-      "detail": "wrote /home/claude/taskforge/tasks/click/click-option-constraints (sha256 02a5a4ca4166, difficulty medium)",
+      "detail": "wrote /home/claude/taskforge-gh/tasks/click/click-option-constraints (sha256 02a5a4ca4166, difficulty medium)",
       "data": {
-        "task_dir": "/home/claude/taskforge/tasks/click/click-option-constraints",
+        "task_dir": "/home/claude/taskforge-gh/tasks/click/click-option-constraints",
         "content_sha256": "02a5a4ca41662f2f83830fa69036c33cbedc333747e6af02f3fd12492fe379fd",
         "difficulty": "medium",
         "difficulty_heuristic": "medium",
@@ -257,7 +267,7 @@
     }
   ],
   "package": {
-    "task_dir": "/home/claude/taskforge/tasks/click/click-option-constraints",
+    "task_dir": "/home/claude/taskforge-gh/tasks/click/click-option-constraints",
     "content_sha256": "02a5a4ca41662f2f83830fa69036c33cbedc333747e6af02f3fd12492fe379fd",
     "difficulty": "medium",
     "difficulty_heuristic": "medium",
@@ -293,7 +303,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 8.09,
+      "duration_sec": 10.29,
       "error": null
     },
     "nop-staging": {
@@ -310,7 +320,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 8.81,
+      "duration_sec": 11.38,
       "error": null
     },
     "nop": {
@@ -356,7 +366,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 8.41,
+      "duration_sec": 10.87,
       "error": null
     },
     "oracle": {
@@ -373,7 +383,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 6.98,
+      "duration_sec": 10.51,
       "error": null
     }
   },
@@ -461,6 +471,6 @@
       }
     },
     "survivors": [],
-    "duration_sec": 17.98
+    "duration_sec": 31.76
   }
 }

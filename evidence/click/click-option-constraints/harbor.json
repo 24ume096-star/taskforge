@@ -2,16 +2,16 @@
   "task_id": "click-option-constraints",
   "harbor": "0.25.0",
   "package_sha256": "02a5a4ca41662f2f83830fa69036c33cbedc333747e6af02f3fd12492fe379fd",
-  "checked_at": "2026-12-02T17:01:50+0530",
+  "checked_at": "2026-12-02T22:24:07+0530",
   "runs": {
     "nop": {
       "agent": "nop",
-      "command": "/home/claude/venvs/harbor/bin/harbor run -p /home/claude/taskforge/tasks/click/click-option-constraints -a nop -k 1 -o /home/claude/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/nop --no-delete -y",
+      "command": "/home/claude/venvs/tf/bin/harbor run -p /home/claude/taskforge-gh/tasks/click/click-option-constraints -a nop -k 1 -o /home/claude/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/nop --no-delete -y",
       "returncode": 0,
-      "job_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/nop/2026-12-02__17-01-51",
+      "job_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/nop/2026-12-02__22-24-09",
       "trials": [
         {
-          "trial": "click-option-constraints__f6nkopt",
+          "trial": "click-option-constraints__cpaFokk",
           "reward": 0.0,
           "exception": null,
           "verifier_stdout_tail": [
@@ -33,18 +33,18 @@
       "rewards": [
         0.0
       ],
-      "duration_sec": 27.74,
+      "duration_sec": 32.86,
       "expected": 0.0,
       "matches": true
     },
     "oracle": {
       "agent": "oracle",
-      "command": "/home/claude/venvs/harbor/bin/harbor run -p /home/claude/taskforge/tasks/click/click-option-constraints -a oracle -k 1 -o /home/claude/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/oracle --no-delete -y",
+      "command": "/home/claude/venvs/tf/bin/harbor run -p /home/claude/taskforge-gh/tasks/click/click-option-constraints -a oracle -k 1 -o /home/claude/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/oracle --no-delete -y",
       "returncode": 0,
-      "job_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/oracle/2026-12-02__17-02-19",
+      "job_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/oracle/2026-12-02__22-24-42",
       "trials": [
         {
-          "trial": "click-option-constraints__9kWuTC8",
+          "trial": "click-option-constraints__a8kzhDm",
           "reward": 1.0,
           "exception": null,
           "verifier_stdout_tail": [
@@ -59,13 +59,13 @@
       "rewards": [
         1.0
       ],
-      "duration_sec": 26.97,
+      "duration_sec": 32.83,
       "expected": 1.0,
       "matches": true
     }
   },
   "lint": {
-    "command": "harbor lint /home/claude/taskforge/tasks/click/click-option-constraints",
+    "command": "harbor lint /home/claude/taskforge-gh/tasks/click/click-option-constraints",
     "returncode": 0,
     "clean": true,
     "output": ""

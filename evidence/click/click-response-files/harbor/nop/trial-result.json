@@ -1,16 +1,16 @@
 {
-    "id": "c25d2a95-6480-47d2-bfbd-e0c02439b8f5",
+    "id": "ec87e4a9-3e00-45ff-9a6d-711daed4e3da",
     "task_name": "taskforge/click-response-files",
-    "trial_name": "click-response-files__cFH6GWT",
-    "trial_uri": "file:///home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/nop/2026-12-02__17-03-47/click-response-files__cFH6GWT",
+    "trial_name": "click-response-files__GHYJS6a",
+    "trial_uri": "file:///home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/nop/2026-12-02__22-26-23/click-response-files__GHYJS6a",
     "task_id": {
-        "path": "/home/claude/taskforge/tasks/click/click-response-files"
+        "path": "/home/claude/taskforge-gh/tasks/click/click-response-files"
     },
     "source": null,
     "task_checksum": "d9b56bfaca6faddd3221123cb6395174fe0b4039434df23f2effe7b686b5d605",
     "config": {
         "task": {
-            "path": "/home/claude/taskforge/tasks/click/click-response-files",
+            "path": "/home/claude/taskforge-gh/tasks/click/click-response-files",
             "git_url": null,
             "git_commit_id": null,
             "name": null,
@@ -19,8 +19,8 @@
             "download_dir": null,
             "source": null
         },
-        "trial_name": "click-response-files__cFH6GWT",
-        "trials_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/nop/2026-12-02__17-03-47",
+        "trial_name": "click-response-files__GHYJS6a",
+        "trials_dir": "/home/claude/taskforge/.taskforge/click/harbor-jobs/click-response-files/nop/2026-12-02__22-26-23",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,
@@ -74,7 +74,7 @@
         "artifacts": [],
         "extra_instruction_paths": [],
         "extra_instructions": [],
-        "job_id": "f2ef81b6-7382-4747-b1a3-e971983d0223",
+        "job_id": "f94d03fc-a199-4afd-ba97-40d4215e97a8",
         "source_trial": null
     },
     "agent_info": {
@@ -98,23 +98,23 @@
     },
     "verifier_environment_mode": "shared",
     "exception_info": null,
-    "started_at": "2026-12-02T11:33:47.262100Z",
-    "finished_at": "2026-12-02T11:34:08.910881Z",
+    "started_at": "2026-12-02T16:56:23.308593Z",
+    "finished_at": "2026-12-02T16:56:45.794279Z",
     "environment_setup": {
-        "started_at": "2026-12-02T11:33:47.296648Z",
-        "finished_at": "2026-12-02T11:33:49.179587Z"
+        "started_at": "2026-12-02T16:56:23.347095Z",
+        "finished_at": "2026-12-02T16:56:25.586510Z"
     },
     "agent_setup": {
-        "started_at": "2026-12-02T11:33:49.179656Z",
-        "finished_at": "2026-12-02T11:33:49.179731Z"
+        "started_at": "2026-12-02T16:56:25.586586Z",
+        "finished_at": "2026-12-02T16:56:25.586733Z"
     },
     "agent_execution": {
-        "started_at": "2026-12-02T11:33:49.179828Z",
-        "finished_at": "2026-12-02T11:33:49.180462Z"
+        "started_at": "2026-12-02T16:56:25.587007Z",
+        "finished_at": "2026-12-02T16:56:25.587855Z"
     },
     "verifier": {
-        "started_at": "2026-12-02T11:33:49.502068Z",
-        "finished_at": "2026-12-02T11:33:58.491756Z"
+        "started_at": "2026-12-02T16:56:26.066721Z",
+        "finished_at": "2026-12-02T16:56:35.347005Z"
     },
     "step_results": null
 }

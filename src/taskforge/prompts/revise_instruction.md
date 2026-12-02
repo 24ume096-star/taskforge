@@ -6,8 +6,14 @@ Example, Constraints), keep requirement ids stable, and do not reveal the tests 
 implementation. Return the complete revised instruction between the lines `<instruction>` and
 `</instruction>`.
 
+Behaviour the facts below show already exists must be described as existing behaviour
+that keeps working, never as new, changed or "newly" rejected behaviour.
+
 ## Issues
 $issues
+
+## Facts measured on the unmodified repository (base commit)
+$facts
 
 ## Current instruction
 $instruction

@@ -4,7 +4,9 @@ Gates (in order):
 
   structure        blueprint is complete and well formed
   patch            solution touches source (never tests) and applies at base
-  novelty          new public identifiers do not exist upstream
+  novelty          new public identifiers do not exist upstream, and (decided
+                   after nop-staging) the fail_to_pass tests do not pass when
+                   run against the upstream branch's source
   traceability     every hidden test names its requirements; every requirement is tested
   instruction      requirement document is complete, self-contained, leak-free
   hidden-reqs      asserted texts are specified by the instruction (heuristic)
@@ -32,7 +34,8 @@ from taskforge import gitops, lints
 from taskforge.blueprint import Blueprint
 from taskforge.config import Profile
 from taskforge.mutation import run_mutation_testing
-from taskforge.novelty import novelty_check
+from taskforge.novelty import behaviour_probe, novelty_check
+from taskforge.novelty import combine as combine_novelty
 from taskforge.package import build_package
 from taskforge.runners import Backend, LocalBackend, VerifierRun
 from taskforge.util import LOG, Timer, now_iso, sha256_tree, write_json
@@ -165,15 +168,13 @@ def run_gauntlet(
 
     novelty = novelty_check(profile, local.repo_dir, blueprint.spec.new_identifiers,
                             fetch=options.fetch_upstream)
-    verdict = novelty["verdict"]
-    report.add(
-        "novelty",
-        "fail" if verdict in ("exists-upstream", "exists-at-base")
-        else "warn" if verdict == "inconclusive" else "pass",
-        f"{verdict}: identifiers {', '.join(blueprint.spec.new_identifiers) or '(none)'} "
-        f"checked against {novelty['upstream_ref']} @ {str(novelty['upstream_commit'])[:12]}",
-        novelty,
+    names_detail = (
+        f"identifiers {', '.join(blueprint.spec.new_identifiers) or '(none)'} "
+        f"checked against {novelty['upstream_ref']} @ {str(novelty['upstream_commit'])[:12]}"
     )
+    status, verdict = combine_novelty(novelty["verdict"], None)
+    # Final once the behaviour probe has run on the fail_to_pass tests (below).
+    novelty_gate = report.add("novelty", status, f"{verdict}: {names_detail}", novelty)
 
     trace = lints.traceability(blueprint)
     report.add("traceability", trace.status, trace.detail, trace.data)
@@ -243,6 +244,27 @@ def run_gauntlet(
             return finish()
         report.fail_to_pass = fail_to_pass
         report.extra_pass_to_pass = already_passing
+
+        if novelty["upstream_commit"]:
+            try:
+                probe = behaviour_probe(
+                    profile, local.repo_dir, local.workspace / "wt" / "upstream-probe", local.venv_python,
+                    novelty["upstream_commit"], blueprint.feature_tests, fail_to_pass,
+                )
+            except Exception as exc:  # the probe must never crash the gauntlet
+                probe = {"verdict": "inconclusive", "error": str(exc)[:500],
+                         "passed_upstream": 0, "fail_to_pass": len(fail_to_pass)}
+            novelty["behaviour"] = probe
+            status, verdict = combine_novelty(novelty["verdict"], probe)
+            novelty_gate.status = status
+            novelty_gate.detail = (
+                f"{verdict}: {names_detail}; {probe['passed_upstream']}/{probe['fail_to_pass']} "
+                f"fail_to_pass tests pass on upstream (behaviour probe: {probe['verdict']})"
+            )
+            (LOG.info if status == "pass" else LOG.warning)(
+                "[%s] %-15s %-4s %s", report.task_id, "novelty", status.upper(), novelty_gate.detail)
+            if status == "fail":
+                return finish()
     finally:
         shutil.rmtree(staging_root, ignore_errors=True)
 

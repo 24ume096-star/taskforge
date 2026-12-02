@@ -1,0 +1,74 @@
+{
+  "task_id": "click-option-constraints",
+  "harbor": "0.25.0",
+  "package_sha256": "02a5a4ca41662f2f83830fa69036c33cbedc333747e6af02f3fd12492fe379fd",
+  "checked_at": "2026-12-02T14:12:12+0000",
+  "runs": {
+    "nop": {
+      "agent": "nop",
+      "command": "/home/ayu/taskforge/.venv/bin/harbor run -p /home/ayu/taskforge/tasks/click/click-option-constraints -a nop -k 1 -o /home/ayu/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/nop --no-delete -y",
+      "returncode": 0,
+      "job_dir": "/home/ayu/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/nop/2026-12-02__14-12-14",
+      "trials": [
+        {
+          "trial": "click-option-constraints__VUVWtsK",
+          "reward": 0.0,
+          "exception": null,
+          "verifier_stdout_tail": [
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_option_constraints.py::test_requires_missing",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_option_constraints.py::test_requires_not_satisfied_by_plain_default",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_option_constraints.py::test_requires_satisfied",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_option_constraints.py::test_requires_satisfied_by_environment",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_option_constraints.py::test_requires_satisfied_by_prompt",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_option_constraints.py::test_resilient_parsing_skips_checks",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_option_constraints.py::test_unknown_name_raises_type_error",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args0]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args1]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args2]",
+            "[taskforge] pass_to_pass: 2434/2434 passed",
+            "[taskforge] reward = 0.0"
+          ]
+        }
+      ],
+      "rewards": [
+        0.0
+      ],
+      "duration_sec": 41.35,
+      "expected": 0.0,
+      "matches": true
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "/home/ayu/taskforge/.venv/bin/harbor run -p /home/ayu/taskforge/tasks/click/click-option-constraints -a oracle -k 1 -o /home/ayu/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/oracle --no-delete -y",
+      "returncode": 0,
+      "job_dir": "/home/ayu/taskforge/.taskforge/click/harbor-jobs/click-option-constraints/oracle/2026-12-02__14-12-55",
+      "trials": [
+        {
+          "trial": "click-option-constraints__zxkP4Ym",
+          "reward": 1.0,
+          "exception": null,
+          "verifier_stdout_tail": [
+            "[taskforge] task click-option-constraints | base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 | mode grade",
+            "[taskforge] running: /opt/venv/bin/python -m pytest -c /tests/taskforge/pytest.ini --rootdir /app --confcutdir /app -p taskforge_results -p no:cacheprovider -p no:randomly --continue-on-collection-errors -q -rfE --color=no tests",
+            "[taskforge] fail_to_pass: 28/28 passed",
+            "[taskforge] pass_to_pass: 2434/2434 passed",
+            "[taskforge] reward = 1.0"
+          ]
+        }
+      ],
+      "rewards": [
+        1.0
+      ],
+      "duration_sec": 40.59,
+      "expected": 1.0,
+      "matches": true
+    }
+  },
+  "lint": {
+    "command": "harbor lint /home/ayu/taskforge/tasks/click/click-option-constraints",
+    "returncode": 0,
+    "clean": true,
+    "output": ""
+  },
+  "verdict": "pass"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "click-truecolor-style-support",
+  "title": "24-bit color support in style and secho",
+  "summary": "click.style() and click.secho() accept exact 24-bit colors for fg and bg: a 3-item tuple/list of ints in [0,255] or a case-insensitive '#RRGGBB' string, emitting ESC[38;2;R;G;Bm for foreground and ESC[48;2;R;G;Bm for background. Malformed values raise ValueError naming the value, and every existing color form, flag and reset behavior stays byte-for-byte identical.",
+  "category": "feature",
+  "difficulty_hint": "medium",
+  "taxonomy": {
+    "subsystem": "terminal-output",
+    "change_kind": "extend-existing-api",
+    "interaction": "stdout-stderr",
+    "rule_type": "formatting"
+  },
+  "public_api": [
+    "click.style",
+    "click.secho",
+    "click.unstyle"
+  ],
+  "new_identifiers": [],
+  "feature_test_file": "tests/test_taskforge_truecolor_style_support.py",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "RGB color inputs for fg and bg",
+      "text": "For both the `fg` and the `bg` argument of `click.style()` (and therefore of `click.secho()`), two color forms are accepted: a `tuple` or `list` of exactly three `int` values, each in the inclusive range 0-255; and a `str` made of `#` followed by exactly six hexadecimal digits (`0-9`, `a-f`, `A-F`), where the digits are case-insensitive and the leading `#` is required. A string is first compared against the named colors (`black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, the `bright_*` variants and `reset`); any string that is not a named color is treated as a hex color. `bool` is not accepted as a component even though it subclasses `int`. No other input forms are added."
+    },
+    {
+      "id": "R2",
+      "title": "24-bit escape sequences",
+      "text": "An RGB foreground emits the sequence `ESC[38;2;<R>;<G>;<B>m` and an RGB background emits `ESC[48;2;<R>;<G>;<B>m`, where `ESC` is the single character `\\x1b` and `<R>`, `<G>`, `<B>` are the decimal (`str(int)`) values of the components separated by `;`, with no spaces, padding, or leading zeros. A hex color is decoded to its three components before formatting, so `#0a0B0c`, `#0A0B0C` and `(10, 11, 12)` all produce the same sequence, and `fg='#ff0000'` yields exactly `'\\x1b[38;2;255;0;0m'`."
+    },
+    {
+      "id": "R3",
+      "title": "Invalid color values raise ValueError",
+      "text": "Any `fg`/`bg` value that is not one of the supported forms raises `ValueError` with the message `Unknown color <repr of the value>`, exactly `'Unknown color {colour!r}'.format(colour=value)`. This applies to: a tuple or list whose length is not 3; a component that is not an `int` (for example a string or a float); a component outside the range 0-255; a `bool` component; and a string that is neither a named color nor `#` plus six hex digits, including a missing `#` (`'ff0000'`), a wrong length (`'#fff'`, `'#ffffffff'`, `''`), non-hex characters (`'#gg0000'`) and embedded whitespace. Concrete examples: `fg='#ff00'` raises `ValueError: Unknown color '#ff00'`; `fg=(256, 0, 0)` raises `ValueError: Unknown color (256, 0, 0)`; `bg=[1, 2]` raises `ValueError: Unknown color [1, 2]`; `fg='RED'` raises `ValueError: Unknown color 'RED'`."
+    },
+    {
+      "id": "R4",
+      "title": "Existing color forms unchanged",
+      "text": "Named colors keep their codes and their exact, case-sensitive matching: `fg='red'` gives `'\\x1b[31m'`, `bg='red'` gives `'\\x1b[41m'`, `fg='bright_blue'` gives `'\\x1b[94m'`, `fg='reset'` gives `'\\x1b[39m'` and `bg='reset'` gives `'\\x1b[49m'`. Integer colors keep emitting 256-color sequences: `fg=0` gives `'\\x1b[38;5;0m'` and `bg=117` gives `'\\x1b[48;5;117m'`; an integer is a palette index and is not the same as the RGB triple `(0, 0, 0)`. The `bold`, `dim`, `underline`, `overline`, `italic`, `blink`, `reverse`, `strikethrough` and `reset` arguments keep their codes, ordering and behavior."
+    },
+    {
+      "id": "R5",
+      "title": "Ordering and combination with style flags",
+      "text": "Inside the string returned by `click.style()`, the foreground escape comes first, then the background escape, then the flag escapes in the order bold, dim, underline, overline, italic, blink, reverse, strikethrough, then the text, then `'\\x1b[0m'` when `reset` is true. Validation happens before any of this: an invalid `fg` or `bg` raises `ValueError` no matter which other arguments are given. For example `style('x', fg='#00ff00', bg='#0000ff', bold=True)` returns `'\\x1b[38;2;0;255;0m\\x1b[48;2;0;0;255m\\x1b[1mx\\x1b[0m'`, and `style('x', fg='#00ff00', reset=False)` returns `'\\x1b[38;2;0;255;0mx'`."
+    },
+    {
+      "id": "R6",
+      "title": "secho forwarding and unstyle stripping",
+      "text": "`click.secho()` forwards `fg` and `bg` to `click.style()`, so `secho('done', fg='#00ff00')` writes `'\\x1b[38;2;0;255;0mdone\\x1b[0m\\n'` to stdout and `secho('done', bg=(0, 128, 0))` writes `'\\x1b[48;2;0;128;0mdone\\x1b[0m\\n'`. Byte and bytearray messages are still passed to `echo` without styling. `click.unstyle()` removes the generated sequences: `unstyle(style('x', fg='#ff0000', bg=(0, 0, 255), bold=True)) == 'x'`."
+    }
+  ]
+}

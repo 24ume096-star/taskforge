@@ -122,6 +122,30 @@ def test_hidden_requirements_uses_templates(tmp_path):
     assert any("requires option" in u["fragment"] for u in result.data["unexplained"])
 
 
+ANSI_TESTS = textwrap.dedent('''
+    import click
+
+    def test_secho(runner):
+        """R1: secho styles each message."""
+        click.secho("list", bg=[0, 128, 0])
+        assert out == "\\x1b[48;2;0;128;0mlist\\x1b[0m"
+
+    def test_secret():
+        """R1: something the instruction never mentions."""
+        assert out == "\\x1b[1mundocumented fallback\\x1b[0m"
+''')
+
+
+def test_hidden_requirements_ignores_ansi_escapes(tmp_path):
+    # Regression from the live DeepSeek run: the "m" ending "\x1b[...m" glued onto
+    # the message and "list" was scored as the unknown word "mlist".
+    instruction = "## Requirements\nAn RGB background emits `ESC[48;2;<R>;<G>;<B>m`.\n"
+    result = lints.hidden_requirements(_blueprint(tmp_path, instruction, ANSI_TESTS), corpus="")
+    fragments = [u["fragment"] for u in result.data["unexplained"]]
+    assert fragments == ["\x1b[1mundocumented fallback\x1b[0m"]  # words never specified still warn
+    assert lints._words("'\\x1b[31mred\\x1b[0m' and \x1b[1mbold") == ["red", "and", "bold"]
+
+
 def test_instruction_quality_flags_leaks(tmp_path):
     bp = _blueprint(tmp_path, "# Title\n\n## Requirements\nR1 R2 R3 see tests/test_taskforge_x.py and fail_to_pass\n")
     result = lints.instruction_quality(bp)

@@ -1,0 +1,79 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..ad3c7ae 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -53,6 +53,8 @@ _ansi_colors = {
+     "bright_white": 97,
+ }
+ _ansi_reset_all = "\033[0m"
++#: Matches a ``#rrggbb`` color value, decoded into 24-bit RGB components.
++_ansi_hex_color_re = re.compile(r"#[0-9a-fA-F]{6}")
+ 
+ 
+ _HIDDEN_INPUT_MASK = "'***'"
+@@ -613,10 +615,25 @@ def clear() -> None:
+     echo("\033[2J\033[1;1H", nl=False)
+ 
+ 
+-def _interpret_color(color: int | tuple[int, int, int] | str, offset: int = 0) -> str:
+-    """Interprets a color value and returns the corresponding ANSI code."""
+-    if isinstance(color, str) and color in _ansi_colors:
+-        return str(_ansi_colors[color] + offset)
++def _interpret_color(
++    color: int | tuple[int, int, int] | list[int] | str, offset: int = 0
++) -> str:
++    """Interprets a color value and returns the corresponding ANSI code.
++
++    Accepted values are a named color, a 256-color palette index as an
++    integer, an ``(R, G, B)`` tuple or list of integers in 0-255, or a
++    ``#rrggbb`` hex string. Anything else raises :exc:`ValueError`.
++    """
++    if isinstance(color, str):
++        if color in _ansi_colors:
++            return str(_ansi_colors[color] + offset)
++
++        # Any string that is not a named color is treated as a hex color.
++        if _ansi_hex_color_re.fullmatch(color) is not None:
++            r = int(color[1:3], 16)
++            g = int(color[3:5], 16)
++            b = int(color[5:7], 16)
++            return f"{38 + offset};2;{r:d};{g:d};{b:d}"
+ 
+     # bool is an int subclass: without the exclusion, True and False would
+     # silently render as the palette indices 1 and 0.
+@@ -640,8 +657,8 @@ def _interpret_color(color: int | tuple[int, int, int] | str, offset: int = 0) -
+ 
+ def style(
+     text: t.Any,
+-    fg: int | tuple[int, int, int] | str | None = None,
+-    bg: int | tuple[int, int, int] | str | None = None,
++    fg: int | tuple[int, int, int] | list[int] | str | None = None,
++    bg: int | tuple[int, int, int] | list[int] | str | None = None,
+     bold: bool | None = None,
+     dim: bool | None = None,
+     underline: bool | None = None,
+@@ -688,8 +705,11 @@ def style(
+ 
+     -   An integer in the interval [0, 255]. The terminal must support
+         8-bit/256-color mode.
+-    -   An RGB tuple of three integers in [0, 255]. The terminal must
+-        support 24-bit/true-color mode.
++    -   An RGB tuple or list of three integers in [0, 255]. The terminal
++        must support 24-bit/true-color mode.
++    -   A hex color string of ``#`` followed by six hexadecimal digits,
++        such as ``#1e90ff``. The terminal must support 24-bit/true-color
++        mode.
+ 
+     See https://en.wikipedia.org/wiki/ANSI_color and
+     https://gist.github.com/XVilka/8346728 for more information.
+@@ -713,6 +733,10 @@ def style(
+                   string which means that styles do not carry over.  This
+                   can be disabled to compose styles.
+ 
++    .. versionchanged:: 8.5.1
++        Colors may be given as a ``#rrggbb`` hex string or an ``(R, G, B)``
++        list in addition to a tuple.
++
+     .. versionchanged:: 8.5.0
+         All invalid color values raise :exc:`ValueError`. 256-color index
+         ``0`` is no longer ignored.

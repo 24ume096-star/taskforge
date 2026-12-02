@@ -1,0 +1,190 @@
+[
+  {
+    "id": "group-default-command",
+    "title": "Default subcommand for groups",
+    "summary": "Groups accept a `default_command` name that is invoked when the user supplies no subcommand, so `cli` can run `cli run` without an `invoke_without_command` callback. Explicit commands, group help, and error reporting keep their current behavior.",
+    "taxonomy": {
+      "subsystem": "command-dispatch",
+      "change_kind": "extend-existing-api",
+      "interaction": "command-resolution",
+      "rule_type": "name-resolution"
+    },
+    "new_identifiers": [
+      "Group.default_command"
+    ],
+    "touched_files": [
+      "src/click/core.py"
+    ],
+    "requirements": [
+      "R1: Group accepts default_command=None; a non-string, non-None value raises TypeError and unset behavior is unchanged.",
+      "R2: With no arguments and default_command set, invoke that command as if its name were the first argument.",
+      "R3: An explicit command always wins; the default applies only when no command token is present.",
+      "R4: An unknown default name raises NoSuchCommand at invocation, listing visible commands as possibilities.",
+      "R5: Explicit --help shows group help; explicit no_args_is_help=True overrides default_command.",
+      "R6: With invoke_without_command=True, default_command runs instead of the group callback when no arguments are given."
+    ],
+    "estimated_loc": 130,
+    "screening": {
+      "taxonomy_problems": [],
+      "novelty": "novel",
+      "accepted": true
+    }
+  },
+  {
+    "id": "enum-parameter-type",
+    "title": "Enum parameter type",
+    "summary": "A new `EnumChoice` ParamType converts command-line member names to members of a Python `enum.Enum`. It provides case-insensitive matching, standard invalid-choice errors, and shell completion for member names.",
+    "taxonomy": {
+      "subsystem": "parameter-types",
+      "change_kind": "new-public-api",
+      "interaction": "value-conversion",
+      "rule_type": "parsing-grammar"
+    },
+    "new_identifiers": [
+      "click.EnumChoice",
+      "click.types.EnumChoice"
+    ],
+    "touched_files": [
+      "src/click/types.py",
+      "src/click/__init__.py"
+    ],
+    "requirements": [
+      "R1: EnumChoice(enum_class, case_sensitive=False) requires an enum.Enum subclass and raises TypeError otherwise.",
+      "R2: convert matches input against member names, returning the member; enum values are not matched.",
+      "R3: Case-insensitive matching prefers an exact-case name; other collisions raise BadParameter listing the candidate names.",
+      "R4: Invalid input raises BadParameter using the same message format as Choice.",
+      "R5: get_metavar returns '[A|B]' using member names in definition order.",
+      "R6: shell_complete returns CompletionItem for each matching member name; to_info_dict lists member names."
+    ],
+    "estimated_loc": 110,
+    "screening": {
+      "taxonomy_problems": [],
+      "novelty": "novel",
+      "accepted": true
+    }
+  },
+  {
+    "id": "multiple-parameter-count-limits",
+    "title": "Value count limits for multiple parameters",
+    "summary": "`Option` and `Argument` gain `min_items` and `max_items` to require a number of values when `multiple=True`. Users can enforce cardinality without custom callbacks, with clear errors for too few or too many values.",
+    "taxonomy": {
+      "subsystem": "parameter-validation",
+      "change_kind": "extend-existing-api",
+      "interaction": "value-conversion",
+      "rule_type": "parsing-grammar"
+    },
+    "new_identifiers": [
+      "min_items",
+      "max_items"
+    ],
+    "touched_files": [
+      "src/click/core.py"
+    ],
+    "requirements": [
+      "R1: Parameter accepts min_items=None and max_items=None; both apply only when multiple=True.",
+      "R2: Using either limit without multiple=True raises TypeError at construction.",
+      "R3: max_items < min_items or a negative limit raises ValueError at construction.",
+      "R4: Check limits after conversion for supplied or required values; optional omitted parameters are not checked.",
+      "R5: Too few values raise BadParameter with 'Expected at least N values for ...'.",
+      "R6: Too many values raise BadParameter with 'Expected at most N values for ...'; None skips that bound."
+    ],
+    "estimated_loc": 90,
+    "screening": {
+      "taxonomy_problems": [],
+      "novelty": "novel",
+      "accepted": true
+    }
+  },
+  {
+    "id": "option-help-groups",
+    "title": "Grouped options in help output",
+    "summary": "Options can declare a `help_group` heading, and `--help` renders those options in named sections instead of one flat Options list. Commands with many options become easier to scan without changing parsing.",
+    "taxonomy": {
+      "subsystem": "help-formatting",
+      "change_kind": "extend-existing-api",
+      "interaction": "stdout-stderr",
+      "rule_type": "formatting"
+    },
+    "new_identifiers": [
+      "Option.help_group"
+    ],
+    "touched_files": [
+      "src/click/core.py",
+      "src/click/formatting.py"
+    ],
+    "requirements": [
+      "R1: Option accepts help_group=None; None keeps the option in the default 'Options' section.",
+      "R2: Options sharing a help_group are listed together under that heading in declaration order.",
+      "R3: The default 'Options' section is always first; custom headings follow in first-declaration order.",
+      "R4: An empty string help_group raises ValueError; a non-string, non-None value raises TypeError.",
+      "R5: Hidden options stay hidden; the help option stays in the default Options section.",
+      "R6: Grouped headings use HelpFormatter.write_heading and wrap descriptions as existing options do."
+    ],
+    "estimated_loc": 150,
+    "screening": {
+      "taxonomy_problems": [],
+      "novelty": "novel",
+      "accepted": true
+    }
+  },
+  {
+    "id": "truecolor-style-support",
+    "title": "24-bit color support in style and secho",
+    "summary": "`style()` and `secho()` accept RGB triples and `#RRGGBB` strings for foreground and background colors, emitting 24-bit ANSI sequences. Users can render exact colors instead of approximating them with 256-color indexes.",
+    "taxonomy": {
+      "subsystem": "terminal-output",
+      "change_kind": "extend-existing-api",
+      "interaction": "stdout-stderr",
+      "rule_type": "formatting"
+    },
+    "new_identifiers": [],
+    "touched_files": [
+      "src/click/termui.py"
+    ],
+    "requirements": [
+      "R1: fg and bg accept a 3-item tuple/list of ints 0-255 or a case-insensitive '#RRGGBB' string.",
+      "R2: RGB foreground emits ESC[38;2;R;G;Bm and background emits ESC[48;2;R;G;Bm.",
+      "R3: Components outside 0-255, wrong tuple length, or malformed hex raise ValueError naming the bad color.",
+      "R4: Named colors, 256-color integers, and all existing style flags produce unchanged escape sequences.",
+      "R5: style() validates and formats RGB colors before combining them with bold, dim, underline, and other flags.",
+      "R6: secho() forwards RGB fg/bg through style(), and unstyle() strips the generated sequences."
+    ],
+    "estimated_loc": 80,
+    "screening": {
+      "taxonomy_problems": [],
+      "novelty": "inconclusive",
+      "accepted": true
+    }
+  },
+  {
+    "id": "choice-completion-descriptions",
+    "title": "Choice completion descriptions",
+    "summary": "`Choice` accepts a `completion_help` mapping from choice values to descriptions, and its shell completions include that help. Users get self-documenting completions for enum-like options without changing parsing or help screens.",
+    "taxonomy": {
+      "subsystem": "shell-completion",
+      "change_kind": "extend-existing-api",
+      "interaction": "shell-integration",
+      "rule_type": "formatting"
+    },
+    "new_identifiers": [
+      "Choice.completion_help"
+    ],
+    "touched_files": [
+      "src/click/types.py"
+    ],
+    "requirements": [
+      "R1: Choice accepts completion_help=None; it must be a mapping from choices in the Choice to strings.",
+      "R2: Keys not present in choices or non-string descriptions raise ValueError at construction.",
+      "R3: shell_complete returns CompletionItem(value, help=description) for each choice with a description.",
+      "R4: Choices without a description get CompletionItem(value) with help=None, as before.",
+      "R5: Lookup uses the original choice object, so case-insensitive conversion and returned values are unchanged.",
+      "R6: completion_help does not alter get_metavar, get_missing_message, convert, or help-record output."
+    ],
+    "estimated_loc": 60,
+    "screening": {
+      "taxonomy_problems": [],
+      "novelty": "novel",
+      "accepted": true
+    }
+  }
+]

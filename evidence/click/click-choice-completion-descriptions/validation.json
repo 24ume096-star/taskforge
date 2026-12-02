@@ -1,0 +1,518 @@
+{
+  "task_id": "click-choice-completion-descriptions",
+  "verdict": "accepted",
+  "backend": "docker",
+  "validated_at": "2026-12-02T22:07:54+0530",
+  "duration_sec": 107.68,
+  "gates": [
+    {
+      "name": "structure",
+      "status": "pass",
+      "detail": "blueprint complete",
+      "data": {}
+    },
+    {
+      "name": "patch",
+      "status": "pass",
+      "detail": "touches 1 files (1 source), no tests",
+      "data": {
+        "files": [
+          "src/click/types.py"
+        ],
+        "source_files": [
+          "src/click/types.py"
+        ]
+      }
+    },
+    {
+      "name": "novelty",
+      "status": "pass",
+      "detail": "novel: identifiers Choice.completion_help checked against origin/main @ 08b803cf32ce; 0/45 fail_to_pass tests pass on upstream (behaviour probe: novel)",
+      "data": {
+        "upstream_ref": "origin/main",
+        "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "identifiers": [
+          {
+            "identifier": "Choice.completion_help",
+            "status": "novel",
+            "base_hits": 0,
+            "upstream_hits": 0,
+            "upstream_examples": []
+          }
+        ],
+        "behaviour": {
+          "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+          "verdict": "novel",
+          "fail_to_pass": 45,
+          "passed_upstream": 0,
+          "not_runnable_upstream": 0,
+          "collect_errors": 0,
+          "examples": [],
+          "pytest_exit": 1
+        }
+      }
+    },
+    {
+      "name": "traceability",
+      "status": "pass",
+      "detail": "36 tests trace to 6 requirements; every requirement is tested",
+      "data": {
+        "tests": 36,
+        "requirements": 6,
+        "coverage": {
+          "R1": [
+            "test_completion_help_can_be_passed_positionally",
+            "test_completion_help_can_be_passed_by_keyword",
+            "test_completion_help_parameter_is_after_case_sensitive",
+            "test_completion_help_defaults_to_empty_dict",
+            "test_completion_help_requires_mapping",
+            "test_completion_help_is_shallow_copied",
+            "test_completion_help_accepts_non_dict_mapping",
+            "test_shell_complete_without_descriptions_has_none_help"
+          ],
+          "R2": [
+            "test_completion_help_unknown_key_message",
+            "test_completion_help_unknown_non_string_key_message",
+            "test_completion_help_description_must_be_string",
+            "test_completion_help_checks_key_before_value",
+            "test_completion_help_validates_in_mapping_order",
+            "test_completion_help_keys_are_not_case_normalized",
+            "test_completion_help_keys_are_not_string_normalized",
+            "test_completion_help_allows_empty_description"
+          ],
+          "R3": [
+            "test_shell_complete_attaches_help_to_all_matches",
+            "test_shell_complete_filters_and_keeps_help",
+            "test_shell_complete_preserves_choice_order_and_plain_type",
+            "test_shell_complete_respects_case_sensitive_matching",
+            "test_shell_complete_respects_case_insensitive_matching",
+            "test_shell_complete_returns_no_items_when_nothing_matches"
+          ],
+          "R4": [
+            "test_completion_help_allows_empty_description",
+            "test_shell_complete_preserves_choice_order_and_plain_type",
+            "test_shell_complete_without_descriptions_has_none_help",
+            "test_shell_complete_has_none_help_for_unmapped_choice"
+          ],
+          "R5": [
+            "test_completion_help_keys_are_not_case_normalized",
+            "test_completion_help_keys_are_not_string_normalized",
+            "test_shell_complete_respects_case_insensitive_matching",
+            "test_shell_complete_help_lookup_uses_original_choice",
+            "test_shell_complete_distinguishes_original_choices_with_same_normalized_value",
+            "test_shell_complete_help_lookup_for_non_string_choice"
+          ],
+          "R6": [
+            "test_to_info_dict_does_not_include_completion_help",
+            "test_get_metavar_unchanged",
+            "test_get_missing_message_unchanged",
+            "test_normalize_choice_unchanged",
+            "test_convert_unchanged",
+            "test_convert_invalid_message_unchanged",
+            "test_help_output_unchanged",
+            "test_parsing_unchanged",
+            "test_invalid_parsing_message_unchanged",
+            "test_repr_does_not_include_completion_help"
+          ]
+        },
+        "untagged_tests": [],
+        "unknown_tags": {},
+        "uncovered_requirements": []
+      }
+    },
+    {
+      "name": "instruction",
+      "status": "pass",
+      "detail": "692 words, all 6 requirements described, no leakage",
+      "data": {
+        "chars": 5270,
+        "words": 692,
+        "requirements_described": 6,
+        "solution_lines_in_instruction": [
+          "choices: cabc.Iterable[_ValueT_co],",
+          "completion_help: cabc.Mapping[_ValueT_co, str] | None = None,"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "hidden-reqs",
+      "status": "pass",
+      "detail": "all 11 asserted text fragments are specified or pre-existing",
+      "data": {
+        "fragments_checked": 11,
+        "unexplained": []
+      }
+    },
+    {
+      "name": "oracle-staging",
+      "status": "pass",
+      "detail": "45 feature tests pass, 2434/2434 regression tests pass with the reference solution",
+      "data": {
+        "feature_tests": [
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_accepts_non_dict_mapping",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_allows_empty_description",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_can_be_passed_by_keyword",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_can_be_passed_positionally",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_checks_key_before_value",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_defaults_to_empty_dict",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_description_must_be_string[1-int]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_description_must_be_string[None-NoneType]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_description_must_be_string[description2-list]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_is_shallow_copied",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_keys_are_not_case_normalized",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_keys_are_not_string_normalized",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_parameter_is_after_case_sensitive",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_requires_mapping[42-int]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_requires_mapping[text-str]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_requires_mapping[value0-list]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_unknown_key_message",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_unknown_non_string_key_message",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_validates_in_mapping_order[mapping0-completion_help value for 'a' must be a string, got int.]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_validates_in_mapping_order[mapping1-completion_help key 'b' is not one of the choices.]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_validates_in_mapping_order[mapping2-completion_help key 'b' is not one of the choices.]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_convert_invalid_message_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_convert_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_get_metavar_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_get_missing_message_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_help_output_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_invalid_parsing_message_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_normalize_choice_unchanged[False-foo]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_normalize_choice_unchanged[True-Foo]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_parsing_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_repr_does_not_include_completion_help",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_attaches_help_to_all_matches",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_distinguishes_original_choices_with_same_normalized_value",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_filters_and_keeps_help",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_has_none_help_for_unmapped_choice",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_help_lookup_for_non_string_choice",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_help_lookup_uses_original_choice",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_preserves_choice_order_and_plain_type",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_respects_case_insensitive_matching",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_respects_case_sensitive_matching",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_returns_no_items_when_nothing_matches",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_without_descriptions_has_none_help[kwargs0]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_without_descriptions_has_none_help[kwargs1]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_without_descriptions_has_none_help[kwargs2]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_to_info_dict_does_not_include_completion_help"
+        ]
+      }
+    },
+    {
+      "name": "nop-staging",
+      "status": "pass",
+      "detail": "45 feature tests fail without the solution; regressions 2434/2434 pass",
+      "data": {
+        "demoted": [],
+        "collect_errors": 0
+      }
+    },
+    {
+      "name": "package",
+      "status": "pass",
+      "detail": "wrote /home/claude/taskforge-gh/tasks/click/click-choice-completion-descriptions (sha256 93a749438f15, difficulty medium)",
+      "data": {
+        "task_dir": "/home/claude/taskforge-gh/tasks/click/click-choice-completion-descriptions",
+        "content_sha256": "93a749438f15f36dd9a3d6afa5ce773aabcf027202f81550a6643ec2c2e75b51",
+        "difficulty": "medium",
+        "difficulty_heuristic": "easy",
+        "difficulty_score": 2.25,
+        "patch": {
+          "files": [
+            "src/click/types.py"
+          ],
+          "source_files": [
+            "src/click/types.py"
+          ],
+          "lines_added": 54,
+          "lines_removed": 8,
+          "source_lines_added": 54
+        },
+        "fail_to_pass": 45,
+        "pass_to_pass": 2434
+      }
+    },
+    {
+      "name": "nop",
+      "status": "pass",
+      "detail": "reward 0.0 (expected 0.0)",
+      "data": {}
+    },
+    {
+      "name": "oracle",
+      "status": "pass",
+      "detail": "reward 1.0 (expected 1.0)",
+      "data": {}
+    },
+    {
+      "name": "flake",
+      "status": "pass",
+      "detail": "3 oracle and 2 nop runs: identical outcomes for 2479 tests",
+      "data": {
+        "rewards": {
+          "nop": [
+            0.0,
+            0.0
+          ],
+          "oracle": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "determinism",
+      "status": "pass",
+      "detail": "re-packaging is byte-identical",
+      "data": {}
+    },
+    {
+      "name": "mutation",
+      "status": "pass",
+      "detail": "score 100%: 22 killed (22 by the feature tests alone), 0 survived of 22 mutants (threshold 70%)",
+      "data": {}
+    }
+  ],
+  "package": {
+    "task_dir": "/home/claude/taskforge-gh/tasks/click/click-choice-completion-descriptions",
+    "content_sha256": "93a749438f15f36dd9a3d6afa5ce773aabcf027202f81550a6643ec2c2e75b51",
+    "difficulty": "medium",
+    "difficulty_heuristic": "easy",
+    "difficulty_score": 2.25,
+    "patch": {
+      "files": [
+        "src/click/types.py"
+      ],
+      "source_files": [
+        "src/click/types.py"
+      ],
+      "lines_added": 54,
+      "lines_removed": 8,
+      "source_lines_added": 54
+    },
+    "fail_to_pass": 45,
+    "pass_to_pass": 2434
+  },
+  "runs": {
+    "oracle-staging": {
+      "mode": "oracle-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 17.87,
+      "error": null
+    },
+    "nop-staging": {
+      "mode": "nop-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 10.71,
+      "error": null
+    },
+    "nop": {
+      "mode": "nop",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 45,
+        "failed": [
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_accepts_non_dict_mapping",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_allows_empty_description",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_can_be_passed_by_keyword",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_can_be_passed_positionally",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_checks_key_before_value",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_defaults_to_empty_dict",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_description_must_be_string[1-int]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_description_must_be_string[None-NoneType]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_description_must_be_string[description2-list]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_is_shallow_copied",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_keys_are_not_case_normalized",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_keys_are_not_string_normalized",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_parameter_is_after_case_sensitive",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_requires_mapping[42-int]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_requires_mapping[text-str]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_requires_mapping[value0-list]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_unknown_key_message",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_unknown_non_string_key_message",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_validates_in_mapping_order[mapping0-completion_help value for 'a' must be a string, got int.]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_validates_in_mapping_order[mapping1-completion_help key 'b' is not one of the choices.]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_validates_in_mapping_order[mapping2-completion_help key 'b' is not one of the choices.]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_convert_invalid_message_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_convert_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_get_metavar_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_get_missing_message_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_help_output_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_invalid_parsing_message_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_normalize_choice_unchanged[False-foo]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_normalize_choice_unchanged[True-Foo]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_parsing_unchanged",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_repr_does_not_include_completion_help",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_attaches_help_to_all_matches",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_distinguishes_original_choices_with_same_normalized_value",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_filters_and_keeps_help",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_has_none_help_for_unmapped_choice",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_help_lookup_for_non_string_choice",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_help_lookup_uses_original_choice",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_preserves_choice_order_and_plain_type",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_respects_case_insensitive_matching",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_respects_case_sensitive_matching",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_returns_no_items_when_nothing_matches",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_without_descriptions_has_none_help[kwargs0]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_without_descriptions_has_none_help[kwargs1]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_without_descriptions_has_none_help[kwargs2]",
+          "tests/test_taskforge_choice_completion_descriptions.py::test_to_info_dict_does_not_include_completion_help"
+        ]
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 10.32,
+      "error": null
+    },
+    "oracle": {
+      "mode": "oracle",
+      "reward": 1.0,
+      "fail_to_pass": {
+        "passed": 45,
+        "total": 45,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 9.83,
+      "error": null
+    }
+  },
+  "fail_to_pass": [
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_accepts_non_dict_mapping",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_allows_empty_description",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_can_be_passed_by_keyword",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_can_be_passed_positionally",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_checks_key_before_value",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_defaults_to_empty_dict",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_description_must_be_string[1-int]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_description_must_be_string[None-NoneType]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_description_must_be_string[description2-list]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_is_shallow_copied",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_keys_are_not_case_normalized",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_keys_are_not_string_normalized",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_parameter_is_after_case_sensitive",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_requires_mapping[42-int]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_requires_mapping[text-str]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_requires_mapping[value0-list]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_unknown_key_message",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_unknown_non_string_key_message",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_validates_in_mapping_order[mapping0-completion_help value for 'a' must be a string, got int.]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_validates_in_mapping_order[mapping1-completion_help key 'b' is not one of the choices.]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_validates_in_mapping_order[mapping2-completion_help key 'b' is not one of the choices.]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_convert_invalid_message_unchanged",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_convert_unchanged",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_get_metavar_unchanged",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_get_missing_message_unchanged",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_help_output_unchanged",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_invalid_parsing_message_unchanged",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_normalize_choice_unchanged[False-foo]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_normalize_choice_unchanged[True-Foo]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_parsing_unchanged",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_repr_does_not_include_completion_help",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_attaches_help_to_all_matches",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_distinguishes_original_choices_with_same_normalized_value",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_filters_and_keeps_help",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_has_none_help_for_unmapped_choice",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_help_lookup_for_non_string_choice",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_help_lookup_uses_original_choice",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_preserves_choice_order_and_plain_type",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_respects_case_insensitive_matching",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_respects_case_sensitive_matching",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_returns_no_items_when_nothing_matches",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_without_descriptions_has_none_help[kwargs0]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_without_descriptions_has_none_help[kwargs1]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_shell_complete_without_descriptions_has_none_help[kwargs2]",
+    "tests/test_taskforge_choice_completion_descriptions.py::test_to_info_dict_does_not_include_completion_help"
+  ],
+  "extra_pass_to_pass": [],
+  "mutation": {
+    "status": "ok",
+    "generated": 22,
+    "executed": 22,
+    "killed": 22,
+    "survived": 0,
+    "errors": 0,
+    "score": 1.0,
+    "feature_test_score": 1.0,
+    "killed_by_feature_tests": 22,
+    "by_operator": {
+      "bool-flip": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      },
+      "compare-flip": {
+        "killed": 3,
+        "survived": 0,
+        "error": 0
+      },
+      "condition-negate": {
+        "killed": 7,
+        "survived": 0,
+        "error": 0
+      },
+      "not-removal": {
+        "killed": 4,
+        "survived": 0,
+        "error": 0
+      },
+      "raise-removal": {
+        "killed": 3,
+        "survived": 0,
+        "error": 0
+      },
+      "continue-to-break": {
+        "killed": 2,
+        "survived": 0,
+        "error": 0
+      },
+      "call-removal": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      },
+      "return-none": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      }
+    },
+    "survivors": [],
+    "duration_sec": 26.8
+  }
+}

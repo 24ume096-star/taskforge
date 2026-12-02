@@ -1,0 +1,464 @@
+{
+  "task_id": "click-truecolor-style-support",
+  "verdict": "accepted",
+  "backend": "docker",
+  "validated_at": "2026-12-02T14:07:49+0000",
+  "duration_sec": 130.59,
+  "gates": [
+    {
+      "name": "structure",
+      "status": "pass",
+      "detail": "blueprint complete",
+      "data": {}
+    },
+    {
+      "name": "patch",
+      "status": "pass",
+      "detail": "touches 1 files (1 source), no tests",
+      "data": {
+        "files": [
+          "src/click/termui.py"
+        ],
+        "source_files": [
+          "src/click/termui.py"
+        ]
+      }
+    },
+    {
+      "name": "novelty",
+      "status": "warn",
+      "detail": "inconclusive: identifiers (none) checked against origin/main @ 08b803cf32ce",
+      "data": {
+        "upstream_ref": "origin/main",
+        "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "inconclusive",
+        "identifiers": []
+      }
+    },
+    {
+      "name": "traceability",
+      "status": "pass",
+      "detail": "16 tests trace to 6 requirements; every requirement is tested",
+      "data": {
+        "tests": 16,
+        "requirements": 6,
+        "coverage": {
+          "R1": [
+            "test_rgb_foreground_tuple_and_list",
+            "test_rgb_background_tuple_and_list",
+            "test_hex_foreground_escape_sequences",
+            "test_hex_background_escape_sequences",
+            "test_hex_case_insensitivity_and_tuple_equivalence",
+            "test_invalid_foreground_values_raise_unknown_color",
+            "test_invalid_strings_raise_unknown_color"
+          ],
+          "R2": [
+            "test_rgb_foreground_tuple_and_list",
+            "test_rgb_background_tuple_and_list",
+            "test_hex_foreground_escape_sequences",
+            "test_hex_background_escape_sequences",
+            "test_hex_case_insensitivity_and_tuple_equivalence"
+          ],
+          "R3": [
+            "test_invalid_foreground_values_raise_unknown_color",
+            "test_invalid_strings_raise_unknown_color",
+            "test_invalid_background_values_raise_unknown_color"
+          ],
+          "R4": [
+            "test_named_colors_unchanged",
+            "test_integer_palette_colors_unchanged"
+          ],
+          "R5": [
+            "test_style_flags_order_with_rgb",
+            "test_reset_false_with_rgb",
+            "test_validation_happens_before_style_flags"
+          ],
+          "R6": [
+            "test_secho_forwards_rgb_fg_and_bg",
+            "test_secho_bytes_and_bytearray_not_styled",
+            "test_unstyle_strips_truecolor_sequences"
+          ]
+        },
+        "untagged_tests": [],
+        "unknown_tags": {},
+        "uncovered_requirements": []
+      }
+    },
+    {
+      "name": "instruction",
+      "status": "pass",
+      "detail": "879 words, all 6 requirements described, no leakage",
+      "data": {
+        "chars": 6187,
+        "words": 879,
+        "requirements_described": 6,
+        "solution_lines_in_instruction": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "hidden-reqs",
+      "status": "warn",
+      "detail": "1/20 asserted text fragments are not explained by the instruction",
+      "data": {
+        "fragments_checked": 20,
+        "unexplained": [
+          {
+            "file": "tests/test_taskforge_truecolor_style_support.py",
+            "fragment": "\u001b[48;2;0;128;0mlist\u001b[0m",
+            "word_coverage": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "oracle-staging",
+      "status": "pass",
+      "detail": "40 feature tests pass, 2434/2434 regression tests pass with the reference solution",
+      "data": {
+        "feature_tests": [
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_background_escape_sequences[#00000a-\\x1b[48;2;0;0;10m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_case_insensitivity_and_tuple_equivalence",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#00000a-\\x1b[38;2;0;0;10m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#0A0B0C-\\x1b[38;2;10;11;12m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#0a0B0c-\\x1b[38;2;10;11;12m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#ff0000-\\x1b[38;2;255;0;0m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_integer_palette_colors_unchanged",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_background_values_raise_unknown_color[#ff00]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_background_values_raise_unknown_color[color0]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_background_values_raise_unknown_color[color1]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[True]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color0]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color1]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color2]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color3]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color4]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color5]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color6]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color7]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color8]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color9]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ff 000]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ff0000\\n]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#fff]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ffffffff]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#gg0000]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[RED]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[ff0000]",
+          "tests/test_taskforge_truecolor_style_support.py::test_named_colors_unchanged",
+          "tests/test_taskforge_truecolor_style_support.py::test_reset_false_with_rgb",
+          "tests/test_taskforge_truecolor_style_support.py::test_rgb_background_tuple_and_list",
+          "tests/test_taskforge_truecolor_style_support.py::test_rgb_foreground_tuple_and_list",
+          "tests/test_taskforge_truecolor_style_support.py::test_secho_bytes_and_bytearray_not_styled",
+          "tests/test_taskforge_truecolor_style_support.py::test_secho_forwards_rgb_fg_and_bg",
+          "tests/test_taskforge_truecolor_style_support.py::test_style_flags_order_with_rgb",
+          "tests/test_taskforge_truecolor_style_support.py::test_unstyle_strips_truecolor_sequences",
+          "tests/test_taskforge_truecolor_style_support.py::test_validation_happens_before_style_flags"
+        ]
+      }
+    },
+    {
+      "name": "nop-staging",
+      "status": "pass",
+      "detail": "40 feature tests fail without the solution; regressions 2434/2434 pass",
+      "data": {
+        "demoted": [],
+        "collect_errors": 0
+      }
+    },
+    {
+      "name": "package",
+      "status": "pass",
+      "detail": "wrote /home/ayu/taskforge/tasks/click/click-truecolor-style-support (sha256 2b2e99e6b582, difficulty medium)",
+      "data": {
+        "task_dir": "/home/ayu/taskforge/tasks/click/click-truecolor-style-support",
+        "content_sha256": "2b2e99e6b582ab58526b91a13089d1f02cd6fa6a3878e3557227a64d280349b4",
+        "difficulty": "medium",
+        "difficulty_heuristic": "easy",
+        "difficulty_score": 1.7,
+        "patch": {
+          "files": [
+            "src/click/termui.py"
+          ],
+          "source_files": [
+            "src/click/termui.py"
+          ],
+          "lines_added": 32,
+          "lines_removed": 8,
+          "source_lines_added": 32
+        },
+        "fail_to_pass": 40,
+        "pass_to_pass": 2434
+      }
+    },
+    {
+      "name": "nop",
+      "status": "pass",
+      "detail": "reward 0.0 (expected 0.0)",
+      "data": {}
+    },
+    {
+      "name": "oracle",
+      "status": "pass",
+      "detail": "reward 1.0 (expected 1.0)",
+      "data": {}
+    },
+    {
+      "name": "flake",
+      "status": "pass",
+      "detail": "3 oracle and 2 nop runs: identical outcomes for 2474 tests",
+      "data": {
+        "rewards": {
+          "nop": [
+            0.0,
+            0.0
+          ],
+          "oracle": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "determinism",
+      "status": "pass",
+      "detail": "re-packaging is byte-identical",
+      "data": {}
+    },
+    {
+      "name": "mutation",
+      "status": "pass",
+      "detail": "score 95%: 18 killed (18 by the feature tests alone), 1 survived of 19 mutants (threshold 70%)",
+      "data": {}
+    }
+  ],
+  "package": {
+    "task_dir": "/home/ayu/taskforge/tasks/click/click-truecolor-style-support",
+    "content_sha256": "2b2e99e6b582ab58526b91a13089d1f02cd6fa6a3878e3557227a64d280349b4",
+    "difficulty": "medium",
+    "difficulty_heuristic": "easy",
+    "difficulty_score": 1.7,
+    "patch": {
+      "files": [
+        "src/click/termui.py"
+      ],
+      "source_files": [
+        "src/click/termui.py"
+      ],
+      "lines_added": 32,
+      "lines_removed": 8,
+      "source_lines_added": 32
+    },
+    "fail_to_pass": 40,
+    "pass_to_pass": 2434
+  },
+  "runs": {
+    "oracle-staging": {
+      "mode": "oracle-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 13.86,
+      "error": null
+    },
+    "nop-staging": {
+      "mode": "nop-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 16.25,
+      "error": null
+    },
+    "nop": {
+      "mode": "nop",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 40,
+        "failed": [
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_background_escape_sequences[#00000a-\\x1b[48;2;0;0;10m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_case_insensitivity_and_tuple_equivalence",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#00000a-\\x1b[38;2;0;0;10m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#0A0B0C-\\x1b[38;2;10;11;12m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#0a0B0c-\\x1b[38;2;10;11;12m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#ff0000-\\x1b[38;2;255;0;0m]",
+          "tests/test_taskforge_truecolor_style_support.py::test_integer_palette_colors_unchanged",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_background_values_raise_unknown_color[#ff00]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_background_values_raise_unknown_color[color0]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_background_values_raise_unknown_color[color1]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[True]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color0]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color1]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color2]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color3]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color4]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color5]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color6]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color7]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color8]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color9]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ff 000]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ff0000\\n]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#fff]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ffffffff]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#gg0000]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[RED]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[]",
+          "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[ff0000]",
+          "tests/test_taskforge_truecolor_style_support.py::test_named_colors_unchanged",
+          "tests/test_taskforge_truecolor_style_support.py::test_reset_false_with_rgb",
+          "tests/test_taskforge_truecolor_style_support.py::test_rgb_background_tuple_and_list",
+          "tests/test_taskforge_truecolor_style_support.py::test_rgb_foreground_tuple_and_list",
+          "tests/test_taskforge_truecolor_style_support.py::test_secho_bytes_and_bytearray_not_styled",
+          "tests/test_taskforge_truecolor_style_support.py::test_secho_forwards_rgb_fg_and_bg",
+          "tests/test_taskforge_truecolor_style_support.py::test_style_flags_order_with_rgb",
+          "tests/test_taskforge_truecolor_style_support.py::test_unstyle_strips_truecolor_sequences",
+          "tests/test_taskforge_truecolor_style_support.py::test_validation_happens_before_style_flags"
+        ]
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 13.95,
+      "error": null
+    },
+    "oracle": {
+      "mode": "oracle",
+      "reward": 1.0,
+      "fail_to_pass": {
+        "passed": 40,
+        "total": 40,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 11.61,
+      "error": null
+    }
+  },
+  "fail_to_pass": [
+    "tests/test_taskforge_truecolor_style_support.py::test_hex_background_escape_sequences[#00000a-\\x1b[48;2;0;0;10m]",
+    "tests/test_taskforge_truecolor_style_support.py::test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+    "tests/test_taskforge_truecolor_style_support.py::test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+    "tests/test_taskforge_truecolor_style_support.py::test_hex_case_insensitivity_and_tuple_equivalence",
+    "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#00000a-\\x1b[38;2;0;0;10m]",
+    "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#0A0B0C-\\x1b[38;2;10;11;12m]",
+    "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#0a0B0c-\\x1b[38;2;10;11;12m]",
+    "tests/test_taskforge_truecolor_style_support.py::test_hex_foreground_escape_sequences[#ff0000-\\x1b[38;2;255;0;0m]",
+    "tests/test_taskforge_truecolor_style_support.py::test_integer_palette_colors_unchanged",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_background_values_raise_unknown_color[#ff00]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_background_values_raise_unknown_color[color0]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_background_values_raise_unknown_color[color1]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[True]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color0]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color1]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color2]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color3]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color4]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color5]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color6]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color7]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color8]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_foreground_values_raise_unknown_color[color9]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ff 000]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ff0000\\n]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#fff]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#ffffffff]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[#gg0000]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[RED]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[]",
+    "tests/test_taskforge_truecolor_style_support.py::test_invalid_strings_raise_unknown_color[ff0000]",
+    "tests/test_taskforge_truecolor_style_support.py::test_named_colors_unchanged",
+    "tests/test_taskforge_truecolor_style_support.py::test_reset_false_with_rgb",
+    "tests/test_taskforge_truecolor_style_support.py::test_rgb_background_tuple_and_list",
+    "tests/test_taskforge_truecolor_style_support.py::test_rgb_foreground_tuple_and_list",
+    "tests/test_taskforge_truecolor_style_support.py::test_secho_bytes_and_bytearray_not_styled",
+    "tests/test_taskforge_truecolor_style_support.py::test_secho_forwards_rgb_fg_and_bg",
+    "tests/test_taskforge_truecolor_style_support.py::test_style_flags_order_with_rgb",
+    "tests/test_taskforge_truecolor_style_support.py::test_unstyle_strips_truecolor_sequences",
+    "tests/test_taskforge_truecolor_style_support.py::test_validation_happens_before_style_flags"
+  ],
+  "extra_pass_to_pass": [],
+  "mutation": {
+    "status": "ok",
+    "generated": 19,
+    "executed": 19,
+    "killed": 18,
+    "survived": 1,
+    "errors": 0,
+    "score": 0.9474,
+    "feature_test_score": 0.9474,
+    "killed_by_feature_tests": 18,
+    "by_operator": {
+      "int-change": {
+        "killed": 9,
+        "survived": 1,
+        "error": 0
+      },
+      "condition-negate": {
+        "killed": 3,
+        "survived": 0,
+        "error": 0
+      },
+      "compare-flip": {
+        "killed": 2,
+        "survived": 0,
+        "error": 0
+      },
+      "return-none": {
+        "killed": 2,
+        "survived": 0,
+        "error": 0
+      },
+      "arith-swap": {
+        "killed": 2,
+        "survived": 0,
+        "error": 0
+      }
+    },
+    "survivors": [
+      {
+        "id": "termui:635:28:int-change",
+        "file": "src/click/termui.py",
+        "line": 635,
+        "operator": "int-change",
+        "original": "7",
+        "replacement": "8",
+        "status": "survived"
+      }
+    ],
+    "duration_sec": 31.93
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "status": "ok",
+  "generated": 22,
+  "executed": 22,
+  "killed": 22,
+  "survived": 0,
+  "errors": 0,
+  "score": 1.0,
+  "feature_test_score": 1.0,
+  "killed_by_feature_tests": 22,
+  "by_operator": {
+    "bool-flip": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    },
+    "compare-flip": {
+      "killed": 3,
+      "survived": 0,
+      "error": 0
+    },
+    "condition-negate": {
+      "killed": 7,
+      "survived": 0,
+      "error": 0
+    },
+    "not-removal": {
+      "killed": 4,
+      "survived": 0,
+      "error": 0
+    },
+    "raise-removal": {
+      "killed": 3,
+      "survived": 0,
+      "error": 0
+    },
+    "continue-to-break": {
+      "killed": 2,
+      "survived": 0,
+      "error": 0
+    },
+    "call-removal": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    },
+    "return-none": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    }
+  },
+  "survivors": [],
+  "mutants": [
+    {
+      "id": "types:385:31:bool-flip",
+      "file": "src/click/types.py",
+      "line": 385,
+      "operator": "bool-flip",
+      "original": "True",
+      "replacement": "False",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_shell_complete_respects_case_sensitive_matching"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:391:11:compare-flip",
+      "file": "src/click/types.py",
+      "line": 391,
+      "operator": "compare-flip",
+      "original": "completion_help is None",
+      "replacement": "(completion_help is not None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_accepts_non_dict_mapping",
+        "test_completion_help_allows_empty_description",
+        "test_completion_help_can_be_passed_by_keyword",
+        "test_completion_help_can_be_passed_positionally",
+        "test_completion_help_checks_key_before_value"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:391:11:condition-negate",
+      "file": "src/click/types.py",
+      "line": 391,
+      "operator": "condition-negate",
+      "original": "completion_help is None",
+      "replacement": "(not (completion_help is None))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_accepts_non_dict_mapping",
+        "test_completion_help_allows_empty_description",
+        "test_completion_help_can_be_passed_by_keyword",
+        "test_completion_help_can_be_passed_positionally",
+        "test_completion_help_checks_key_before_value"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:393:13:condition-negate",
+      "file": "src/click/types.py",
+      "line": 393,
+      "operator": "condition-negate",
+      "original": "not isinstance(completion_help, cabc.Mapping)",
+      "replacement": "(not (not isinstance(completion_help, cabc.Mapping)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_accepts_non_dict_mapping",
+        "test_completion_help_allows_empty_description",
+        "test_completion_help_can_be_passed_by_keyword",
+        "test_completion_help_can_be_passed_positionally",
+        "test_completion_help_checks_key_before_value"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:393:13:not-removal",
+      "file": "src/click/types.py",
+      "line": 393,
+      "operator": "not-removal",
+      "original": "not isinstance(completion_help, cabc.Mapping)",
+      "replacement": "(isinstance(completion_help, cabc.Mapping))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_accepts_non_dict_mapping",
+        "test_completion_help_allows_empty_description",
+        "test_completion_help_can_be_passed_by_keyword",
+        "test_completion_help_can_be_passed_positionally",
+        "test_completion_help_checks_key_before_value"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:394:12:raise-removal",
+      "file": "src/click/types.py",
+      "line": 394,
+      "operator": "raise-removal",
+      "original": "raise TypeError(\n                \"completion_help must be a mapping, got\"\n                f\" {type(completion_help).__name__}.\"\n            )",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_requires_mapping[42-int]",
+        "test_completion_help_requires_mapping[text-str]",
+        "test_completion_help_requires_mapping[value0-list]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:402:15:compare-flip",
+      "file": "src/click/types.py",
+      "line": 402,
+      "operator": "compare-flip",
+      "original": "key not in self.choices",
+      "replacement": "(key in self.choices)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_accepts_non_dict_mapping",
+        "test_completion_help_allows_empty_description",
+        "test_completion_help_can_be_passed_by_keyword",
+        "test_completion_help_can_be_passed_positionally",
+        "test_completion_help_checks_key_before_value"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:402:15:condition-negate",
+      "file": "src/click/types.py",
+      "line": 402,
+      "operator": "condition-negate",
+      "original": "key not in self.choices",
+      "replacement": "(not (key not in self.choices))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_accepts_non_dict_mapping",
+        "test_completion_help_allows_empty_description",
+        "test_completion_help_can_be_passed_by_keyword",
+        "test_completion_help_can_be_passed_positionally",
+        "test_completion_help_checks_key_before_value"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:403:16:raise-removal",
+      "file": "src/click/types.py",
+      "line": 403,
+      "operator": "raise-removal",
+      "original": "raise ValueError(\n                    f\"completion_help key {key!r} is not one of the choices.\"\n                )",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_checks_key_before_value",
+        "test_completion_help_keys_are_not_case_normalized",
+        "test_completion_help_keys_are_not_string_normalized",
+        "test_completion_help_unknown_key_message",
+        "test_completion_help_unknown_non_string_key_message"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:407:15:condition-negate",
+      "file": "src/click/types.py",
+      "line": 407,
+      "operator": "condition-negate",
+      "original": "not isinstance(description, str)",
+      "replacement": "(not (not isinstance(description, str)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_accepts_non_dict_mapping",
+        "test_completion_help_allows_empty_description",
+        "test_completion_help_can_be_passed_by_keyword",
+        "test_completion_help_can_be_passed_positionally",
+        "test_completion_help_description_must_be_string[1-int]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:407:15:not-removal",
+      "file": "src/click/types.py",
+      "line": 407,
+      "operator": "not-removal",
+      "original": "not isinstance(description, str)",
+      "replacement": "(isinstance(description, str))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_accepts_non_dict_mapping",
+        "test_completion_help_allows_empty_description",
+        "test_completion_help_can_be_passed_by_keyword",
+        "test_completion_help_can_be_passed_positionally",
+        "test_completion_help_description_must_be_string[1-int]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:408:16:raise-removal",
+      "file": "src/click/types.py",
+      "line": 408,
+      "operator": "raise-removal",
+      "original": "raise ValueError(\n                    f\"completion_help value for {key!r} must be a string, got\"\n                    f\" {type(description).__name__}.\"\n                )",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_description_must_be_string[1-int]",
+        "test_completion_help_description_must_be_string[None-NoneType]",
+        "test_completion_help_description_must_be_string[description2-list]",
+        "test_completion_help_validates_in_mapping_order[mapping0-completion_help value for 'a' must be a string, got int.]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:545:15:condition-negate",
+      "file": "src/click/types.py",
+      "line": 545,
+      "operator": "condition-negate",
+      "original": "self.case_sensitive",
+      "replacement": "(not (self.case_sensitive))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_shell_complete_respects_case_insensitive_matching",
+        "test_shell_complete_respects_case_sensitive_matching"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:546:19:condition-negate",
+      "file": "src/click/types.py",
+      "line": 546,
+      "operator": "condition-negate",
+      "original": "not normalized.startswith(incomplete)",
+      "replacement": "(not (not normalized.startswith(incomplete)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_allows_empty_description",
+        "test_shell_complete_attaches_help_to_all_matches",
+        "test_shell_complete_filters_and_keeps_help",
+        "test_shell_complete_has_none_help_for_unmapped_choice",
+        "test_shell_complete_help_lookup_for_non_string_choice"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:546:19:not-removal",
+      "file": "src/click/types.py",
+      "line": 546,
+      "operator": "not-removal",
+      "original": "not normalized.startswith(incomplete)",
+      "replacement": "(normalized.startswith(incomplete))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_allows_empty_description",
+        "test_shell_complete_attaches_help_to_all_matches",
+        "test_shell_complete_filters_and_keeps_help",
+        "test_shell_complete_has_none_help_for_unmapped_choice",
+        "test_shell_complete_help_lookup_for_non_string_choice"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:547:20:continue-to-break",
+      "file": "src/click/types.py",
+      "line": 547,
+      "operator": "continue-to-break",
+      "original": "continue",
+      "replacement": "break",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_shell_complete_filters_and_keeps_help"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:548:17:condition-negate",
+      "file": "src/click/types.py",
+      "line": 548,
+      "operator": "condition-negate",
+      "original": "not normalized.lower().startswith(incomplete.lower())",
+      "replacement": "(not (not normalized.lower().startswith(incomplete.lower())))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_shell_complete_distinguishes_original_choices_with_same_normalized_value",
+        "test_shell_complete_help_lookup_uses_original_choice",
+        "test_shell_complete_respects_case_insensitive_matching"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:548:17:not-removal",
+      "file": "src/click/types.py",
+      "line": 548,
+      "operator": "not-removal",
+      "original": "not normalized.lower().startswith(incomplete.lower())",
+      "replacement": "(normalized.lower().startswith(incomplete.lower()))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_shell_complete_distinguishes_original_choices_with_same_normalized_value",
+        "test_shell_complete_help_lookup_uses_original_choice",
+        "test_shell_complete_respects_case_insensitive_matching"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:549:16:continue-to-break",
+      "file": "src/click/types.py",
+      "line": 549,
+      "operator": "continue-to-break",
+      "original": "continue",
+      "replacement": "break",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_shell_complete_respects_case_insensitive_matching"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:555:23:compare-flip",
+      "file": "src/click/types.py",
+      "line": 555,
+      "operator": "compare-flip",
+      "original": "key == choice",
+      "replacement": "(key != choice)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_allows_empty_description",
+        "test_shell_complete_attaches_help_to_all_matches",
+        "test_shell_complete_distinguishes_original_choices_with_same_normalized_value",
+        "test_shell_complete_filters_and_keeps_help",
+        "test_shell_complete_has_none_help_for_unmapped_choice"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:559:12:call-removal",
+      "file": "src/click/types.py",
+      "line": 559,
+      "operator": "call-removal",
+      "original": "items.append(CompletionItem(normalized, help=help_text))",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_allows_empty_description",
+        "test_shell_complete_attaches_help_to_all_matches",
+        "test_shell_complete_distinguishes_original_choices_with_same_normalized_value",
+        "test_shell_complete_filters_and_keeps_help",
+        "test_shell_complete_has_none_help_for_unmapped_choice"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "types:561:8:return-none",
+      "file": "src/click/types.py",
+      "line": 561,
+      "operator": "return-none",
+      "original": "return items",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_completion_help_allows_empty_description",
+        "test_shell_complete_attaches_help_to_all_matches",
+        "test_shell_complete_distinguishes_original_choices_with_same_normalized_value",
+        "test_shell_complete_filters_and_keeps_help",
+        "test_shell_complete_has_none_help_for_unmapped_choice"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    }
+  ],
+  "duration_sec": 26.8
+}

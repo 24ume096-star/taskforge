@@ -2,8 +2,8 @@
   "task_id": "click-prompt-attempts",
   "verdict": "accepted",
   "backend": "docker",
-  "validated_at": "2026-12-02T11:50:04+0530",
-  "duration_sec": 62.25,
+  "validated_at": "2026-12-02T22:16:40+0530",
+  "duration_sec": 109.56,
   "gates": [
     {
       "name": "structure",
@@ -35,7 +35,7 @@
     {
       "name": "novelty",
       "status": "pass",
-      "detail": "novel: identifiers max_attempts, TooManyAttempts, prompt_max_attempts checked against origin/main @ 08b803cf32ce",
+      "detail": "novel: identifiers max_attempts, TooManyAttempts, prompt_max_attempts checked against origin/main @ 08b803cf32ce; 0/24 fail_to_pass tests pass on upstream (behaviour probe: novel)",
       "data": {
         "upstream_ref": "origin/main",
         "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
@@ -62,7 +62,17 @@
             "upstream_hits": 0,
             "upstream_examples": []
           }
-        ]
+        ],
+        "behaviour": {
+          "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+          "verdict": "novel",
+          "fail_to_pass": 24,
+          "passed_upstream": 0,
+          "not_runnable_upstream": 0,
+          "collect_errors": 0,
+          "examples": [],
+          "pytest_exit": 1
+        }
       }
     },
     {
@@ -188,9 +198,9 @@
     {
       "name": "package",
       "status": "pass",
-      "detail": "wrote /home/claude/taskforge/tasks/click/click-prompt-attempts (sha256 e40ac3183b47, difficulty easy)",
+      "detail": "wrote /home/claude/taskforge-gh/tasks/click/click-prompt-attempts (sha256 e40ac3183b47, difficulty easy)",
       "data": {
-        "task_dir": "/home/claude/taskforge/tasks/click/click-prompt-attempts",
+        "task_dir": "/home/claude/taskforge-gh/tasks/click/click-prompt-attempts",
         "content_sha256": "e40ac3183b47e46024a4e3f98906c2d85da94bcd7eb53c26af005c26a7514de5",
         "difficulty": "easy",
         "difficulty_heuristic": "medium",
@@ -262,7 +272,7 @@
     }
   ],
   "package": {
-    "task_dir": "/home/claude/taskforge/tasks/click/click-prompt-attempts",
+    "task_dir": "/home/claude/taskforge-gh/tasks/click/click-prompt-attempts",
     "content_sha256": "e40ac3183b47e46024a4e3f98906c2d85da94bcd7eb53c26af005c26a7514de5",
     "difficulty": "easy",
     "difficulty_heuristic": "medium",
@@ -304,7 +314,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 7.29,
+      "duration_sec": 9.81,
       "error": null
     },
     "nop-staging": {
@@ -321,7 +331,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 7.2,
+      "duration_sec": 12.09,
       "error": null
     },
     "nop": {
@@ -363,7 +373,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 7.43,
+      "duration_sec": 13.69,
       "error": null
     },
     "oracle": {
@@ -380,7 +390,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 7.39,
+      "duration_sec": 11.09,
       "error": null
     }
   },
@@ -464,6 +474,6 @@
       }
     },
     "survivors": [],
-    "duration_sec": 8.81
+    "duration_sec": 19.8
   }
 }

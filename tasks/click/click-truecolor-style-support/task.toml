@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+[task]
+name = "taskforge/click-truecolor-style-support"
+description = "24-bit color support in style and secho"
+keywords = ["click", "python", "feature", "terminal-output"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+category = "feature"
+difficulty = "medium"
+difficulty_heuristic_score = 1.7
+subsystem = "terminal-output"
+change_kind = "extend-existing-api"
+interaction = "stdout-stderr"
+rule_type = "formatting"
+requirements = 6
+fail_to_pass = 40
+pass_to_pass = 2434
+solution_lines_added = 32
+solution_files = ["src/click/termui.py"]
+generator = "taskforge 1.0.0"
+generator_model = "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast"
+
+[metadata.harbor.lint]
+# SWE-style grading needs the agent's working tree, so the verifier runs in
+# the agent's container (Harbor's default for single-step tasks).
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1200.0

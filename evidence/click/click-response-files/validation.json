@@ -2,8 +2,8 @@
   "task_id": "click-response-files",
   "verdict": "accepted",
   "backend": "docker",
-  "validated_at": "2026-12-02T11:51:19+0530",
-  "duration_sec": 74.33,
+  "validated_at": "2026-12-02T22:18:35+0530",
+  "duration_sec": 114.33,
   "gates": [
     {
       "name": "structure",
@@ -29,7 +29,7 @@
     {
       "name": "novelty",
       "status": "pass",
-      "detail": "novel: identifiers response_file_prefix checked against origin/main @ 08b803cf32ce",
+      "detail": "novel: identifiers response_file_prefix checked against origin/main @ 08b803cf32ce; 0/28 fail_to_pass tests pass on upstream (behaviour probe: novel)",
       "data": {
         "upstream_ref": "origin/main",
         "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
@@ -42,7 +42,17 @@
             "upstream_hits": 0,
             "upstream_examples": []
           }
-        ]
+        ],
+        "behaviour": {
+          "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+          "verdict": "novel",
+          "fail_to_pass": 28,
+          "passed_upstream": 0,
+          "not_runnable_upstream": 0,
+          "collect_errors": 0,
+          "examples": [],
+          "pytest_exit": 1
+        }
       }
     },
     {
@@ -185,9 +195,9 @@
     {
       "name": "package",
       "status": "pass",
-      "detail": "wrote /home/claude/taskforge/tasks/click/click-response-files (sha256 133983296582, difficulty medium)",
+      "detail": "wrote /home/claude/taskforge-gh/tasks/click/click-response-files (sha256 133983296582, difficulty medium)",
       "data": {
-        "task_dir": "/home/claude/taskforge/tasks/click/click-response-files",
+        "task_dir": "/home/claude/taskforge-gh/tasks/click/click-response-files",
         "content_sha256": "13398329658255e178d30f76a638c5ce7639d1b917a710ccde6be2b309478c8a",
         "difficulty": "medium",
         "difficulty_heuristic": "medium",
@@ -253,7 +263,7 @@
     }
   ],
   "package": {
-    "task_dir": "/home/claude/taskforge/tasks/click/click-response-files",
+    "task_dir": "/home/claude/taskforge-gh/tasks/click/click-response-files",
     "content_sha256": "13398329658255e178d30f76a638c5ce7639d1b917a710ccde6be2b309478c8a",
     "difficulty": "medium",
     "difficulty_heuristic": "medium",
@@ -289,7 +299,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 7.5,
+      "duration_sec": 10.41,
       "error": null
     },
     "nop-staging": {
@@ -306,7 +316,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 7.63,
+      "duration_sec": 10.2,
       "error": null
     },
     "nop": {
@@ -352,7 +362,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 8.06,
+      "duration_sec": 10.62,
       "error": null
     },
     "oracle": {
@@ -369,7 +379,7 @@
         "failed": []
       },
       "collect_errors": 0,
-      "duration_sec": 7.31,
+      "duration_sec": 9.95,
       "error": null
     }
   },
@@ -467,6 +477,6 @@
       }
     },
     "survivors": [],
-    "duration_sec": 18.78
+    "duration_sec": 36.23
   }
 }

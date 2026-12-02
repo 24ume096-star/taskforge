@@ -1,0 +1,74 @@
+{
+  "task_id": "click-choice-completion-descriptions",
+  "harbor": "0.25.0",
+  "package_sha256": "93a749438f15f36dd9a3d6afa5ce773aabcf027202f81550a6643ec2c2e75b51",
+  "checked_at": "2026-12-02T14:07:52+0000",
+  "runs": {
+    "nop": {
+      "agent": "nop",
+      "command": "/home/ayu/taskforge/.venv/bin/harbor run -p /home/ayu/taskforge/tasks/click/click-choice-completion-descriptions -a nop -k 1 -o /home/ayu/taskforge/.taskforge/click/harbor-jobs/click-choice-completion-descriptions/nop --no-delete -y",
+      "returncode": 0,
+      "job_dir": "/home/ayu/taskforge/.taskforge/click/harbor-jobs/click-choice-completion-descriptions/nop/2026-12-02__14-07-54",
+      "trials": [
+        {
+          "trial": "click-choice-completion-descript__9AUX77r",
+          "reward": 0.0,
+          "exception": null,
+          "verifier_stdout_tail": [
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_choice_completion_descriptions.py::test_completion_help_validates_in_mapping_order[mapping2-completion_help key 'b' is not one of the choices.]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_choice_completion_descriptions.py::test_convert_invalid_message_unchanged",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_choice_completion_descriptions.py::test_convert_unchanged",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_choice_completion_descriptions.py::test_get_metavar_unchanged",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_choice_completion_descriptions.py::test_get_missing_message_unchanged",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_choice_completion_descriptions.py::test_help_output_unchanged",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_choice_completion_descriptions.py::test_invalid_parsing_message_unchanged",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_choice_completion_descriptions.py::test_normalize_choice_unchanged[False-foo]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_choice_completion_descriptions.py::test_normalize_choice_unchanged[True-Foo]",
+            "[taskforge]   feature test not passing (failed): tests/test_taskforge_choice_completion_descriptions.py::test_parsing_unchanged",
+            "[taskforge] pass_to_pass: 2434/2434 passed",
+            "[taskforge] reward = 0.0"
+          ]
+        }
+      ],
+      "rewards": [
+        0.0
+      ],
+      "duration_sec": 53.5,
+      "expected": 0.0,
+      "matches": true
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": "/home/ayu/taskforge/.venv/bin/harbor run -p /home/ayu/taskforge/tasks/click/click-choice-completion-descriptions -a oracle -k 1 -o /home/ayu/taskforge/.taskforge/click/harbor-jobs/click-choice-completion-descriptions/oracle --no-delete -y",
+      "returncode": 0,
+      "job_dir": "/home/ayu/taskforge/.taskforge/click/harbor-jobs/click-choice-completion-descriptions/oracle/2026-12-02__14-08-48",
+      "trials": [
+        {
+          "trial": "click-choice-completion-descript__ANVNP7q",
+          "reward": 1.0,
+          "exception": null,
+          "verifier_stdout_tail": [
+            "[taskforge] task click-choice-completion-descriptions | base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 | mode grade",
+            "[taskforge] running: /opt/venv/bin/python -m pytest -c /tests/taskforge/pytest.ini --rootdir /app --confcutdir /app -p taskforge_results -p no:cacheprovider -p no:randomly --continue-on-collection-errors -q -rfE --color=no tests",
+            "[taskforge] fail_to_pass: 45/45 passed",
+            "[taskforge] pass_to_pass: 2434/2434 passed",
+            "[taskforge] reward = 1.0"
+          ]
+        }
+      ],
+      "rewards": [
+        1.0
+      ],
+      "duration_sec": 37.97,
+      "expected": 1.0,
+      "matches": true
+    }
+  },
+  "lint": {
+    "command": "harbor lint /home/ayu/taskforge/tasks/click/click-choice-completion-descriptions",
+    "returncode": 0,
+    "clean": true,
+    "output": ""
+  },
+  "verdict": "pass"
+}

@@ -1,0 +1,54 @@
+{
+  "task_id": "click-choice-completion-descriptions",
+  "title": "Choice completion descriptions",
+  "summary": "Add an optional completion_help mapping to click.Choice so shell completions can show a description for each choice value without changing parsing, validation, metavars, or help output.",
+  "category": "feature",
+  "difficulty_hint": "medium",
+  "taxonomy": {
+    "subsystem": "shell-completion",
+    "change_kind": "extend-existing-api",
+    "interaction": "shell-integration",
+    "rule_type": "formatting"
+  },
+  "public_api": [
+    "click.Choice.__init__(completion_help=None)",
+    "click.Choice.completion_help",
+    "click.Choice.shell_complete"
+  ],
+  "new_identifiers": [
+    "Choice.completion_help"
+  ],
+  "feature_test_file": "tests/test_taskforge_choice_completion_descriptions.py",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "Add the completion_help parameter",
+      "text": "Choice.__init__ gains completion_help as its third parameter after case_sensitive, defaulting to None. It may be passed positionally or by keyword. A non-None value must be a collections.abc.Mapping; otherwise construction raises TypeError(\"completion_help must be a mapping, got <type>.\") where <type> is type(completion_help).__name__. The public attribute Choice.completion_help is always a dict: {} when the argument is omitted or None, otherwise a shallow copy of the supplied mapping."
+    },
+    {
+      "id": "R2",
+      "title": "Validate completion_help entries",
+      "text": "Every completion_help key must be present in self.choices by equality (key in self.choices); keys are not normalized. Every value must be a str, including the empty string. Invalid entries raise ValueError at construction. Entries are checked in mapping iteration order, reporting the first invalid entry; for one entry, key membership is checked before value type. Unknown key: ValueError(\"completion_help key <key!r> is not one of the choices.\"). Non-string description: ValueError(\"completion_help value for <key!r> must be a string, got <type>.\") where <type> is type(description).__name__."
+    },
+    {
+      "id": "R3",
+      "title": "Attach descriptions to shell completion items",
+      "text": "Choice.shell_complete continues to return only choices whose normalized value matches incomplete. For each returned matching choice that has an entry in completion_help, return CompletionItem(normalized_value, help=description), where normalized_value is exactly the string produced by normalize_choice(choice, ctx) today. CompletionItem.type remains the default \"plain\", and item order remains the original choices order."
+    },
+    {
+      "id": "R4",
+      "title": "Choices without descriptions are unchanged",
+      "text": "For a matching choice with no completion_help entry, return CompletionItem(normalized_value) so item.help is None, as before. This applies when completion_help is omitted, None, or an empty mapping. An empty-string description is still a description, so item.help is \"\" rather than None."
+    },
+    {
+      "id": "R5",
+      "title": "Look up help by original choice",
+      "text": "Descriptions are selected using the original object from self.choices, not the normalized string. For Choice([\"Foo\"], case_sensitive=False, completion_help={\"Foo\": \"desc\"}), completion returns CompletionItem(\"foo\", help=\"desc\"). A completion_help key of \"foo\" is invalid for that Choice because it is not present in choices. Normalization, conversion, matching, and returned completion values remain unchanged."
+    },
+    {
+      "id": "R6",
+      "title": "No other Choice behavior changes",
+      "text": "completion_help is metadata only. It must not change get_metavar, get_missing_message, normalize_choice, convert, __repr__, parsing, validation messages, or help records. Choice.to_info_dict() must not include completion_help and must have the same output as before."
+    }
+  ]
+}

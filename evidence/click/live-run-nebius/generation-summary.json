@@ -1,0 +1,13 @@
+{
+  "accepted": [
+    "click-truecolor-style-support",
+    "click-choice-completion-descriptions"
+  ],
+  "failed": [],
+  "usage": {
+    "input_tokens": 78226,
+    "output_tokens": 198931,
+    "total_tokens": 277157,
+    "reasoning_chars": 698964
+  }
+}

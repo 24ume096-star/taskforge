@@ -1,0 +1,466 @@
+{
+  "task_id": "click-option-constraints",
+  "verdict": "accepted",
+  "backend": "docker",
+  "validated_at": "2026-12-02T14:01:29+0000",
+  "duration_sec": 140.47,
+  "gates": [
+    {
+      "name": "structure",
+      "status": "pass",
+      "detail": "blueprint complete",
+      "data": {}
+    },
+    {
+      "name": "patch",
+      "status": "pass",
+      "detail": "touches 3 files (1 source), no tests",
+      "data": {
+        "files": [
+          "CHANGES.md",
+          "docs/options.md",
+          "src/click/core.py"
+        ],
+        "source_files": [
+          "src/click/core.py"
+        ]
+      }
+    },
+    {
+      "name": "novelty",
+      "status": "pass",
+      "detail": "novel: identifiers conflicts_with checked against origin/main @ 08b803cf32ce",
+      "data": {
+        "upstream_ref": "origin/main",
+        "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "verdict": "novel",
+        "identifiers": [
+          {
+            "identifier": "conflicts_with",
+            "status": "novel",
+            "base_hits": 0,
+            "upstream_hits": 0,
+            "upstream_examples": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "traceability",
+      "status": "pass",
+      "detail": "26 tests trace to 10 requirements; every requirement is tested",
+      "data": {
+        "tests": 26,
+        "requirements": 10,
+        "coverage": {
+          "R1": [
+            "test_attributes_default_to_empty_tuples",
+            "test_attributes_store_tuples_of_names",
+            "test_decorator_passes_constraints",
+            "test_flag_spelling_is_not_a_name"
+          ],
+          "R2": [
+            "test_no_constraint_triggered",
+            "test_explicit_false_flag_counts_as_set",
+            "test_conflict_from_environment_variable",
+            "test_conflict_from_default_map",
+            "test_default_value_does_not_count",
+            "test_requires_satisfied_by_environment",
+            "test_requires_not_satisfied_by_plain_default",
+            "test_requires_satisfied_by_prompt"
+          ],
+          "R3": [
+            "test_conflict_on_command_line",
+            "test_conflict_reported_when_declared_on_one_side",
+            "test_explicit_false_flag_counts_as_set",
+            "test_conflict_from_environment_variable",
+            "test_conflict_from_default_map",
+            "test_constraint_on_unset_option_is_ignored",
+            "test_callback_not_called_on_violation",
+            "test_valid_combinations_pass"
+          ],
+          "R4": [
+            "test_requires_missing",
+            "test_requires_satisfied",
+            "test_requires_satisfied_by_environment",
+            "test_requires_not_satisfied_by_plain_default",
+            "test_requires_satisfied_by_prompt",
+            "test_constraint_on_unset_option_is_ignored",
+            "test_valid_combinations_pass"
+          ],
+          "R5": [
+            "test_conflict_on_command_line",
+            "test_requires_missing"
+          ],
+          "R6": [
+            "test_multiple_names_and_first_violation",
+            "test_processing_errors_come_first"
+          ],
+          "R7": [
+            "test_help_still_works"
+          ],
+          "R8": [
+            "test_unknown_name_raises_type_error",
+            "test_argument_name_is_not_an_option",
+            "test_flag_spelling_is_not_a_name"
+          ],
+          "R9": [
+            "test_resilient_parsing_skips_checks"
+          ],
+          "R10": [
+            "test_group_options_are_checked"
+          ]
+        },
+        "untagged_tests": [],
+        "unknown_tags": {},
+        "uncovered_requirements": []
+      }
+    },
+    {
+      "name": "instruction",
+      "status": "pass",
+      "detail": "797 words, all 10 requirements described, no leakage",
+      "data": {
+        "chars": 5308,
+        "words": 797,
+        "requirements_described": 10,
+        "solution_lines_in_instruction": [
+          "@click.option(\"--password\", requires=\"user\")",
+          "def export(as_json, yaml, password, user):"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "hidden-reqs",
+      "status": "pass",
+      "detail": "all 22 asserted text fragments are specified or pre-existing",
+      "data": {
+        "fragments_checked": 22,
+        "unexplained": []
+      }
+    },
+    {
+      "name": "oracle-staging",
+      "status": "pass",
+      "detail": "28 feature tests pass, 2434/2434 regression tests pass with the reference solution",
+      "data": {
+        "feature_tests": [
+          "tests/test_taskforge_option_constraints.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_option_constraints.py::test_attributes_default_to_empty_tuples",
+          "tests/test_taskforge_option_constraints.py::test_attributes_store_tuples_of_names",
+          "tests/test_taskforge_option_constraints.py::test_callback_not_called_on_violation",
+          "tests/test_taskforge_option_constraints.py::test_conflict_from_default_map",
+          "tests/test_taskforge_option_constraints.py::test_conflict_from_environment_variable",
+          "tests/test_taskforge_option_constraints.py::test_conflict_on_command_line",
+          "tests/test_taskforge_option_constraints.py::test_conflict_reported_when_declared_on_one_side",
+          "tests/test_taskforge_option_constraints.py::test_constraint_on_unset_option_is_ignored",
+          "tests/test_taskforge_option_constraints.py::test_decorator_passes_constraints",
+          "tests/test_taskforge_option_constraints.py::test_default_value_does_not_count",
+          "tests/test_taskforge_option_constraints.py::test_explicit_false_flag_counts_as_set",
+          "tests/test_taskforge_option_constraints.py::test_flag_spelling_is_not_a_name",
+          "tests/test_taskforge_option_constraints.py::test_group_options_are_checked",
+          "tests/test_taskforge_option_constraints.py::test_help_still_works",
+          "tests/test_taskforge_option_constraints.py::test_multiple_names_and_first_violation",
+          "tests/test_taskforge_option_constraints.py::test_no_constraint_triggered",
+          "tests/test_taskforge_option_constraints.py::test_processing_errors_come_first",
+          "tests/test_taskforge_option_constraints.py::test_requires_missing",
+          "tests/test_taskforge_option_constraints.py::test_requires_not_satisfied_by_plain_default",
+          "tests/test_taskforge_option_constraints.py::test_requires_satisfied",
+          "tests/test_taskforge_option_constraints.py::test_requires_satisfied_by_environment",
+          "tests/test_taskforge_option_constraints.py::test_requires_satisfied_by_prompt",
+          "tests/test_taskforge_option_constraints.py::test_resilient_parsing_skips_checks",
+          "tests/test_taskforge_option_constraints.py::test_unknown_name_raises_type_error",
+          "tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args0]",
+          "tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args1]",
+          "tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args2]"
+        ]
+      }
+    },
+    {
+      "name": "nop-staging",
+      "status": "pass",
+      "detail": "28 feature tests fail without the solution; regressions 2434/2434 pass",
+      "data": {
+        "demoted": [],
+        "collect_errors": 0
+      }
+    },
+    {
+      "name": "package",
+      "status": "pass",
+      "detail": "wrote /home/ayu/taskforge/tasks/click/click-option-constraints (sha256 02a5a4ca4166, difficulty medium)",
+      "data": {
+        "task_dir": "/home/ayu/taskforge/tasks/click/click-option-constraints",
+        "content_sha256": "02a5a4ca41662f2f83830fa69036c33cbedc333747e6af02f3fd12492fe379fd",
+        "difficulty": "medium",
+        "difficulty_heuristic": "medium",
+        "difficulty_score": 3.67,
+        "patch": {
+          "files": [
+            "CHANGES.md",
+            "docs/options.md",
+            "src/click/core.py"
+          ],
+          "source_files": [
+            "src/click/core.py"
+          ],
+          "lines_added": 127,
+          "lines_removed": 0,
+          "source_lines_added": 87
+        },
+        "fail_to_pass": 28,
+        "pass_to_pass": 2434
+      }
+    },
+    {
+      "name": "nop",
+      "status": "pass",
+      "detail": "reward 0.0 (expected 0.0)",
+      "data": {}
+    },
+    {
+      "name": "oracle",
+      "status": "pass",
+      "detail": "reward 1.0 (expected 1.0)",
+      "data": {}
+    },
+    {
+      "name": "flake",
+      "status": "pass",
+      "detail": "3 oracle and 2 nop runs: identical outcomes for 2462 tests",
+      "data": {
+        "rewards": {
+          "nop": [
+            0.0,
+            0.0
+          ],
+          "oracle": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "determinism",
+      "status": "pass",
+      "detail": "re-packaging is byte-identical",
+      "data": {}
+    },
+    {
+      "name": "mutation",
+      "status": "pass",
+      "detail": "score 100%: 29 killed (29 by the feature tests alone), 0 survived of 29 mutants (threshold 70%)",
+      "data": {}
+    }
+  ],
+  "package": {
+    "task_dir": "/home/ayu/taskforge/tasks/click/click-option-constraints",
+    "content_sha256": "02a5a4ca41662f2f83830fa69036c33cbedc333747e6af02f3fd12492fe379fd",
+    "difficulty": "medium",
+    "difficulty_heuristic": "medium",
+    "difficulty_score": 3.67,
+    "patch": {
+      "files": [
+        "CHANGES.md",
+        "docs/options.md",
+        "src/click/core.py"
+      ],
+      "source_files": [
+        "src/click/core.py"
+      ],
+      "lines_added": 127,
+      "lines_removed": 0,
+      "source_lines_added": 87
+    },
+    "fail_to_pass": 28,
+    "pass_to_pass": 2434
+  },
+  "runs": {
+    "oracle-staging": {
+      "mode": "oracle-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 12.94,
+      "error": null
+    },
+    "nop-staging": {
+      "mode": "nop-staging",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 0,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 14.25,
+      "error": null
+    },
+    "nop": {
+      "mode": "nop",
+      "reward": 0.0,
+      "fail_to_pass": {
+        "passed": 0,
+        "total": 28,
+        "failed": [
+          "tests/test_taskforge_option_constraints.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_option_constraints.py::test_attributes_default_to_empty_tuples",
+          "tests/test_taskforge_option_constraints.py::test_attributes_store_tuples_of_names",
+          "tests/test_taskforge_option_constraints.py::test_callback_not_called_on_violation",
+          "tests/test_taskforge_option_constraints.py::test_conflict_from_default_map",
+          "tests/test_taskforge_option_constraints.py::test_conflict_from_environment_variable",
+          "tests/test_taskforge_option_constraints.py::test_conflict_on_command_line",
+          "tests/test_taskforge_option_constraints.py::test_conflict_reported_when_declared_on_one_side",
+          "tests/test_taskforge_option_constraints.py::test_constraint_on_unset_option_is_ignored",
+          "tests/test_taskforge_option_constraints.py::test_decorator_passes_constraints",
+          "tests/test_taskforge_option_constraints.py::test_default_value_does_not_count",
+          "tests/test_taskforge_option_constraints.py::test_explicit_false_flag_counts_as_set",
+          "tests/test_taskforge_option_constraints.py::test_flag_spelling_is_not_a_name",
+          "tests/test_taskforge_option_constraints.py::test_group_options_are_checked",
+          "tests/test_taskforge_option_constraints.py::test_help_still_works",
+          "tests/test_taskforge_option_constraints.py::test_multiple_names_and_first_violation",
+          "tests/test_taskforge_option_constraints.py::test_no_constraint_triggered",
+          "tests/test_taskforge_option_constraints.py::test_processing_errors_come_first",
+          "tests/test_taskforge_option_constraints.py::test_requires_missing",
+          "tests/test_taskforge_option_constraints.py::test_requires_not_satisfied_by_plain_default",
+          "tests/test_taskforge_option_constraints.py::test_requires_satisfied",
+          "tests/test_taskforge_option_constraints.py::test_requires_satisfied_by_environment",
+          "tests/test_taskforge_option_constraints.py::test_requires_satisfied_by_prompt",
+          "tests/test_taskforge_option_constraints.py::test_resilient_parsing_skips_checks",
+          "tests/test_taskforge_option_constraints.py::test_unknown_name_raises_type_error",
+          "tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args0]",
+          "tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args1]",
+          "tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args2]"
+        ]
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 15.58,
+      "error": null
+    },
+    "oracle": {
+      "mode": "oracle",
+      "reward": 1.0,
+      "fail_to_pass": {
+        "passed": 28,
+        "total": 28,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "passed": 2434,
+        "total": 2434,
+        "failed": []
+      },
+      "collect_errors": 0,
+      "duration_sec": 12.38,
+      "error": null
+    }
+  },
+  "fail_to_pass": [
+    "tests/test_taskforge_option_constraints.py::test_argument_name_is_not_an_option",
+    "tests/test_taskforge_option_constraints.py::test_attributes_default_to_empty_tuples",
+    "tests/test_taskforge_option_constraints.py::test_attributes_store_tuples_of_names",
+    "tests/test_taskforge_option_constraints.py::test_callback_not_called_on_violation",
+    "tests/test_taskforge_option_constraints.py::test_conflict_from_default_map",
+    "tests/test_taskforge_option_constraints.py::test_conflict_from_environment_variable",
+    "tests/test_taskforge_option_constraints.py::test_conflict_on_command_line",
+    "tests/test_taskforge_option_constraints.py::test_conflict_reported_when_declared_on_one_side",
+    "tests/test_taskforge_option_constraints.py::test_constraint_on_unset_option_is_ignored",
+    "tests/test_taskforge_option_constraints.py::test_decorator_passes_constraints",
+    "tests/test_taskforge_option_constraints.py::test_default_value_does_not_count",
+    "tests/test_taskforge_option_constraints.py::test_explicit_false_flag_counts_as_set",
+    "tests/test_taskforge_option_constraints.py::test_flag_spelling_is_not_a_name",
+    "tests/test_taskforge_option_constraints.py::test_group_options_are_checked",
+    "tests/test_taskforge_option_constraints.py::test_help_still_works",
+    "tests/test_taskforge_option_constraints.py::test_multiple_names_and_first_violation",
+    "tests/test_taskforge_option_constraints.py::test_no_constraint_triggered",
+    "tests/test_taskforge_option_constraints.py::test_processing_errors_come_first",
+    "tests/test_taskforge_option_constraints.py::test_requires_missing",
+    "tests/test_taskforge_option_constraints.py::test_requires_not_satisfied_by_plain_default",
+    "tests/test_taskforge_option_constraints.py::test_requires_satisfied",
+    "tests/test_taskforge_option_constraints.py::test_requires_satisfied_by_environment",
+    "tests/test_taskforge_option_constraints.py::test_requires_satisfied_by_prompt",
+    "tests/test_taskforge_option_constraints.py::test_resilient_parsing_skips_checks",
+    "tests/test_taskforge_option_constraints.py::test_unknown_name_raises_type_error",
+    "tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args0]",
+    "tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args1]",
+    "tests/test_taskforge_option_constraints.py::test_valid_combinations_pass[args2]"
+  ],
+  "extra_pass_to_pass": [],
+  "mutation": {
+    "status": "ok",
+    "generated": 29,
+    "executed": 29,
+    "killed": 29,
+    "survived": 0,
+    "errors": 0,
+    "score": 1.0,
+    "feature_test_score": 1.0,
+    "killed_by_feature_tests": 29,
+    "by_operator": {
+      "compare-flip": {
+        "killed": 4,
+        "survived": 0,
+        "error": 0
+      },
+      "condition-negate": {
+        "killed": 8,
+        "survived": 0,
+        "error": 0
+      },
+      "return-none": {
+        "killed": 4,
+        "survived": 0,
+        "error": 0
+      },
+      "not-removal": {
+        "killed": 3,
+        "survived": 0,
+        "error": 0
+      },
+      "call-removal": {
+        "killed": 2,
+        "survived": 0,
+        "error": 0
+      },
+      "boolop-swap": {
+        "killed": 4,
+        "survived": 0,
+        "error": 0
+      },
+      "raise-removal": {
+        "killed": 3,
+        "survived": 0,
+        "error": 0
+      },
+      "continue-to-break": {
+        "killed": 1,
+        "survived": 0,
+        "error": 0
+      }
+    },
+    "survivors": [],
+    "duration_sec": 31.58
+  }
+}

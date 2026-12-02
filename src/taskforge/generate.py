@@ -24,7 +24,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-from taskforge import analysis, gitops, lints, taxonomy
+from taskforge import analysis, gitops, grounding, lints, taxonomy
 from taskforge.blueprint import Blueprint, Spec
 from taskforge.capture import capture_blueprint
 from taskforge.config import Profile
@@ -322,7 +322,14 @@ def write_tests(ctx: GenerationContext, spec: dict[str, Any], instruction: str, 
     return content.rstrip() + "\n"
 
 
-def review_instruction(ctx: GenerationContext, instruction: str, tests: str) -> tuple[str, list[dict]]:
+def review_instruction(ctx: GenerationContext, instruction: str, tests: str,
+                       task_id: str = "") -> tuple[str, list[dict]]:
+    """Review the instruction against the hidden tests and revise it.
+
+    Claims the reviewer makes about today's behaviour are executed on the base
+    commit first (see taskforge.grounding): an issue whose claim is false is
+    dropped, and every measured result reaches the reviser as a fact.
+    """
     profile = ctx.profile
     response = ctx.llm.complete(system=system_prompt(profile),
                                 prompt=render("review", instruction=instruction, tests=tests),
@@ -331,9 +338,19 @@ def review_instruction(ctx: GenerationContext, instruction: str, tests: str) -> 
     issues = verdict.get("issues", []) if isinstance(verdict, dict) else []
     if not issues or verdict.get("verdict") == "clear":
         return instruction, []
+    issues, refuted, facts = grounding.ground_issues(ctx.local, profile, issues)
+    if refuted:
+        ctx.note(task_id, "review", "refuted", "; ".join(
+            f"{issue.get('test', '?')}: " + ", ".join(
+                f"`{c['code']}` claimed {c['expect']!r}, actually {c['actual']}"
+                for c in issue["base_claims"] if c["holds"] is False)
+            for issue in refuted))
+    if not issues:
+        return instruction, []
     response = ctx.llm.complete(
         system=system_prompt(profile),
-        prompt=render("revise_instruction", issues=json.dumps(issues, indent=1), instruction=instruction),
+        prompt=render("revise_instruction", issues=json.dumps(issues, indent=1), instruction=instruction,
+                      facts=grounding.render_facts(facts)),
         stage="revise", max_tokens=24000,
     )
     return extract_instruction(response.text), issues
@@ -414,7 +431,7 @@ def generate_task(ctx: GenerationContext, proposal: dict[str, Any]) -> Blueprint
         tests = write_tests(ctx, spec, instruction, patch, touched, feedback=feedback, current=tests)
         rounds["tests"] += 1
 
-    revised, issues = review_instruction(ctx, instruction, tests)
+    revised, issues = review_instruction(ctx, instruction, tests, task_id=task_id)
     if issues:
         rounds["review"] += 1
         instruction = revised

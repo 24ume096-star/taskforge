@@ -1,0 +1,433 @@
+{
+  "status": "ok",
+  "generated": 19,
+  "executed": 19,
+  "killed": 19,
+  "survived": 0,
+  "errors": 0,
+  "score": 1.0,
+  "feature_test_score": 1.0,
+  "killed_by_feature_tests": 19,
+  "by_operator": {
+    "call-removal": {
+      "killed": 3,
+      "survived": 0,
+      "error": 0
+    },
+    "boolop-swap": {
+      "killed": 3,
+      "survived": 0,
+      "error": 0
+    },
+    "compare-flip": {
+      "killed": 4,
+      "survived": 0,
+      "error": 0
+    },
+    "condition-negate": {
+      "killed": 2,
+      "survived": 0,
+      "error": 0
+    },
+    "not-removal": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    },
+    "int-change": {
+      "killed": 3,
+      "survived": 0,
+      "error": 0
+    },
+    "raise-removal": {
+      "killed": 2,
+      "survived": 0,
+      "error": 0
+    },
+    "augassign-swap": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    }
+  },
+  "survivors": [],
+  "mutants": [
+    {
+      "id": "exceptions:379:8:call-removal",
+      "file": "src/click/exceptions.py",
+      "line": 379,
+      "operator": "call-removal",
+      "original": "super().__init__(message)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_confirmation_mismatch_counts",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count",
+        "test_gives_up_after_max_attempts",
+        "test_hidden_input_limit"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:257:7:boolop-swap",
+      "file": "src/click/termui.py",
+      "line": 257,
+      "operator": "boolop-swap",
+      "original": "max_attempts is not None and (\n        isinstance(max_attempts, bool)\n        or not isinstance(max_attempts, int)\n        or max_attempts < 1\n    )",
+      "replacement": "(max_attempts is not None or (isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or max_attempts < 1))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_blank_input_does_not_count",
+        "test_confirmation_mismatch_counts",
+        "test_confirmed_value_within_limit",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:257:7:compare-flip",
+      "file": "src/click/termui.py",
+      "line": 257,
+      "operator": "compare-flip",
+      "original": "max_attempts is not None",
+      "replacement": "(max_attempts is None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_invalid_max_attempts[-1]",
+        "test_invalid_max_attempts[0]",
+        "test_invalid_max_attempts[1.5]",
+        "test_invalid_max_attempts[3]",
+        "test_invalid_max_attempts[True]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:257:7:condition-negate",
+      "file": "src/click/termui.py",
+      "line": 257,
+      "operator": "condition-negate",
+      "original": "max_attempts is not None and (\n        isinstance(max_attempts, bool)\n        or not isinstance(max_attempts, int)\n        or max_attempts < 1\n    )",
+      "replacement": "(not (max_attempts is not None and (\n        isinstance(max_attempts, bool)\n        or not isinstance(max_attempts, int)\n        or max_attempts < 1\n    )))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_blank_input_does_not_count",
+        "test_confirmation_mismatch_counts",
+        "test_confirmed_value_within_limit",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:258:8:boolop-swap",
+      "file": "src/click/termui.py",
+      "line": 258,
+      "operator": "boolop-swap",
+      "original": "isinstance(max_attempts, bool)\n        or not isinstance(max_attempts, int)\n        or max_attempts < 1",
+      "replacement": "(isinstance(max_attempts, bool) and (not isinstance(max_attempts, int)) and (max_attempts < 1))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_invalid_max_attempts[-1]",
+        "test_invalid_max_attempts[0]",
+        "test_invalid_max_attempts[1.5]",
+        "test_invalid_max_attempts[3]",
+        "test_invalid_max_attempts[True]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:259:11:not-removal",
+      "file": "src/click/termui.py",
+      "line": 259,
+      "operator": "not-removal",
+      "original": "not isinstance(max_attempts, int)",
+      "replacement": "(isinstance(max_attempts, int))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_blank_input_does_not_count",
+        "test_confirmation_mismatch_counts",
+        "test_confirmed_value_within_limit",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:260:11:compare-flip",
+      "file": "src/click/termui.py",
+      "line": 260,
+      "operator": "compare-flip",
+      "original": "max_attempts < 1",
+      "replacement": "(max_attempts >= 1)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_blank_input_does_not_count",
+        "test_confirmation_mismatch_counts",
+        "test_confirmed_value_within_limit",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:260:26:int-change",
+      "file": "src/click/termui.py",
+      "line": 260,
+      "operator": "int-change",
+      "original": "1",
+      "replacement": "2",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_default_counts_as_an_answer",
+        "test_password_option_limit",
+        "test_single_attempt"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:262:8:raise-removal",
+      "file": "src/click/termui.py",
+      "line": 262,
+      "operator": "raise-removal",
+      "original": "raise ValueError(\"max_attempts must be a positive integer.\")",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_invalid_max_attempts[-1]",
+        "test_invalid_max_attempts[0]",
+        "test_invalid_max_attempts[1.5]",
+        "test_invalid_max_attempts[3]",
+        "test_invalid_max_attempts[True]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:264:15:int-change",
+      "file": "src/click/termui.py",
+      "line": 264,
+      "operator": "int-change",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_blank_input_does_not_count",
+        "test_confirmation_mismatch_counts",
+        "test_confirmed_value_within_limit",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:268:20:int-change",
+      "file": "src/click/termui.py",
+      "line": 268,
+      "operator": "int-change",
+      "original": "1",
+      "replacement": "2",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_blank_input_does_not_count",
+        "test_confirmation_mismatch_counts",
+        "test_confirmed_value_within_limit",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:268:8:augassign-swap",
+      "file": "src/click/termui.py",
+      "line": 268,
+      "operator": "augassign-swap",
+      "original": "failures += 1",
+      "replacement": "failures -= 1",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_confirmation_mismatch_counts",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count",
+        "test_exception_raised_from_prompt",
+        "test_gives_up_after_max_attempts"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:270:11:boolop-swap",
+      "file": "src/click/termui.py",
+      "line": 270,
+      "operator": "boolop-swap",
+      "original": "max_attempts is not None and failures >= max_attempts",
+      "replacement": "(max_attempts is not None or failures >= max_attempts)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_blank_input_does_not_count",
+        "test_confirmation_mismatch_counts",
+        "test_confirmed_value_within_limit",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:270:11:compare-flip",
+      "file": "src/click/termui.py",
+      "line": 270,
+      "operator": "compare-flip",
+      "original": "max_attempts is not None",
+      "replacement": "(max_attempts is None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_confirmation_mismatch_counts",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count",
+        "test_exception_raised_from_prompt",
+        "test_gives_up_after_max_attempts"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:270:11:condition-negate",
+      "file": "src/click/termui.py",
+      "line": 270,
+      "operator": "condition-negate",
+      "original": "max_attempts is not None and failures >= max_attempts",
+      "replacement": "(not (max_attempts is not None and failures >= max_attempts))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_blank_input_does_not_count",
+        "test_confirmation_mismatch_counts",
+        "test_confirmed_value_within_limit",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:270:40:compare-flip",
+      "file": "src/click/termui.py",
+      "line": 270,
+      "operator": "compare-flip",
+      "original": "failures >= max_attempts",
+      "replacement": "(failures < max_attempts)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_blank_input_does_not_count",
+        "test_confirmation_mismatch_counts",
+        "test_confirmed_value_within_limit",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:271:12:raise-removal",
+      "file": "src/click/termui.py",
+      "line": 271,
+      "operator": "raise-removal",
+      "original": "raise TooManyAttempts(max_attempts)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_confirmation_mismatch_counts",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count",
+        "test_exception_raised_from_prompt",
+        "test_gives_up_after_max_attempts"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:302:12:call-removal",
+      "file": "src/click/termui.py",
+      "line": 302,
+      "operator": "call-removal",
+      "original": "count_failure()",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_custom_value_proc_errors_count",
+        "test_exception_raised_from_prompt",
+        "test_gives_up_after_max_attempts",
+        "test_hidden_input_limit"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:314:8:call-removal",
+      "file": "src/click/termui.py",
+      "line": 314,
+      "operator": "call-removal",
+      "original": "count_failure()",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_confirmation_mismatch_counts",
+        "test_conversion_and_confirmation_failures_add_up",
+        "test_password_option_limit"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    }
+  ],
+  "duration_sec": 19.84
+}

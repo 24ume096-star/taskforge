@@ -1,0 +1,62 @@
+[
+  {
+    "id": "truecolor-style-support",
+    "title": "24-bit color support in style and secho",
+    "summary": "`style()` and `secho()` accept RGB triples and `#RRGGBB` strings for foreground and background colors, emitting 24-bit ANSI sequences. Users can render exact colors instead of approximating them with 256-color indexes.",
+    "taxonomy": {
+      "subsystem": "terminal-output",
+      "change_kind": "extend-existing-api",
+      "interaction": "stdout-stderr",
+      "rule_type": "formatting"
+    },
+    "new_identifiers": [],
+    "touched_files": [
+      "src/click/termui.py"
+    ],
+    "requirements": [
+      "R1: fg and bg accept a 3-item tuple/list of ints 0-255 or a case-insensitive '#RRGGBB' string.",
+      "R2: RGB foreground emits ESC[38;2;R;G;Bm and background emits ESC[48;2;R;G;Bm.",
+      "R3: Components outside 0-255, wrong tuple length, or malformed hex raise ValueError naming the bad color.",
+      "R4: Named colors, 256-color integers, and all existing style flags produce unchanged escape sequences.",
+      "R5: style() validates and formats RGB colors before combining them with bold, dim, underline, and other flags.",
+      "R6: secho() forwards RGB fg/bg through style(), and unstyle() strips the generated sequences."
+    ],
+    "estimated_loc": 80,
+    "screening": {
+      "taxonomy_problems": [],
+      "novelty": "inconclusive",
+      "accepted": true
+    }
+  },
+  {
+    "id": "choice-completion-descriptions",
+    "title": "Choice completion descriptions",
+    "summary": "`Choice` accepts a `completion_help` mapping from choice values to descriptions, and its shell completions include that help. Users get self-documenting completions for enum-like options without changing parsing or help screens.",
+    "taxonomy": {
+      "subsystem": "shell-completion",
+      "change_kind": "extend-existing-api",
+      "interaction": "shell-integration",
+      "rule_type": "formatting"
+    },
+    "new_identifiers": [
+      "Choice.completion_help"
+    ],
+    "touched_files": [
+      "src/click/types.py"
+    ],
+    "requirements": [
+      "R1: Choice accepts completion_help=None; it must be a mapping from choices in the Choice to strings.",
+      "R2: Keys not present in choices or non-string descriptions raise ValueError at construction.",
+      "R3: shell_complete returns CompletionItem(value, help=description) for each choice with a description.",
+      "R4: Choices without a description get CompletionItem(value) with help=None, as before.",
+      "R5: Lookup uses the original choice object, so case-insensitive conversion and returned values are unchanged.",
+      "R6: completion_help does not alter get_metavar, get_missing_message, convert, or help-record output."
+    ],
+    "estimated_loc": 60,
+    "screening": {
+      "taxonomy_problems": [],
+      "novelty": "novel",
+      "accepted": true
+    }
+  }
+]

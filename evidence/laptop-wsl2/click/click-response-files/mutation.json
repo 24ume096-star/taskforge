@@ -1,0 +1,679 @@
+{
+  "status": "ok",
+  "generated": 32,
+  "executed": 32,
+  "killed": 32,
+  "survived": 0,
+  "errors": 0,
+  "score": 1.0,
+  "feature_test_score": 1.0,
+  "killed_by_feature_tests": 32,
+  "by_operator": {
+    "int-change": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    },
+    "bool-flip": {
+      "killed": 2,
+      "survived": 0,
+      "error": 0
+    },
+    "boolop-swap": {
+      "killed": 4,
+      "survived": 0,
+      "error": 0
+    },
+    "condition-negate": {
+      "killed": 7,
+      "survived": 0,
+      "error": 0
+    },
+    "not-removal": {
+      "killed": 4,
+      "survived": 0,
+      "error": 0
+    },
+    "compare-flip": {
+      "killed": 4,
+      "survived": 0,
+      "error": 0
+    },
+    "call-removal": {
+      "killed": 5,
+      "survived": 0,
+      "error": 0
+    },
+    "continue-to-break": {
+      "killed": 2,
+      "survived": 0,
+      "error": 0
+    },
+    "raise-removal": {
+      "killed": 2,
+      "survived": 0,
+      "error": 0
+    },
+    "return-none": {
+      "killed": 1,
+      "survived": 0,
+      "error": 0
+    }
+  },
+  "survivors": [],
+  "mutants": [
+    {
+      "id": "core:129:23:int-change",
+      "file": "src/click/core.py",
+      "line": 129,
+      "operator": "int-change",
+      "original": "2",
+      "replacement": "3",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_custom_prefix",
+        "test_escape_inside_file",
+        "test_escaped_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:131:14:bool-flip",
+      "file": "src/click/core.py",
+      "line": 131,
+      "operator": "bool-flip",
+      "original": "False",
+      "replacement": "True",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:138:16:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 138,
+      "operator": "boolop-swap",
+      "original": "literal\n                or not isinstance(arg, str)\n                or arg == prefix\n                or not arg.startswith(prefix)",
+      "replacement": "(literal and (not isinstance(arg, str)) and (arg == prefix) and (not arg.startswith(prefix)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:138:16:condition-negate",
+      "file": "src/click/core.py",
+      "line": 138,
+      "operator": "condition-negate",
+      "original": "literal\n                or not isinstance(arg, str)\n                or arg == prefix\n                or not arg.startswith(prefix)",
+      "replacement": "(not (literal\n                or not isinstance(arg, str)\n                or arg == prefix\n                or not arg.startswith(prefix)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:139:19:not-removal",
+      "file": "src/click/core.py",
+      "line": 139,
+      "operator": "not-removal",
+      "original": "not isinstance(arg, str)",
+      "replacement": "(isinstance(arg, str))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:140:19:compare-flip",
+      "file": "src/click/core.py",
+      "line": 140,
+      "operator": "compare-flip",
+      "original": "arg == prefix",
+      "replacement": "(arg != prefix)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:141:19:not-removal",
+      "file": "src/click/core.py",
+      "line": 141,
+      "operator": "not-removal",
+      "original": "not arg.startswith(prefix)",
+      "replacement": "(arg.startswith(prefix))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:143:19:compare-flip",
+      "file": "src/click/core.py",
+      "line": 143,
+      "operator": "compare-flip",
+      "original": "arg == \"--\"",
+      "replacement": "(arg != '--')",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_basic_expansion",
+        "test_custom_prefix",
+        "test_direct_recursion",
+        "test_empty_file_contributes_nothing",
+        "test_escape_inside_file"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:143:19:condition-negate",
+      "file": "src/click/core.py",
+      "line": 143,
+      "operator": "condition-negate",
+      "original": "arg == \"--\"",
+      "replacement": "(not (arg == \"--\"))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_basic_expansion",
+        "test_custom_prefix",
+        "test_direct_recursion",
+        "test_empty_file_contributes_nothing",
+        "test_escape_inside_file"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:144:30:bool-flip",
+      "file": "src/click/core.py",
+      "line": 144,
+      "operator": "bool-flip",
+      "original": "True",
+      "replacement": "False",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_double_dash_from_file_stops_expansion",
+        "test_double_dash_stops_expansion"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:146:16:call-removal",
+      "file": "src/click/core.py",
+      "line": 146,
+      "operator": "call-removal",
+      "original": "result.append(arg)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:147:16:continue-to-break",
+      "file": "src/click/core.py",
+      "line": 147,
+      "operator": "continue-to-break",
+      "original": "continue",
+      "replacement": "break",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:149:15:condition-negate",
+      "file": "src/click/core.py",
+      "line": 149,
+      "operator": "condition-negate",
+      "original": "arg.startswith(escaped)",
+      "replacement": "(not (arg.startswith(escaped)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:150:16:call-removal",
+      "file": "src/click/core.py",
+      "line": 150,
+      "operator": "call-removal",
+      "original": "result.append(arg[len(prefix) :])",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_custom_prefix",
+        "test_escape_inside_file",
+        "test_escaped_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:151:16:continue-to-break",
+      "file": "src/click/core.py",
+      "line": 151,
+      "operator": "continue-to-break",
+      "original": "continue",
+      "replacement": "break",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_custom_prefix",
+        "test_escaped_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:156:15:compare-flip",
+      "file": "src/click/core.py",
+      "line": 156,
+      "operator": "compare-flip",
+      "original": "key in chain",
+      "replacement": "(key not in chain)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:156:15:condition-negate",
+      "file": "src/click/core.py",
+      "line": 156,
+      "operator": "condition-negate",
+      "original": "key in chain",
+      "replacement": "(not (key in chain))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:157:16:raise-removal",
+      "file": "src/click/core.py",
+      "line": 157,
+      "operator": "raise-removal",
+      "original": "raise UsageError(\n                    _(\"Response file {path!r} is included recursively.\").format(\n                        path=path\n                    ),\n                    ctx=ctx,\n               ...",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_direct_recursion",
+        "test_indirect_recursion"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:168:19:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 168,
+      "operator": "boolop-swap",
+      "original": "isinstance(e, OSError) and e.strerror",
+      "replacement": "(isinstance(e, OSError) or e.strerror)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_invalid_utf8_is_an_error"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:168:19:condition-negate",
+      "file": "src/click/core.py",
+      "line": 168,
+      "operator": "condition-negate",
+      "original": "isinstance(e, OSError) and e.strerror",
+      "replacement": "(not (isinstance(e, OSError) and e.strerror))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_invalid_utf8_is_an_error"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:173:16:raise-removal",
+      "file": "src/click/core.py",
+      "line": 173,
+      "operator": "raise-removal",
+      "original": "raise UsageError(\n                    _(\"Could not read response file {path!r}: {reason}\").format(\n                        path=path, reason=reason\n                    ),\n                    ctx=ctx,\n...",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_directory_is_an_error",
+        "test_invalid_utf8_is_an_error",
+        "test_missing_file"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:185:19:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 185,
+      "operator": "boolop-swap",
+      "original": "line and not line.startswith(\"#\")",
+      "replacement": "(line or not line.startswith('#'))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_blank_lines_and_comments_are_skipped"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:185:19:condition-negate",
+      "file": "src/click/core.py",
+      "line": 185,
+      "operator": "condition-negate",
+      "original": "line and not line.startswith(\"#\")",
+      "replacement": "(not (line and not line.startswith(\"#\")))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:185:28:not-removal",
+      "file": "src/click/core.py",
+      "line": 185,
+      "operator": "not-removal",
+      "original": "not line.startswith(\"#\")",
+      "replacement": "(line.startswith('#'))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:186:20:call-removal",
+      "file": "src/click/core.py",
+      "line": 186,
+      "operator": "call-removal",
+      "original": "lines.append(line)",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:188:12:call-removal",
+      "file": "src/click/core.py",
+      "line": 188,
+      "operator": "call-removal",
+      "original": "visit(lines, (*chain, key))",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:190:4:call-removal",
+      "file": "src/click/core.py",
+      "line": 190,
+      "operator": "call-removal",
+      "original": "visit(args, ())",
+      "replacement": "pass",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:191:4:return-none",
+      "file": "src/click/core.py",
+      "line": 191,
+      "operator": "return-none",
+      "original": "return result",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1447:16:boolop-swap",
+      "file": "src/click/core.py",
+      "line": 1447,
+      "operator": "boolop-swap",
+      "original": "parent is None\n                and ctx.response_file_prefix\n                and not ctx.resilient_parsing",
+      "replacement": "(parent is None or ctx.response_file_prefix or (not ctx.resilient_parsing))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_disabled_by_default",
+        "test_group_expands_for_subcommands",
+        "test_resilient_parsing_does_not_expand",
+        "test_subcommand_setting_has_no_effect"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1447:16:compare-flip",
+      "file": "src/click/core.py",
+      "line": 1447,
+      "operator": "compare-flip",
+      "original": "parent is None",
+      "replacement": "(parent is not None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1447:16:condition-negate",
+      "file": "src/click/core.py",
+      "line": 1447,
+      "operator": "condition-negate",
+      "original": "parent is None\n                and ctx.response_file_prefix\n                and not ctx.resilient_parsing",
+      "replacement": "(not (parent is None\n                and ctx.response_file_prefix\n                and not ctx.resilient_parsing))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "core:1449:20:not-removal",
+      "file": "src/click/core.py",
+      "line": 1449,
+      "operator": "not-removal",
+      "original": "not ctx.resilient_parsing",
+      "replacement": "(ctx.resilient_parsing)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_absolute_path",
+        "test_basic_expansion",
+        "test_blank_lines_and_comments_are_skipped",
+        "test_crlf_line_endings",
+        "test_custom_prefix"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    }
+  ],
+  "duration_sec": 34.42
+}

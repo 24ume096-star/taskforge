@@ -1,0 +1,403 @@
+{
+  "status": "ok",
+  "generated": 19,
+  "executed": 19,
+  "killed": 18,
+  "survived": 1,
+  "errors": 0,
+  "score": 0.9474,
+  "feature_test_score": 0.9474,
+  "killed_by_feature_tests": 18,
+  "by_operator": {
+    "int-change": {
+      "killed": 9,
+      "survived": 1,
+      "error": 0
+    },
+    "condition-negate": {
+      "killed": 3,
+      "survived": 0,
+      "error": 0
+    },
+    "compare-flip": {
+      "killed": 2,
+      "survived": 0,
+      "error": 0
+    },
+    "return-none": {
+      "killed": 2,
+      "survived": 0,
+      "error": 0
+    },
+    "arith-swap": {
+      "killed": 2,
+      "survived": 0,
+      "error": 0
+    }
+  },
+  "survivors": [
+    {
+      "id": "termui:635:28:int-change",
+      "file": "src/click/termui.py",
+      "line": 635,
+      "operator": "int-change",
+      "original": "7",
+      "replacement": "8",
+      "status": "survived"
+    }
+  ],
+  "mutants": [
+    {
+      "id": "termui:619:71:int-change",
+      "file": "src/click/termui.py",
+      "line": 619,
+      "operator": "int-change",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_case_insensitivity_and_tuple_equivalence",
+        "test_hex_foreground_escape_sequences[#00000a-\\x1b[38;2;0;0;10m]",
+        "test_hex_foreground_escape_sequences[#0A0B0C-\\x1b[38;2;10;11;12m]",
+        "test_hex_foreground_escape_sequences[#0a0B0c-\\x1b[38;2;10;11;12m]",
+        "test_hex_foreground_escape_sequences[#ff0000-\\x1b[38;2;255;0;0m]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:627:7:condition-negate",
+      "file": "src/click/termui.py",
+      "line": 627,
+      "operator": "condition-negate",
+      "original": "isinstance(color, str)",
+      "replacement": "(not (isinstance(color, str)))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#00000a-\\x1b[48;2;0;0;10m]",
+        "test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_hex_case_insensitivity_and_tuple_equivalence",
+        "test_hex_foreground_escape_sequences[#00000a-\\x1b[38;2;0;0;10m]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:628:11:compare-flip",
+      "file": "src/click/termui.py",
+      "line": 628,
+      "operator": "compare-flip",
+      "original": "color in _ansi_colors",
+      "replacement": "(color not in _ansi_colors)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#00000a-\\x1b[48;2;0;0;10m]",
+        "test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_hex_case_insensitivity_and_tuple_equivalence",
+        "test_hex_foreground_escape_sequences[#00000a-\\x1b[38;2;0;0;10m]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:628:11:condition-negate",
+      "file": "src/click/termui.py",
+      "line": 628,
+      "operator": "condition-negate",
+      "original": "color in _ansi_colors",
+      "replacement": "(not (color in _ansi_colors))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#00000a-\\x1b[48;2;0;0;10m]",
+        "test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_hex_case_insensitivity_and_tuple_equivalence",
+        "test_hex_foreground_escape_sequences[#00000a-\\x1b[38;2;0;0;10m]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:629:12:return-none",
+      "file": "src/click/termui.py",
+      "line": 629,
+      "operator": "return-none",
+      "original": "return str(_ansi_colors[color] + offset)",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_named_colors_unchanged"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:629:23:arith-swap",
+      "file": "src/click/termui.py",
+      "line": 629,
+      "operator": "arith-swap",
+      "original": "_ansi_colors[color] + offset",
+      "replacement": "(_ansi_colors[color] - offset)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_named_colors_unchanged"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:632:11:compare-flip",
+      "file": "src/click/termui.py",
+      "line": 632,
+      "operator": "compare-flip",
+      "original": "_ansi_hex_color_re.fullmatch(color) is not None",
+      "replacement": "(_ansi_hex_color_re.fullmatch(color) is None)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#00000a-\\x1b[48;2;0;0;10m]",
+        "test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_hex_case_insensitivity_and_tuple_equivalence",
+        "test_hex_foreground_escape_sequences[#00000a-\\x1b[38;2;0;0;10m]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:632:11:condition-negate",
+      "file": "src/click/termui.py",
+      "line": 632,
+      "operator": "condition-negate",
+      "original": "_ansi_hex_color_re.fullmatch(color) is not None",
+      "replacement": "(not (_ansi_hex_color_re.fullmatch(color) is not None))",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#00000a-\\x1b[48;2;0;0;10m]",
+        "test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_hex_case_insensitivity_and_tuple_equivalence",
+        "test_hex_foreground_escape_sequences[#00000a-\\x1b[38;2;0;0;10m]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:633:26:int-change",
+      "file": "src/click/termui.py",
+      "line": 633,
+      "operator": "int-change",
+      "original": "1",
+      "replacement": "2",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_hex_foreground_escape_sequences[#ff0000-\\x1b[38;2;255;0;0m]",
+        "test_unstyle_strips_truecolor_sequences"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:633:28:int-change",
+      "file": "src/click/termui.py",
+      "line": 633,
+      "operator": "int-change",
+      "original": "3",
+      "replacement": "4",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_hex_case_insensitivity_and_tuple_equivalence",
+        "test_hex_foreground_escape_sequences[#0A0B0C-\\x1b[38;2;10;11;12m]",
+        "test_hex_foreground_escape_sequences[#0a0B0c-\\x1b[38;2;10;11;12m]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:633:32:int-change",
+      "file": "src/click/termui.py",
+      "line": 633,
+      "operator": "int-change",
+      "original": "16",
+      "replacement": "17",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_hex_foreground_escape_sequences[#ff0000-\\x1b[38;2;255;0;0m]",
+        "test_unstyle_strips_truecolor_sequences"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:634:26:int-change",
+      "file": "src/click/termui.py",
+      "line": 634,
+      "operator": "int-change",
+      "original": "3",
+      "replacement": "4",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_reset_false_with_rgb",
+        "test_secho_bytes_and_bytearray_not_styled",
+        "test_secho_forwards_rgb_fg_and_bg"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:634:28:int-change",
+      "file": "src/click/termui.py",
+      "line": 634,
+      "operator": "int-change",
+      "original": "5",
+      "replacement": "6",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_hex_case_insensitivity_and_tuple_equivalence",
+        "test_hex_foreground_escape_sequences[#0A0B0C-\\x1b[38;2;10;11;12m]",
+        "test_hex_foreground_escape_sequences[#0a0B0c-\\x1b[38;2;10;11;12m]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:634:32:int-change",
+      "file": "src/click/termui.py",
+      "line": 634,
+      "operator": "int-change",
+      "original": "16",
+      "replacement": "17",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_reset_false_with_rgb",
+        "test_secho_bytes_and_bytearray_not_styled",
+        "test_secho_forwards_rgb_fg_and_bg"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:635:26:int-change",
+      "file": "src/click/termui.py",
+      "line": 635,
+      "operator": "int-change",
+      "original": "5",
+      "replacement": "6",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_style_flags_order_with_rgb"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:635:28:int-change",
+      "file": "src/click/termui.py",
+      "line": 635,
+      "operator": "int-change",
+      "original": "7",
+      "replacement": "8",
+      "status": "survived"
+    },
+    {
+      "id": "termui:635:32:int-change",
+      "file": "src/click/termui.py",
+      "line": 635,
+      "operator": "int-change",
+      "original": "16",
+      "replacement": "17",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_style_flags_order_with_rgb"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:636:12:return-none",
+      "file": "src/click/termui.py",
+      "line": 636,
+      "operator": "return-none",
+      "original": "return f\"{38 + offset};2;{r:d};{g:d};{b:d}\"",
+      "replacement": "return None",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#00000a-\\x1b[48;2;0;0;10m]",
+        "test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_hex_case_insensitivity_and_tuple_equivalence",
+        "test_hex_foreground_escape_sequences[#00000a-\\x1b[38;2;0;0;10m]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "id": "termui:636:22:arith-swap",
+      "file": "src/click/termui.py",
+      "line": 636,
+      "operator": "arith-swap",
+      "original": "38 + offset",
+      "replacement": "(38 - offset)",
+      "status": "killed",
+      "killed_by": "feature-tests",
+      "failing_tests": [
+        "test_hex_background_escape_sequences[#00000a-\\x1b[48;2;0;0;10m]",
+        "test_hex_background_escape_sequences[#00ff00-\\x1b[48;2;0;255;0m]",
+        "test_hex_background_escape_sequences[#abcdef-\\x1b[48;2;171;205;239m]",
+        "test_invalid_background_values_raise_unknown_color[#ff00]",
+        "test_invalid_background_values_raise_unknown_color[color0]"
+      ],
+      "kill_outcomes": [
+        "failed"
+      ]
+    }
+  ],
+  "duration_sec": 36.27
+}
