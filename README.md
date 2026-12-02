@@ -1,6 +1,6 @@
 # TaskForge — a Coding Task Factory for Harbor
 
-**Innodata AI Hackathon · Track 1: Coding Task Factory**
+**Innodata AI Hackathon · Track 1: Coding Task Factory** · [Demo video](https://youtu.be/zUBezje0i6c)
 
 TaskForge reads a real repository pinned at a release commit and produces
 **feature-development tasks** for evaluating AI coding agents. Each task is a
@@ -68,7 +68,7 @@ runs on the base commit; false claims are dropped
 | Sample outputs (task packages tied to the base commit) | [`tasks/click/`](tasks/click) (Harbor packages), [`blueprints/click/`](blueprints/click) (generator output) |
 | Validation evidence (logs, metrics, failure cases, manual fixes, mutation testing) | [`evidence/`](evidence): `REPORT.md`, `dashboard.html`, per-task `validation.json`, `mutation.json`, `harbor.json`, Harbor trial logs, [`HARDENING.md`](evidence/click/HARDENING.md) |
 | Technical explanation | [`docs/TECHNICAL_EXPLANATION.md`](docs/TECHNICAL_EXPLANATION.md) |
-| Walkthrough demo | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) (scene-by-scene script for the video) |
+| Walkthrough demo | **Video: https://youtu.be/zUBezje0i6c** · script: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) |
 
 ## How it works
 
